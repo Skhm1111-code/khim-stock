@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>KHIM - រាប់ស្តុក</title>
+<title>KHIM - រាប់ស្តុក & LIVE</title>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -32,6 +32,8 @@
   --mut:#6b7280;
   --ios-blue:#007aff;
   --table-font:'Kantumruy Pro','Plus Jakarta Sans',-apple-system,sans-serif;
+  --ease-spring:cubic-bezier(0.22, 1.25, 0.36, 1);
+  --ease-slow:cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @font-face{font-family:'LimonF5';src:url('./fonts/Limon F5.ttf') format('truetype')}
@@ -48,50 +50,66 @@ html,body{
              var(--bg);
   color:var(--tx);
   overflow-x:hidden;
+  scroll-behavior:smooth;
 }
 body{display:flex;flex-direction:column;align-items:center}
 main ~ main, header ~ header { display:none !important; }
 
 .shelf-svg-ico{width:14px;height:14px;display:inline-block;vertical-align:-2px;flex-shrink:0}
 
-.pull-cord-wrap{position:absolute;top:0;left:134px;z-index:130;display:flex;flex-direction:column;align-items:center;cursor:pointer;user-select:none;touch-action:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.22))}
-.pull-cord-line{width:4.5px;height:28px;border-radius:0 0 3px 3px;background:repeating-linear-gradient(-35deg,#b45309 0px,#d97706 3px,#f59e0b 6px,#92400e 9px);border-left:1px solid rgba(255,255,255,.35);border-right:1px solid rgba(0,0,0,.25);transition:height .42s cubic-bezier(.22,1.35,.36,1)}
-.pull-cord-wrap.pulled .pull-cord-line{height:46px}
-.pull-cord-pendant{display:flex;flex-direction:column;align-items:center;margin-top:-2px;transition:transform .42s cubic-bezier(.22,1.35,.36,1)}
+/* Smooth App Entrance & View Transitions */
+@keyframes appRevealSlow{
+  0%{opacity:0;transform:translateY(14px) scale(0.985)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes viewSlideIn{
+  0%{opacity:0;transform:translateY(12px) scale(0.988)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+.view-panel{
+  width:100%;
+  animation:viewSlideIn 0.44s var(--ease-slow) both;
+  will-change:transform,opacity;
+}
+
+.pull-cord-wrap{position:absolute;top:0;left:128px;z-index:130;display:flex;flex-direction:column;align-items:center;cursor:pointer;user-select:none;touch-action:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.22))}
+.pull-cord-line{width:4.5px;height:26px;border-radius:0 0 3px 3px;background:repeating-linear-gradient(-35deg,#b45309 0px,#d97706 3px,#f59e0b 6px,#92400e 9px);border-left:1px solid rgba(255,255,255,.35);border-right:1px solid rgba(0,0,0,.25);transition:height .46s var(--ease-spring)}
+.pull-cord-wrap.pulled .pull-cord-line{height:44px}
+.pull-cord-pendant{display:flex;flex-direction:column;align-items:center;margin-top:-2px;transition:transform .46s var(--ease-spring)}
 .pull-cord-wrap.pulled .pull-cord-pendant{transform:translateY(4px) rotate(3deg)}
 .pull-cord-cap{width:12px;height:7px;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,#fbbf24 0%,#b45309 100%);border:1px solid rgba(120,53,15,.45)}
-.pull-cord-bead{width:16px;height:16px;border-radius:999px;margin-top:-1px;background:radial-gradient(circle at 32% 28%,#fde68a 0%,#d97706 55%,#78350f 100%);border:1.5px solid rgba(255,255,255,.5);box-shadow:inset 0 -2px 3px rgba(0,0,0,.35)}
-.pull-cord-tassel{width:10px;height:13px;margin-top:-1px;border-radius:2px 2px 6px 6px;background:repeating-linear-gradient(90deg,#b45309 0px,#d97706 2px,#92400e 4px);box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.pull-cord-bead{width:15px;height:15px;border-radius:999px;margin-top:-1px;background:radial-gradient(circle at 32% 28%,#fde68a 0%,#d97706 55%,#78350f 100%);border:1.5px solid rgba(255,255,255,.5);box-shadow:inset 0 -2px 3px rgba(0,0,0,.35)}
+.pull-cord-tassel{width:9px;height:12px;margin-top:-1px;border-radius:2px 2px 6px 6px;background:repeating-linear-gradient(90deg,#b45309 0px,#d97706 2px,#92400e 4px);box-shadow:0 2px 4px rgba(0,0,0,.25)}
 
 button, input, select, textarea, label, .pill, .ab, .qb, .it, .ios-row, .ck, .calc-sub-btn {touch-action: manipulation;}
 
 .star-layer{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.star-spark{position:absolute;width:7px;height:7px;border-radius:999px;background:radial-gradient(circle,#fffbeb 0%,#fde047 60%,transparent 100%);box-shadow:0 0 10px rgba(250,204,21,.65);animation:smoothStarTwinkle 3.4s ease-in-out infinite;will-change:transform,opacity}
+.star-spark{position:absolute;width:7px;height:7px;border-radius:999px;background:radial-gradient(circle,#fffbeb 0%,#fde047 60%,transparent 100%);box-shadow:0 0 10px rgba(250,204,21,.65);animation:smoothStarTwinkle 3.8s ease-in-out infinite;will-change:transform,opacity}
 @keyframes smoothStarTwinkle{0%,100%{opacity:.18;transform:scale(.82)}50%{opacity:.92;transform:scale(1.12)}}
 
-.hdr{width:100%;max-width:520px;background:rgba(255,255,255,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:8px 14px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;border-bottom:1px solid rgba(255,255,255,.75);box-shadow:0 4px 16px rgba(15,23,42,.04);position:sticky;top:0;z-index:50;isolation:isolate}
+.hdr{width:100%;max-width:520px;background:rgba(255,255,255,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:8px 14px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;border-bottom:1px solid rgba(255,255,255,.8);box-shadow:0 4px 18px rgba(15,23,42,.05);position:sticky;top:0;z-index:60;isolation:isolate;transition:all .35s var(--ease-slow)}
 .hdr.flipped .brand{order:3;justify-content:flex-end}
 .hdr.flipped .center-stage{order:2}
 .hdr.flipped .hdr-right{order:1;justify-content:flex-start;flex-direction:row-reverse}
 
 .brand{display:flex;align-items:center;gap:7px;justify-self:start;min-width:0}
 .bname{font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:.2px;color:var(--g)}
-.badge{font-size:11px;font-weight:600;color:var(--g);background:var(--gs);padding:3px 8px;border-radius:20px;white-space:nowrap}
+.badge{font-size:10.5px;font-weight:700;color:var(--g);background:var(--gs);padding:2.5px 8px;border-radius:20px;white-space:nowrap;transition:all .3s ease}
 .badge.bad{color:#991b1b;background:#fee2e2}
 
-.center-stage{position:relative;display:flex;align-items:center;justify-content:center;justify-self:center;cursor:pointer;flex-shrink:0;width:60px;height:52px;background:transparent;border:none;box-shadow:none;overflow:visible;transition:transform .24s cubic-bezier(.22,1,.36,1)}
-.center-stage:active{transform:scale(.93)}
-.center-stage.party{animation:stageDance .45s ease-in-out infinite}
-.center-stage img{width:56px;height:50px;object-fit:contain;display:block;filter:drop-shadow(0 3px 6px rgba(17,24,39,.12));opacity:1;transform:scale(1) translateY(0);transition:opacity .36s ease, transform .42s cubic-bezier(.22,1,.36,1)}
+.center-stage{position:relative;display:flex;align-items:center;justify-content:center;justify-self:center;cursor:pointer;flex-shrink:0;width:58px;height:50px;background:transparent;border:none;box-shadow:none;overflow:visible;transition:transform .32s var(--ease-spring)}
+.center-stage:active{transform:scale(.91)}
+.center-stage.party{animation:stageDance .48s ease-in-out infinite}
+.center-stage img{width:54px;height:48px;object-fit:contain;display:block;filter:drop-shadow(0 3px 6px rgba(17,24,39,.12));opacity:1;transform:scale(1) translateY(0);transition:opacity .4s ease, transform .46s var(--ease-spring)}
 .center-stage img.fading{opacity:0;transform:scale(.8) translateY(6px)}
-.dancer-fig{width:46px;height:46px;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .35s ease, transform .35s ease;animation:idleDance 1.8s ease-in-out infinite;transform-origin:bottom center}
+.dancer-fig{width:44px;height:44px;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .38s ease, transform .38s ease;animation:idleDance 2s ease-in-out infinite;transform-origin:bottom center}
 .dancer-fig.fading{opacity:0;transform:scale(.84)}
-.center-stage.party .dancer-fig{animation:partyDance .4s ease-in-out infinite}
-.dancer-fig svg{width:44px;height:44px;overflow:visible}
-.dancer-arm-l{transform-origin:11px 21px;animation:waveLeft 1.8s ease-in-out infinite}
-.dancer-arm-r{transform-origin:25px 21px;animation:waveRight 1.8s ease-in-out infinite}
-.center-stage.party .dancer-arm-l{animation:waveLeftFast .4s ease-in-out infinite}
-.center-stage.party .dancer-arm-r{animation:waveRightFast .4s ease-in-out infinite}
+.center-stage.party .dancer-fig{animation:partyDance .42s ease-in-out infinite}
+.dancer-fig svg{width:42px;height:42px;overflow:visible}
+.dancer-arm-l{transform-origin:11px 21px;animation:waveLeft 1.9s ease-in-out infinite}
+.dancer-arm-r{transform-origin:25px 21px;animation:waveRight 1.9s ease-in-out infinite}
+.center-stage.party .dancer-arm-l{animation:waveLeftFast .42s ease-in-out infinite}
+.center-stage.party .dancer-arm-r{animation:waveRightFast .42s ease-in-out infinite}
 
 @keyframes stageDance{0%,100%{transform:translateY(0) rotate(-3.5deg) scale(1.06)}50%{transform:translateY(-3.5px) rotate(3.5deg) scale(1.1)}}
 @keyframes idleDance{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-2px) rotate(2.5deg)}}
@@ -101,27 +119,105 @@ button, input, select, textarea, label, .pill, .ab, .qb, .it, .ios-row, .ck, .ca
 @keyframes waveLeftFast{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-42deg)}}
 @keyframes waveRightFast{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(42deg)}}
 
-.blessing-bubble{position:fixed;top:64px;left:50%;transform:translateX(-50%) translateY(-6px);background:var(--g);color:#fef08a;font-size:12.5px;font-weight:800;padding:6px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(var(--g-rgb),.28);z-index:280;opacity:0;pointer-events:none;white-space:nowrap;transition:opacity .28s ease, transform .32s cubic-bezier(.22,1,.36,1)}
-.blessing-bubble.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.blessing-bubble{position:fixed;top:64px;left:50%;transform:translateX(-50%) translateY(-8px) scale(0.95);background:var(--g);color:#fef08a;font-size:12.5px;font-weight:800;padding:6px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(var(--g-rgb),.28);z-index:280;opacity:0;pointer-events:none;white-space:nowrap;transition:opacity .32s ease, transform .38s var(--ease-spring)}
+.blessing-bubble.show{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
 
-.hdr-right{display:flex;align-items:center;gap:10px;justify-self:end;flex-shrink:0}
+.hdr-right{display:flex;align-items:center;gap:9px;justify-self:end;flex-shrink:0}
 .logo-wrap{position:relative;cursor:grab;flex-shrink:0;padding:2px 2px 0 2px;touch-action:none;user-select:none}
 .logo-wrap:active{cursor:grabbing}
-.app-logo{position:relative;z-index:3;height:36px;display:flex;align-items:center;justify-content:center;background:transparent;border:none;box-shadow:none;padding:0;transition:transform .2s cubic-bezier(.22,1,.36,1)}
+.app-logo{position:relative;z-index:3;height:35px;display:flex;align-items:center;justify-content:center;background:transparent;border:none;box-shadow:none;padding:0;transition:transform .26s var(--ease-spring)}
 .logo-wrap.dragging .app-logo{transform:scale(1.12)}
-.app-logo svg{height:35px;width:35px;display:block}
+.app-logo svg{height:34px;width:34px;display:block}
 .logo-badge{position:absolute;top:-4px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#ef4444;color:#ffffff;font-family:'Plus Jakarta Sans',sans-serif;font-size:10.5px;font-weight:800;line-height:18px;text-align:center;border:2px solid #ffffff;box-shadow:0 2px 5px rgba(220,38,38,.4);display:none;z-index:6}
 .logo-badge.show{display:inline-block}
 
 .burst-layer{position:fixed;inset:0;pointer-events:none;z-index:260;overflow:hidden}
-.burst-piece{position:fixed;font-size:20px;line-height:1;pointer-events:none;will-change:transform,opacity;animation:burstFly 1.3s cubic-bezier(.22,.8,.36,1) forwards}
+.burst-piece{position:fixed;font-size:20px;line-height:1;pointer-events:none;will-change:transform,opacity;animation:burstFly 1.35s cubic-bezier(.22,.8,.36,1) forwards}
 @keyframes burstFly{0%{opacity:1;transform:translate(0,0) rotate(0deg) scale(.5)}25%{opacity:1;transform:translate(calc(var(--dx)*.45),calc(var(--dy)*.45 - 24px)) rotate(calc(var(--rot)*.4)) scale(1.2)}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 95px)) rotate(var(--rot)) scale(.85)}}
 
-.burger{width:40px;height:40px;border:1.5px solid rgba(255,255,255,.9);background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(241,245,249,.65));backdrop-filter:blur(10px);border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4.5px;cursor:pointer;box-shadow:0 4px 12px rgba(15,23,42,.08),inset 0 1px 1px #fff}
-.burger:active{transform:scale(.95)}
+.burger{width:40px;height:40px;border:1.5px solid rgba(255,255,255,.92);background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(241,245,249,.68));backdrop-filter:blur(10px);border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4.5px;cursor:pointer;box-shadow:0 4px 12px rgba(15,23,42,.08),inset 0 1px 1px #fff;transition:transform .22s var(--ease-spring)}
+.burger:active{transform:scale(.91)}
 .burger span{width:19px;height:2.2px;background:var(--g);border-radius:2px}
 
-main{position:relative;z-index:1;width:100%;max-width:520px;padding:12px 16px 40px}
+main{position:relative;z-index:1;width:100%;max-width:520px;padding:10px 15px 44px;animation:appRevealSlow 0.45s var(--ease-slow) both}
+
+/* Liquid Glass Mode Switcher: 📦 រាប់ស្តុក vs 🔴 LIVE */
+.mode-switcher-wrap{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  padding:5px;
+  margin-bottom:11px;
+  border-radius:18px;
+  background:linear-gradient(135deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.45) 100%);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1.5px solid rgba(255,255,255,0.92);
+  box-shadow:0 6px 18px rgba(15,23,42,0.06), inset 0 1.5px 2px #ffffff;
+}
+.mode-tab-btn{
+  position:relative;
+  height:42px;
+  border:none;
+  border-radius:13px;
+  background:transparent;
+  color:#475569;
+  font-size:14px;
+  font-weight:800;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  transition:all .36s var(--ease-spring);
+  z-index:1;
+}
+.mode-tab-btn:active{transform:scale(.95)}
+.mode-tab-btn.active-stock{
+  background:linear-gradient(180deg,var(--g2) 0%,var(--g) 100%);
+  color:#ffffff;
+  box-shadow:0 5px 14px rgba(var(--g-rgb),0.28);
+}
+.mode-tab-btn.active-live{
+  background:linear-gradient(180deg,#ef4444 0%,#b91c1c 100%);
+  color:#ffffff;
+  box-shadow:0 5px 14px rgba(220,38,38,0.32);
+}
+.live-pulse-dot{
+  width:8px;height:8px;border-radius:999px;background:#ef4444;display:inline-block;
+  box-shadow:0 0 0 0 rgba(239,68,68,0.7);
+  animation:livePulse 1.8s infinite;
+}
+.mode-tab-btn.active-live .live-pulse-dot{background:#fef08a;box-shadow:0 0 0 0 rgba(254,240,138,0.8)}
+@keyframes livePulse{
+  0%{transform:scale(0.95);box-shadow:0 0 0 0 rgba(239,68,68,0.65)}
+  70%{transform:scale(1.05);box-shadow:0 0 0 7px rgba(239,68,68,0)}
+  100%{transform:scale(0.95);box-shadow:0 0 0 0 rgba(239,68,68,0)}
+}
+.live-alert-badge{
+  position:absolute;
+  top:-6px;
+  right:8px;
+  min-width:21px;
+  height:21px;
+  padding:0 6px;
+  border-radius:999px;
+  background:#dc2626;
+  color:#ffffff;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:11px;
+  font-weight:800;
+  line-height:17px;
+  text-align:center;
+  border:2px solid #ffffff;
+  box-shadow:0 3px 8px rgba(220,38,38,0.45);
+  display:none;
+  animation:badgePop .4s var(--ease-spring);
+}
+.live-alert-badge.show{display:inline-block}
+@keyframes badgePop{0%{transform:scale(0.4)}100%{transform:scale(1)}}
+
 .progress{font-size:12px;font-weight:700;color:var(--mut);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
 
 /* 3D LIQUID GLASS SEARCH BAR */
@@ -130,35 +226,37 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:12px 16px 40
   position:relative;
   display:flex;
   align-items:center;
-  height:54px;
+  height:52px;
   border-radius:999px;
-  background:linear-gradient(135deg, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.48) 55%, rgba(255,255,255,0.72) 100%);
+  background:linear-gradient(135deg, rgba(255,255,255,0.86) 0%, rgba(255,255,255,0.52) 55%, rgba(255,255,255,0.78) 100%);
   backdrop-filter:blur(18px) saturate(160%);
   -webkit-backdrop-filter:blur(18px) saturate(160%);
-  border:1.5px solid rgba(255,255,255,0.92);
+  border:1.5px solid rgba(255,255,255,0.95);
   box-shadow:0 10px 24px rgba(var(--g-rgb), 0.11), 0 3px 8px rgba(15,23,42,0.05), inset 0 2px 3px rgba(255,255,255,0.95);
   padding:0 8px 0 20px;
+  transition:box-shadow .3s ease, transform .25s var(--ease-spring);
 }
+.glass-search-bar:focus-within{box-shadow:0 12px 28px rgba(var(--g-rgb), 0.18), 0 0 0 2.5px rgba(var(--g-rgb), 0.18), inset 0 2px 3px #fff}
 #scanInput{flex:1;min-width:0;height:100%;border:none;background:transparent;font-size:15.5px;font-weight:800;color:var(--tx);outline:none;padding-right:8px}
 #scanInput::placeholder{color:#64748b;font-weight:600;font-size:13.5px}
 
-.glass-search-btn{width:40px;height:40px;border-radius:999px;border:1.5px solid rgba(255,255,255,0.95);background:linear-gradient(145deg, rgba(255,255,255,0.92) 0%, rgba(var(--g-rgb),0.14) 100%);color:var(--g);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
-.glass-search-btn:active{transform:scale(.92)}
+.glass-search-btn{width:38px;height:38px;border-radius:999px;border:1.5px solid rgba(255,255,255,0.95);background:linear-gradient(145deg, rgba(255,255,255,0.92) 0%, rgba(var(--g-rgb),0.14) 100%);color:var(--g);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:transform .2s var(--ease-spring)}
+.glass-search-btn:active{transform:scale(.9)}
 .glass-search-btn svg{width:19px;height:19px;stroke-width:2.5}
 
 .glass-channel-only-row{display:flex;align-items:center;justify-content:center;margin-top:8px}
 .glass-code-hint{
   width:100%;
   text-align:center;
-  font-size:14px;
+  font-size:13.5px;
   font-weight:800;
   color:var(--g);
-  background:linear-gradient(135deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.55) 100%);
+  background:linear-gradient(135deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.58) 100%);
   backdrop-filter:blur(14px);
   -webkit-backdrop-filter:blur(14px);
   border:1.5px solid rgba(255,255,255,0.94);
   box-shadow:0 5px 14px rgba(15,23,42,0.05), inset 0 1.5px 2px #ffffff;
-  height:38px;
+  height:36px;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -169,22 +267,23 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:12px 16px 40
   overflow:hidden;
   text-overflow:ellipsis;
   cursor:pointer;
+  transition:transform .22s var(--ease-spring);
 }
-.glass-code-hint:active{transform:scale(.98)}
+.glass-code-hint:active{transform:scale(.97)}
 
-.drop{position:absolute;top:60px;left:0;right:0;background:rgba(255,255,255,0.97);backdrop-filter:blur(18px);border:1.5px solid rgba(255,255,255,0.95);border-radius:20px;box-shadow:0 16px 36px rgba(15,23,42,.18);z-index:85;max-height:320px;overflow-y:auto;display:none}
+.drop{position:absolute;top:58px;left:0;right:0;background:rgba(255,255,255,0.98);backdrop-filter:blur(18px);border:1.5px solid rgba(255,255,255,0.95);border-radius:20px;box-shadow:0 16px 36px rgba(15,23,42,.18);z-index:85;max-height:320px;overflow-y:auto;display:none;animation:viewSlideIn .28s var(--ease-slow)}
 .drop.show{display:block}
-.it{padding:11px 16px;border-bottom:1px solid rgba(0,0,0,.05);display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:8px}
+.it{padding:11px 16px;border-bottom:1px solid rgba(0,0,0,.05);display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:8px;transition:background .15s ease}
 .it:hover{background:rgba(var(--g-rgb),0.06)}
 
-.search-shelf-banner{display:none;margin-bottom:10px;background:linear-gradient(135deg,rgba(255,255,255,.92) 0%,var(--gs) 100%);border:1.8px solid var(--g2);border-radius:16px;padding:9px 14px;box-shadow:0 4px 14px rgba(var(--g-rgb),.14);cursor:pointer}
+.search-shelf-banner{display:none;margin-bottom:10px;background:linear-gradient(135deg,rgba(255,255,255,.92) 0%,var(--gs) 100%);border:1.8px solid var(--g2);border-radius:16px;padding:9px 14px;box-shadow:0 4px 14px rgba(var(--g-rgb),.14);cursor:pointer;animation:viewSlideIn .3s var(--ease-slow)}
 .search-shelf-banner.show{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ssb-badge{background:var(--g);color:#fef08a;font-size:13px;font-weight:800;padding:4px 11px;border-radius:9px;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
 .ssb-code{font-size:12.5px;font-weight:800;color:var(--g);white-space:nowrap}
 
 .card, .card .code, .card .pname, .card .vn, .card .vb, .card .price, .card .date, .card .big, .card .sm, .card .st, .card .sl, .card .sv, .card .qi {font-family: var(--table-font) !important}
 
-.card{background:#fdfdfb;border:1.8px solid #d6d9d2;border-radius:26px;padding:22px 20px 18px;box-shadow:0 10px 30px rgba(17,24,39,.06)}
+.card{background:#fdfdfb;border:1.8px solid #d6d9d2;border-radius:26px;padding:20px 18px 16px;box-shadow:0 10px 30px rgba(17,24,39,.06);transition:transform .32s var(--ease-spring), border-color .25s ease}
 .card.need-export{border-color:#f59e0b}
 .ch{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:14px;border-bottom:1.5px dashed #e2e5de;gap:8px}
 .code{font-size:30px;font-weight:800;color:var(--g);line-height:1.1;word-break:break-all;cursor:pointer}
@@ -196,15 +295,15 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:12px 16px 40
 .pr{text-align:right;flex-shrink:0}
 .price{font-size:26px;font-weight:800}
 .date{font-size:12px;font-weight:700;color:#374151;margin-top:5px;background:#f3f4f6;padding:2px 8px;border-radius:6px;display:inline-block}
-.vl{display:flex;justify-content:space-between;align-items:center;padding:13px 6px;border-bottom:1px solid #eceee8;gap:8px;border-radius:8px}
+.vl{display:flex;justify-content:space-between;align-items:center;padding:12px 6px;border-bottom:1px solid #eceee8;gap:8px;border-radius:8px;transition:background .25s ease}
 .vl:last-child{border-bottom:none}
 .vl.hl{background:var(--gs)}
-.vn{font-size:19px;font-weight:700;color:#111827}
+.vn{font-size:18.5px;font-weight:700;color:#111827}
 .vb{font-size:11px;color:#9ca3af;word-break:break-all;margin-top:2px}
 .vr{display:flex;align-items:center;gap:10px}
 .qc{display:flex;align-items:center;gap:3px;background:#f3f4f6;padding:3px;border-radius:11px;border:1px solid var(--bd);box-shadow:0 2px 0 #d1d5db}
-.qb{width:32px;height:32px;border:none;border-radius:8px;background:#fff;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 1px 0 #cbd5e1}
-.qb:active{transform:translateY(1px)}
+.qb{width:32px;height:32px;border:none;border-radius:8px;background:#fff;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 1px 0 #cbd5e1;transition:transform .12s var(--ease-spring)}
+.qb:active{transform:scale(.9)}
 .qb.p{background:var(--g);color:#fff;box-shadow:0 1px 0 #052e16}
 .qi{width:44px;border:none;background:transparent;text-align:center;font-size:18px;font-weight:800;outline:none}
 
@@ -237,9 +336,9 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:12px 16px 40
 .capture-clone .foot{padding-right:10px;padding-top:14px}
 .capture-clone .foot-channel-tag{display:inline-flex!important}
 
-.bar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
-.ab{position:relative;background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1px solid #cbd5e1;border-radius:16px;padding:13px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-size:12px;font-weight:800;color:#1e293b;box-shadow:0 4px 0 #cbd5e1,0 8px 14px rgba(15,23,42,.08);transition:transform .1s ease,box-shadow .1s ease}
-.ab:active{transform:translateY(3px);box-shadow:0 1px 0 #cbd5e1,0 2px 6px rgba(15,23,42,.06)}
+.bar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.ab{position:relative;background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);border:1px solid #cbd5e1;border-radius:16px;padding:13px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;font-size:12px;font-weight:800;color:#1e293b;box-shadow:0 4px 0 #cbd5e1,0 8px 14px rgba(15,23,42,.08);transition:transform .16s var(--ease-spring),box-shadow .16s ease}
+.ab:active{transform:translateY(3px) scale(.97);box-shadow:0 1px 0 #cbd5e1,0 2px 6px rgba(15,23,42,.06)}
 .ab svg{width:22px;height:22px}
 .ab.btn-png{background:linear-gradient(180deg,var(--g2) 0%,var(--g) 100%);border-color:var(--g);color:#ffffff;box-shadow:0 4px 0 rgba(var(--g-rgb),.85),0 8px 16px rgba(var(--g-rgb),.28)}
 .ab.btn-png:active{box-shadow:0 1px 0 var(--g),0 3px 8px rgba(var(--g-rgb),.2)}
@@ -250,14 +349,232 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:12px 16px 40
 .ab.btn-tg.remind{background:linear-gradient(180deg,#fffbeb 0%,#fef3c7 100%);border-color:#f59e0b;color:#b45309;box-shadow:0 4px 0 #d97706,0 8px 14px rgba(217,119,6,.16)}
 
 .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:14px}
-.pill{background:rgba(255,255,255,.85);backdrop-filter:blur(8px);border:1px solid #d1d5db;padding:7px 13px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 2px 0 #d1d5db}
-.pill:active{transform:translateY(2px)}
+.pill{background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border:1px solid #d1d5db;padding:7px 13px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 2px 0 #d1d5db;transition:transform .16s var(--ease-spring),background .2s ease}
+.pill:active{transform:translateY(2px) scale(.95)}
 .pill.a{background:var(--g);color:#fff;border-color:var(--g);box-shadow:0 2px 0 rgba(var(--g-rgb),.7)}
 .pill.unexp{border-color:#f59e0b;background:#fffbeb;color:#b45309}
 
-.mbg{position:fixed;inset:0;background:rgba(0,0,0,.42);backdrop-filter:blur(4px);z-index:200;display:none;align-items:flex-end;justify-content:center}
-.mbg.open{display:flex}
-.sheet{width:100%;max-width:520px;background:#f2f2f7;border-radius:20px 20px 0 0;padding:0 16px 36px;max-height:92vh;overflow-y:auto;position:relative}
+/* =========================================================
+   LIVE SAMPLE TRACKER WORKSPACE (SEPARATE DEDICATED VIEW)
+   ========================================================= */
+.live-hero-card{
+  background:linear-gradient(145deg,#ffffff 0%,#fef2f2 100%);
+  border:1.8px solid #fecaca;
+  border-radius:22px;
+  padding:14px;
+  margin-bottom:12px;
+  box-shadow:0 10px 26px rgba(220,38,38,0.08);
+}
+.live-mode-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:7px;
+  margin-bottom:10px;
+}
+.live-dir-btn{
+  border:1.5px solid #e5e7eb;
+  background:#ffffff;
+  color:#374151;
+  border-radius:13px;
+  padding:9px 8px;
+  font-size:12.5px;
+  font-weight:800;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  transition:all .26s var(--ease-spring);
+}
+.live-dir-btn:active{transform:scale(.95)}
+.live-dir-btn.active-ret{
+  background:linear-gradient(180deg,#16a34a 0%,#14532d 100%);
+  border-color:#14532d;
+  color:#ffffff;
+  box-shadow:0 4px 12px rgba(20,83,45,0.25);
+}
+.live-dir-btn.active-out{
+  background:linear-gradient(180deg,#f59e0b 0%,#d97706 100%);
+  border-color:#b45309;
+  color:#ffffff;
+  box-shadow:0 4px 12px rgba(217,119,6,0.25);
+}
+.live-scan-bar{
+  position:relative;
+  display:flex;
+  align-items:center;
+  height:50px;
+  border-radius:16px;
+  background:#ffffff;
+  border:2px solid #ef4444;
+  padding:0 8px 0 14px;
+  box-shadow:0 6px 16px rgba(220,38,38,0.12);
+  transition:border-color .25s ease, box-shadow .25s ease;
+}
+.live-scan-bar.mode-out{border-color:#d97706;box-shadow:0 6px 16px rgba(217,119,6,0.12)}
+#liveScanInput{
+  flex:1;min-width:0;height:100%;border:none;background:transparent;
+  font-size:15px;font-weight:800;color:#111827;outline:none;padding-right:8px;
+}
+#liveScanInput::placeholder{color:#9ca3af;font-weight:600;font-size:12.5px}
+.live-scan-go{
+  height:36px;padding:0 13px;border:none;border-radius:11px;
+  background:#dc2626;color:#ffffff;font-size:12.5px;font-weight:800;cursor:pointer;
+  display:flex;align-items:center;gap:4px;flex-shrink:0;
+  transition:transform .16s var(--ease-spring);
+}
+.live-scan-bar.mode-out .live-scan-go{background:#d97706}
+.live-scan-go:active{transform:scale(.92)}
+
+.live-dates-strip{
+  display:grid;
+  grid-template-columns:1fr 1fr auto;
+  gap:7px;
+  margin-top:9px;
+  align-items:end;
+}
+.live-date-box label{display:block;font-size:10.5px;font-weight:800;color:#6b7280;margin-bottom:3px}
+.live-date-box input{
+  width:100%;height:34px;border:1.2px solid #d1d5db;border-radius:9px;
+  padding:0 8px;font-size:12px;font-weight:700;background:#fff;color:#111827;outline:none;
+}
+.live-add-manual-btn{
+  height:34px;padding:0 11px;border:1.5px solid #dc2626;background:#fff;color:#dc2626;
+  border-radius:9px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;
+  transition:all .2s var(--ease-spring);
+}
+.live-add-manual-btn:active{transform:scale(.94)}
+
+/* Multi-Variant Drop Tray (ពេលបាញ់កូដសែន / ច្រើនពណ៌ ឬ Size ទម្លាក់ជាជួរទៅក្រោម) */
+.live-multi-tray{
+  display:none;
+  margin-top:10px;
+  background:#ffffff;
+  border:1.8px solid #f59e0b;
+  border-radius:16px;
+  padding:11px;
+  box-shadow:0 8px 22px rgba(217,119,6,0.14);
+  animation:viewSlideIn .34s var(--ease-slow);
+}
+.live-multi-tray.show{display:block}
+.live-multi-hdr{
+  display:flex;justify-content:space-between;align-items:center;gap:6px;
+  padding-bottom:7px;margin-bottom:7px;border-bottom:1px dashed #fde68a;
+}
+.live-multi-row{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding:8px 6px;border-bottom:1px solid #f3f4f6;border-radius:9px;
+  transition:background .2s ease;
+}
+.live-multi-row:last-child{border-bottom:none}
+.live-multi-row:hover{background:#fffbeb}
+.live-multi-actions{display:flex;align-items:center;gap:6px}
+.lm-btn{
+  border:none;border-radius:8px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer;
+  transition:transform .14s var(--ease-spring);
+}
+.lm-btn:active{transform:scale(.92)}
+.lm-btn.ret{background:var(--gs);color:var(--g);border:1px solid #86efac}
+.lm-btn.out{background:#fef3c7;color:#b45309;border:1px solid #fcd34d}
+
+/* Live Summary & Filter Chips */
+.live-stats-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-bottom:10px;
+}
+.live-stat-card{
+  background:#ffffff;border:1.2px solid #e5e7eb;border-radius:14px;padding:9px 8px;text-align:center;
+  box-shadow:0 3px 10px rgba(15,23,42,0.03);
+}
+.live-stat-num{font-size:20px;font-weight:800;line-height:1.15}
+.live-stat-lbl{font-size:10.5px;font-weight:700;color:#6b7280;margin-top:2px}
+
+.live-filter-bar{
+  display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;
+  scrollbar-width:none;
+}
+.live-filter-bar::-webkit-scrollbar{display:none}
+.lf-chip{
+  border:1.2px solid #d1d5db;background:#ffffff;color:#374151;
+  border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:800;
+  white-space:nowrap;cursor:pointer;transition:all .2s var(--ease-spring);
+}
+.lf-chip:active{transform:scale(.94)}
+.lf-chip.on{background:#111827;color:#ffffff;border-color:#111827}
+
+/* Interactive Live Table */
+.live-table-card{
+  background:#ffffff;
+  border:1.5px solid #e5e7eb;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 8px 24px rgba(15,23,42,0.05);
+}
+.live-table-scroll{
+  width:100%;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.live-tbl{
+  width:100%;
+  min-width:460px;
+  border-collapse:collapse;
+  font-family:var(--table-font);
+}
+.live-tbl th{
+  background:#f8fafc;
+  color:#475569;
+  font-size:11px;
+  font-weight:800;
+  text-align:left;
+  padding:10px 9px;
+  border-bottom:1.5px solid #e2e8f0;
+  white-space:nowrap;
+}
+.live-tbl td{
+  padding:10px 9px;
+  border-bottom:1px solid #f1f5f9;
+  font-size:12.5px;
+  vertical-align:middle;
+  transition:background .2s ease;
+}
+.live-tbl tr:last-child td{border-bottom:none}
+.live-tbl tr.row-pending{background:#fffafa}
+.live-tbl tr.row-verified{background:#f7fee7}
+.live-tbl tr:hover td{background:#f8fafc}
+.lt-code{font-size:14px;font-weight:800;color:var(--g)}
+.lt-sub{font-size:11px;color:#64748b;font-weight:600;margin-top:1px}
+.lt-pill-qty{
+  display:inline-flex;align-items:center;gap:4px;
+  background:#f1f5f9;border-radius:8px;padding:3px 7px;font-weight:800;font-size:12.5px;
+}
+.lt-pill-qty.out{background:#fef3c7;color:#b45309}
+.lt-pill-qty.ret{background:#dcfce7;color:#14532d}
+.lt-status-btn{
+  border:none;border-radius:9px;padding:5px 9px;font-size:11px;font-weight:800;
+  cursor:pointer;white-space:nowrap;transition:transform .16s var(--ease-spring);
+}
+.lt-status-btn:active{transform:scale(.92)}
+.lt-status-btn.pend{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5}
+.lt-status-btn.ok{background:#dcfce7;color:#15803d;border:1px solid #86efac}
+
+.live-bottom-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-top:12px;
+}
+
+/* Modals with Smooth Slow-Motion Sheet Animation */
+.mbg{position:fixed;inset:0;background:rgba(15,23,42,.44);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);z-index:200;display:none;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .32s ease}
+.mbg.open{display:flex;opacity:1}
+.sheet{width:100%;max-width:520px;background:#f2f2f7;border-radius:22px 22px 0 0;padding:0 16px 36px;max-height:92vh;overflow-y:auto;position:relative;animation:sheetRiseSlow .42s var(--ease-slow) both}
+@keyframes sheetRiseSlow{
+  0%{transform:translateY(42px);opacity:0.4}
+  100%{transform:translateY(0);opacity:1}
+}
 .sh{position:sticky;top:0;z-index:10;background:rgba(242,242,247,.94);backdrop-filter:blur(12px);display:flex;justify-content:space-between;align-items:center;padding:14px 4px 12px;margin:0 -4px 8px}
 .sh h3{font-size:19px;font-weight:800;color:#000000;letter-spacing:-.2px}
 .sh-done{border:none;background:transparent;color:#007aff;font-size:16px;font-weight:700;cursor:pointer;padding:4px 6px}
@@ -280,8 +597,8 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:12px 16px 40
 
 .ios-switch{position:relative;display:inline-block;width:51px;height:31px;flex-shrink:0}
 .ios-switch input{opacity:0;width:0;height:0}
-.ios-slider{position:absolute;cursor:pointer;inset:0;background:#e9e9eb;border-radius:31px;transition:.25s cubic-bezier(.22,1,.36,1)}
-.ios-slider::before{position:absolute;content:"";height:27px;width:27px;left:2px;bottom:2px;background:#ffffff;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.22);transition:.25s cubic-bezier(.22,1,.36,1)}
+.ios-slider{position:absolute;cursor:pointer;inset:0;background:#e9e9eb;border-radius:31px;transition:.25s var(--ease-slow)}
+.ios-slider::before{position:absolute;content:"";height:27px;width:27px;left:2px;bottom:2px;background:#ffffff;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.22);transition:.25s var(--ease-spring)}
 .ios-switch input:checked + .ios-slider{background:#34c759}
 .ios-switch input:checked + .ios-slider::before{transform:translateX(20px)}
 
@@ -292,11 +609,11 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:12px 16px 40
 .ios-file-btn.green{background:var(--gs);color:var(--g)}
 
 .theme-swatches{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.swatch-btn{width:28px;height:28px;border-radius:999px;border:2.5px solid #ffffff;box-shadow:0 2px 6px rgba(0,0,0,.2);cursor:pointer;transition:transform .15s ease}
+.swatch-btn{width:28px;height:28px;border-radius:999px;border:2.5px solid #ffffff;box-shadow:0 2px 6px rgba(0,0,0,.2);cursor:pointer;transition:transform .2s var(--ease-spring)}
 .swatch-btn.active{transform:scale(1.18);box-shadow:0 0 0 2.5px #111827}
 
 .icon-pack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
-.icon-pack-card{border:1.5px solid #d1d5db;background:#ffffff;border-radius:12px;padding:10px 8px;text-align:center;cursor:pointer;transition:all .15s ease}
+.icon-pack-card{border:1.5px solid #d1d5db;background:#ffffff;border-radius:12px;padding:10px 8px;text-align:center;cursor:pointer;transition:all .2s var(--ease-spring)}
 .icon-pack-card.active{border-color:var(--g);background:var(--gs);box-shadow:0 4px 10px rgba(var(--g-rgb),.15)}
 .icon-pack-preview{display:flex;justify-content:center;gap:6px;margin-bottom:6px;color:var(--g)}
 .icon-pack-name{font-size:11.5px;font-weight:800;color:#111827}
@@ -305,8 +622,8 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:12px 16px 40
 .inp{width:100%;padding:10px 12px;border:1px solid #d1d1d6;border-radius:10px;font-size:14px;font-weight:600;outline:none;background:#ffffff;min-height:40px}
 .inp:focus{border-color:#007aff}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.btn{width:100%;padding:11px;min-height:42px;background:var(--g);color:#fff;border:none;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px}
-.btn:active{opacity:.85}
+.btn{width:100%;padding:11px;min-height:42px;background:var(--g);color:#fff;border:none;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px;transition:transform .16s var(--ease-spring),opacity .15s ease}
+.btn:active{transform:scale(.97);opacity:.9}
 .btn.blue{background:#007aff}
 .btn.dk{background:#1c1c1e}
 .btn.lt{background:#e5e5ea;color:#000000}
@@ -322,12 +639,12 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:12px 16px 40
 .gif-slot img{width:100%;height:100%;object-fit:contain}
 .gif-rm{position:absolute;top:2px;right:2px;width:18px;height:18px;border:none;border-radius:50%;background:#ff3b30;color:#fff;font-size:11px;font-weight:800;cursor:pointer;line-height:1}
 
-#toast{position:fixed;left:50%;top:102px;transform:translateX(-50%);padding:10px 18px;border-radius:12px;font-weight:700;font-size:13.5px;color:#fff;z-index:350;display:none;max-width:92%;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+#toast{position:fixed;left:50%;top:102px;transform:translateX(-50%);padding:10px 18px;border-radius:12px;font-weight:700;font-size:13.5px;color:#fff;z-index:350;display:none;max-width:92%;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.15);animation:viewSlideIn .25s var(--ease-slow)}
 #toast.ok{background:var(--g)}#toast.err{background:var(--red)}#toast.warn{background:var(--org)}
 
 /* FULL-SCREEN LIQUID GLASS CASH OUT / CASIO CALCULATOR */
 .calc-screen{display:none;position:fixed;inset:0;z-index:240;width:100%;height:100dvh;overflow-y:auto;padding:14px 16px 26px;background:radial-gradient(circle at 18% 15%, rgba(var(--g-rgb), 0.24) 0%, transparent 50%),radial-gradient(circle at 82% 85%, rgba(56, 189, 248, 0.20) 0%, transparent 52%),rgba(241, 245, 249, 0.72);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%)}
-.calc-screen.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.calc-screen.active{display:flex;flex-direction:column;align-items:center;justify-content:center;animation:viewSlideIn .35s var(--ease-slow)}
 .calc-inner-wrap{width:100%;max-width:440px;display:flex;flex-direction:column;gap:12px}
 .calc-mini-nav{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:0 2px}
 .calc-arrow-back{width:42px;height:42px;border-radius:999px;border:1.5px solid rgba(255,255,255,.92);background:linear-gradient(135deg, rgba(255,255,255,.85), rgba(255,255,255,.45));backdrop-filter:blur(12px);color:var(--g);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
@@ -350,7 +667,7 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:12px 16px 40
 .ck.eq{background:linear-gradient(180deg,var(--g2) 0%,var(--g) 100%);color:#ffffff}
 .ck.span2{grid-column:span 2}
 
-/* Mini Shelf Diagram in Center of Card Header */
+/* Mini Shelf Diagram */
 .shelf-mini-box{flex:1.1;min-width:140px;max-width:205px;background:#ffffff;border:1.5px solid #bbf7d0;border-radius:14px;padding:6px 7px;cursor:pointer;box-shadow:0 3px 10px rgba(var(--g-rgb),.08);display:flex;flex-direction:column;gap:4px}
 .shelf-mini-box.empty{border-style:dashed;border-color:#d1d5db;background:#f9fafb;box-shadow:none}
 .shelf-mini-hdr{display:flex;align-items:center;justify-content:space-between;gap:4px}
@@ -366,22 +683,17 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:12px 16px 40
 .shelf-mini-loc{font-size:10px;font-weight:800;color:var(--g);text-align:center;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shelf-mini-box.empty .shelf-mini-loc{color:#6b7280;font-weight:700}
 
-/* Shelf Search Input + Auto-Sync Note Card */
 .shelf-top-bar{display:flex;gap:7px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
 .shelf-search-wrap{position:relative;flex:1.25;min-width:155px}
 .shelf-search-box{display:flex;align-items:center;gap:6px;background:#ffffff;border:1.8px solid var(--g);border-radius:12px;padding:0 10px;height:40px;box-shadow:0 2px 8px rgba(var(--g-rgb),.10)}
 .shelf-search-box input{flex:1;min-width:0;border:none;background:transparent;font-size:13.5px;font-weight:800;color:var(--g);outline:none}
-.shelf-search-box input::placeholder{color:#9ca3af;font-weight:600;font-size:12px}
 .shelf-search-clear{border:none;background:#f3f4f6;color:#6b7280;width:22px;height:22px;border-radius:999px;font-size:13px;font-weight:800;cursor:pointer;display:none;align-items:center;justify-content:center;flex-shrink:0}
 .shelf-search-clear.show{display:flex}
 .shelf-search-drop{position:absolute;top:44px;left:0;right:0;background:#ffffff;border:1.5px solid #bbf7d0;border-radius:14px;box-shadow:0 14px 30px rgba(15,23,42,.18);z-index:30;max-height:240px;overflow-y:auto;display:none}
 .shelf-search-drop.show{display:block}
 .shelf-drop-item{padding:9px 12px;border-bottom:1px solid #f1f5f9;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:6px}
 .shelf-drop-item:hover,.shelf-drop-item.active{background:var(--gs)}
-.shelf-drop-item:last-child{border-bottom:none}
-
 .shelf-quick-add-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:linear-gradient(180deg,var(--g2) 0%,var(--g) 100%);color:#ffffff;border:none;border-radius:11px;padding:0 12px;height:40px;font-size:12.5px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(var(--g-rgb),.24);white-space:nowrap}
-.shelf-quick-add-btn:active{transform:scale(.96)}
 
 .shelf-note-card{background:#ffffff;border:1.5px solid #86efac;border-radius:14px;padding:10px 12px;margin-bottom:10px;box-shadow:0 3px 10px rgba(var(--g-rgb),.07)}
 .shelf-note-hdr{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px}
@@ -397,7 +709,7 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:12px 16px 40
 .shelf-tier-grid{display:flex;flex-direction:column;gap:7px;min-width:300px}
 .shelf-tier-row{display:grid;gap:5px;align-items:stretch}
 .shelf-tier-lbl{background:var(--gs);border:1px solid #bbf7d0;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--g);text-align:center;padding:2px}
-.shelf-slot-cell{min-height:54px;border:1.5px solid #e5e7eb;border-radius:10px;background:#fafafa;padding:4px 5px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:2px;transition:all .14s ease}
+.shelf-slot-cell{min-height:54px;border:1.5px solid #e5e7eb;border-radius:10px;background:#fafafa;padding:4px 5px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:2px;transition:all .16s ease}
 .shelf-slot-cell:hover{border-color:#16a34a;background:#f0fdf4}
 .shelf-slot-cell.has-codes{background:#ffffff;border-color:#86efac}
 .shelf-slot-cell.is-hit{background:var(--gs);border-color:var(--g)}
@@ -472,99 +784,204 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:12px 16px 40
 <div id="toast"></div>
 
 <main id="mainAppContainer">
-  <div class="progress">
-    <span id="progA">រាប់ហើយ 0/0 កូដ</span>
-    <span id="progB"></span>
+  <!-- Fast Segmented Mode Switcher: Stock vs LIVE Sample Tracker -->
+  <div class="mode-switcher-wrap" role="tablist">
+    <button type="button" class="mode-tab-btn active-stock" id="tabBtnStock" onclick="switchAppMode('stock')">
+      <span>📦 រាប់ស្តុក</span>
+    </button>
+    <button type="button" class="mode-tab-btn" id="tabBtnLive" onclick="switchAppMode('live')">
+      <span class="live-pulse-dot"></span>
+      <span>LIVE (Sample)</span>
+      <span class="live-alert-badge" id="liveAlertBadge">0</span>
+    </button>
   </div>
 
-  <!-- 3D Liquid Glass Search Bar -->
-  <div class="sw">
-    <div class="glass-search-bar">
-      <input type="text" id="scanInput" placeholder="Search... (កូដ Y158, A-1 ឬ ឆាន K-1 ឬ Barcode)" autocomplete="off" autofocus>
-      <button type="button" class="glass-search-btn" onclick="onEnter()" title="ស្វែងរក / Enter" aria-label="Search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="7"/>
-          <line x1="20" y1="20" x2="16.2" y2="16.2"/>
-        </svg>
+  <!-- =========================================================
+       VIEW 1: MAIN STOCK COUNTING VIEW
+       ========================================================= -->
+  <div id="stockViewPanel" class="view-panel">
+    <div class="progress">
+      <span id="progA">រាប់ហើយ 0/0 កូដ</span>
+      <span id="progB"></span>
+    </div>
+
+    <div class="sw">
+      <div class="glass-search-bar">
+        <input type="text" id="scanInput" placeholder="Search... (កូដ Y158, A-1 ឬ ឆាន K-1 ឬ Barcode)" autocomplete="off" autofocus>
+        <button type="button" class="glass-search-btn" onclick="onEnter()" title="ស្វែងរក / Enter" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="glass-channel-only-row">
+        <div class="glass-code-hint" id="glassNavPos" onclick="openShelfModalForCurrent()" title="ចុចមើល និង Search តារាងឆាន">
+          <svg class="shelf-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v18"/><path d="M20 3v18"/><path d="M4 7h16"/><path d="M4 13h16"/><path d="M4 19h16"/><rect x="7" y="4" width="4" height="3" rx="0.6" fill="currentColor" opacity=".35"/><rect x="13" y="10" width="4" height="3" rx="0.6" fill="currentColor" opacity=".35"/></svg>
+          <span id="glassNavPosText">ឆាន —</span>
+        </div>
+      </div>
+
+      <div class="drop" id="drop"></div>
+    </div>
+
+    <div class="search-shelf-banner" id="searchShelfBanner" onclick="openShelfModalForCurrent()">
+      <span class="ssb-badge" id="ssbBadge">
+        <svg class="shelf-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v18"/><path d="M20 3v18"/><path d="M4 7h16"/><path d="M4 13h16"/><path d="M4 19h16"/></svg>
+        <span id="ssbBadgeText">ឆាន —</span>
+      </span>
+      <span class="ssb-code" id="ssbCode">កូដ: —</span>
+    </div>
+
+    <div class="card" id="card">
+      <div class="ch">
+        <div style="min-width:0;flex:1.1">
+          <div class="code" id="dCode" onclick="copyCodeOnly()" title="ចុចដើម្បី Copy កូដ"></div>
+          <div class="pname" id="dName"></div>
+          <div class="tags-row">
+            <span class="exp-tag" id="dExpStatus" style="display:none"></span>
+          </div>
+        </div>
+        <div class="shelf-mini-box" id="dShelfMini" onclick="openShelfModalForCurrent()" title="ចុចដើម្បីមើល Search ឬ Note ឆាន">
+          <div class="shelf-mini-hdr">
+            <span class="shelf-trophy-badge" id="dShelfBadge">
+              <svg class="shelf-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v18"/><path d="M20 3v18"/><path d="M4 7h16"/><path d="M4 13h16"/><path d="M4 19h16"/></svg>
+              <span id="dShelfBadgeText">ឆាន —</span>
+            </span>
+            <div class="shelf-multi-tabs" id="dShelfTabs" onclick="event.stopPropagation()"></div>
+          </div>
+          <div class="shelf-mini-grid" id="dShelfGrid"></div>
+          <div class="shelf-mini-loc" id="dShelfLoc">ឆាន —</div>
+        </div>
+        <div class="pr"><div class="price" id="dPrice"></div><div class="date" id="dDate"></div></div>
+      </div>
+      <div id="dVars" style="padding:6px 0"></div>
+      <div class="foot">
+        <div class="foot-left">
+          <span class="sl" id="dSys"></span>
+          <span class="foot-channel-tag" id="dFootChannel">
+            <svg class="shelf-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v18"/><path d="M20 3v18"/><path d="M4 7h16"/><path d="M4 13h16"/><path d="M4 19h16"/></svg>
+            <span id="dFootChannelText">ឆាន —</span>
+          </span>
+        </div>
+        <span class="sv" id="dAct"></span>
+      </div>
+    </div>
+
+    <div class="bar">
+      <button class="ab btn-undo" onclick="undo()">
+        <span id="icoUndo"></span>
+        <span>Undo</span>
+      </button>
+      <button class="ab btn-png" id="btnPng" onclick="downloadPNG()">
+        <span class="dot"></span>
+        <span id="icoPng"></span>
+        <span>Save PNG</span>
+      </button>
+      <button class="ab btn-tg" id="btnTg" onclick="copyTelegram()">
+        <span class="dot"></span>
+        <span id="icoTg"></span>
+        <span>Telegram</span>
+      </button>
+      <button class="ab btn-edit" onclick="openEdit()">
+        <span id="icoEdit"></span>
+        <span>កែប្រែ</span>
       </button>
     </div>
 
-    <div class="glass-channel-only-row">
-      <div class="glass-code-hint" id="glassNavPos" onclick="openShelfModalForCurrent()" title="ចុចមើល និង Search តារាងឆាន">
-        <svg class="shelf-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v18"/><path d="M20 3v18"/><path d="M4 7h16"/><path d="M4 13h16"/><path d="M4 19h16"/><rect x="7" y="4" width="4" height="3" rx="0.6" fill="currentColor" opacity=".35"/><rect x="13" y="10" width="4" height="3" rx="0.6" fill="currentColor" opacity=".35"/></svg>
-        <span id="glassNavPosText">ឆាន —</span>
+    <div class="pills" id="pills"></div>
+  </div>
+
+  <!-- =========================================================
+       VIEW 2: DEDICATED LIVE SAMPLE TRACKER VIEW
+       ========================================================= -->
+  <div id="liveViewPanel" class="view-panel" style="display:none">
+    <div class="live-hero-card">
+      <div class="live-mode-row">
+        <button type="button" class="live-dir-btn active-ret" id="liveDirRetBtn" onclick="setLiveScanDirection('return')">
+          📥 ទម្លាក់ Sample មកវិញ (+1)
+        </button>
+        <button type="button" class="live-dir-btn" id="liveDirOutBtn" onclick="setLiveScanDirection('out')">
+          📤 ដក Sample ទៅ Live (+1)
+        </button>
       </div>
-    </div>
 
-    <div class="drop" id="drop"></div>
-  </div>
+      <div class="live-scan-bar" id="liveScanBar">
+        <input type="text" id="liveScanInput" placeholder="Scan Barcode / កូដ (Scan ១ បាន ១, Scan ២ បាន ២)..." autocomplete="off">
+        <button type="button" class="live-scan-go" id="liveScanGoBtn" onclick="onLiveScanEnter()">+ Scan</button>
+      </div>
 
-  <!-- Instant Search/Scan Shelf Location Banner -->
-  <div class="search-shelf-banner" id="searchShelfBanner" onclick="openShelfModalForCurrent()">
-    <span class="ssb-badge" id="ssbBadge">
-      <svg class="shelf-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v18"/><path d="M20 3v18"/><path d="M4 7h16"/><path d="M4 13h16"/><path d="M4 19h16"/></svg>
-      <span id="ssbBadgeText">ឆាន —</span>
-    </span>
-    <span class="ssb-code" id="ssbCode">កូដ: —</span>
-  </div>
-
-  <div class="card" id="card">
-    <div class="ch">
-      <div style="min-width:0;flex:1.1">
-        <div class="code" id="dCode" onclick="copyCodeOnly()" title="ចុចដើម្បី Copy កូដ"></div>
-        <div class="pname" id="dName"></div>
-        <div class="tags-row">
-          <span class="exp-tag" id="dExpStatus" style="display:none"></span>
+      <div class="live-dates-strip">
+        <div class="live-date-box">
+          <label>📅 ថ្ងៃយកទៅ Live</label>
+          <input type="date" id="liveDateOutInput">
         </div>
-      </div>
-      <div class="shelf-mini-box" id="dShelfMini" onclick="openShelfModalForCurrent()" title="ចុចដើម្បីមើល Search ឬ Note ឆាន">
-        <div class="shelf-mini-hdr">
-          <span class="shelf-trophy-badge" id="dShelfBadge">
-            <svg class="shelf-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v18"/><path d="M20 3v18"/><path d="M4 7h16"/><path d="M4 13h16"/><path d="M4 19h16"/></svg>
-            <span id="dShelfBadgeText">ឆាន —</span>
-          </span>
-          <div class="shelf-multi-tabs" id="dShelfTabs" onclick="event.stopPropagation()"></div>
+        <div class="live-date-box">
+          <label>📥 ថ្ងៃទម្លាក់មក Stock</label>
+          <input type="date" id="liveDateRetInput">
         </div>
-        <div class="shelf-mini-grid" id="dShelfGrid"></div>
-        <div class="shelf-mini-loc" id="dShelfLoc">ឆាន —</div>
+        <button type="button" class="live-add-manual-btn" onclick="openLiveManualModal()">+ ថែមថ្មី</button>
       </div>
-      <div class="pr"><div class="price" id="dPrice"></div><div class="date" id="dDate"></div></div>
+
+      <!-- Multi-Variant / Duplicate Code Drop-down Rows (ពេលបាញ់កូដសែន ទម្លាក់ជាជួរទៅក្រោម) -->
+      <div class="live-multi-tray" id="liveMultiTray">
+        <div class="live-multi-hdr">
+          <span style="font-size:12.5px;font-weight:800;color:#b45309" id="liveMultiTitle">⚡ រកឃើញច្រើនពណ៌ / Size — ចុចរើសខាងក្រោម៖</span>
+          <button type="button" style="border:none;background:#f3f4f6;color:#6b7280;border-radius:999px;width:22px;height:22px;font-weight:800;cursor:pointer" onclick="closeLiveMultiTray()">×</button>
+        </div>
+        <div id="liveMultiRows"></div>
+      </div>
     </div>
-    <div id="dVars" style="padding:6px 0"></div>
-    <div class="foot">
-      <div class="foot-left">
-        <span class="sl" id="dSys"></span>
-        <span class="foot-channel-tag" id="dFootChannel">
-          <svg class="shelf-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v18"/><path d="M20 3v18"/><path d="M4 7h16"/><path d="M4 13h16"/><path d="M4 19h16"/></svg>
-          <span id="dFootChannelText">ឆាន —</span>
-        </span>
+
+    <!-- Live Sample Summary Cards -->
+    <div class="live-stats-grid">
+      <div class="live-stat-card">
+        <div class="live-stat-num" style="color:#d97706" id="liveStatOut">0</div>
+        <div class="live-stat-lbl">📤 Sample ទៅ Live</div>
       </div>
-      <span class="sv" id="dAct"></span>
+      <div class="live-stat-card">
+        <div class="live-stat-num" style="color:#16a34a" id="liveStatRet">0</div>
+        <div class="live-stat-lbl">📥 ទម្លាក់មកវិញ</div>
+      </div>
+      <div class="live-stat-card">
+        <div class="live-stat-num" style="color:#dc2626" id="liveStatPend">0</div>
+        <div class="live-stat-lbl">🔴 រង់ចាំ Stock ឆែក</div>
+      </div>
+    </div>
+
+    <!-- Date & Status Filter Bar -->
+    <div class="live-filter-bar" id="liveFilterBar">
+      <button type="button" class="lf-chip on" data-f="today" onclick="setLiveFilter('today')">ថ្ងៃនេះ</button>
+      <button type="button" class="lf-chip" data-f="yesterday" onclick="setLiveFilter('yesterday')">ម្សិលមិញ</button>
+      <button type="button" class="lf-chip" data-f="pending" onclick="setLiveFilter('pending')">🔴 មិនទាន់ឆែក</button>
+      <button type="button" class="lf-chip" data-f="missing" onclick="setLiveFilter('missing')">🟡 ជាប់នៅ Live</button>
+      <button type="button" class="lf-chip" data-f="all" onclick="setLiveFilter('all')">ទាំងអស់</button>
+    </div>
+
+    <!-- Scrollable Live Sample Table -->
+    <div class="live-table-card" id="liveTableCard">
+      <div class="live-table-scroll">
+        <table class="live-tbl">
+          <thead>
+            <tr>
+              <th>កូដ / ពណ៌ / Size</th>
+              <th>ទៅ Live</th>
+              <th>ទម្លាក់មក</th>
+              <th>ថ្ងៃខែ / ឆាន</th>
+              <th>ស្ថានភាព Stock</th>
+            </tr>
+          </thead>
+          <tbody id="liveTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="live-bottom-actions">
+      <button type="button" class="btn" style="margin-top:0" onclick="exportLivePNG()">📸 Save PNG តារាង LIVE</button>
+      <button type="button" class="btn blue" style="margin-top:0" onclick="copyLiveTelegram()">✈️ Copy ផ្ញើ Telegram</button>
     </div>
   </div>
-
-  <div class="bar">
-    <button class="ab btn-undo" onclick="undo()">
-      <span id="icoUndo"></span>
-      <span>Undo</span>
-    </button>
-    <button class="ab btn-png" id="btnPng" onclick="downloadPNG()">
-      <span class="dot"></span>
-      <span id="icoPng"></span>
-      <span>Save PNG</span>
-    </button>
-    <button class="ab btn-tg" id="btnTg" onclick="copyTelegram()">
-      <span class="dot"></span>
-      <span id="icoTg"></span>
-      <span>Telegram</span>
-    </button>
-    <button class="ab btn-edit" onclick="openEdit()">
-      <span id="icoEdit"></span>
-      <span>កែប្រែ</span>
-    </button>
-  </div>
-
-  <div class="pills" id="pills"></div>
 </main>
 
 <!-- FULL-SCREEN LIQUID GLASS CASH OUT / CASIO CALCULATOR -->
@@ -625,7 +1042,38 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:12px 16px 40
   </div>
 </section>
 
-<!-- Shelf Rack Map Modal (Select ប្រឡោះ -> ចុច + ដាក់ចូលប្រឡោះនោះ Auto + Save Auto) -->
+<!-- Live Add / Edit Sample Item Modal -->
+<div class="mbg" id="liveItemModal" onclick="if(event.target===this)closeM('liveItemModal')">
+  <div class="sheet" style="background:#fff">
+    <div class="sh">
+      <h3 id="liveModalTitle">+ បន្ថែម / កែប្រែ Sample LIVE</h3>
+      <button class="sh-done" onclick="closeM('liveItemModal')">បិទ</button>
+    </div>
+    <input type="hidden" id="lmEditId">
+    <div class="g2">
+      <div><label class="lbl">កូដអីវ៉ាន់ *</label><input class="inp" id="lmCode" placeholder="ឧ. Y158, 9H"></div>
+      <div><label class="lbl">ឈ្មោះអីវ៉ាន់</label><input class="inp" id="lmName" placeholder="ឧ. ស្បែកជើង / កាបូប"></div>
+    </div>
+    <div class="g2">
+      <div><label class="lbl">ពណ៌ (Color)</label><input class="inp" id="lmColor" placeholder="ឧ. ខ្មៅ, ស"></div>
+      <div><label class="lbl">ទំហំ (Size)</label><input class="inp" id="lmSize" placeholder="ឧ. 38, M, Free"></div>
+    </div>
+    <div class="g2">
+      <div><label class="lbl">ចំនួនយកទៅ Live</label><input class="inp" type="number" min="0" id="lmOutQty" value="1"></div>
+      <div><label class="lbl">ចំនួនទម្លាក់មក Stock</label><input class="inp" type="number" min="0" id="lmRetQty" value="1"></div>
+    </div>
+    <div class="g2">
+      <div><label class="lbl">📅 ថ្ងៃយកទៅ Live</label><input class="inp" type="date" id="lmDateOut"></div>
+      <div><label class="lbl">📥 ថ្ងៃទម្លាក់មក Stock</label><input class="inp" type="date" id="lmDateRet"></div>
+    </div>
+    <label class="lbl">ចំណាំបន្ថែម (Note អ្នក Live / Stock)</label>
+    <input class="inp" id="lmNote" placeholder="ឧ. ទម្លាក់មកគ្រប់ចំនួន ឬ ប្រឡាក់បន្តិច...">
+    <button class="btn" onclick="saveLiveModalItem()">💾 រក្សាទុក & Sync LIVE</button>
+    <button class="btn rd" id="lmDeleteBtn" style="display:none" onclick="deleteLiveModalItem()">🗑️ លុបជួរនេះចេញ</button>
+  </div>
+</div>
+
+<!-- Shelf Rack Map Modal -->
 <div class="mbg" id="shelfModal" onclick="if(event.target===this)closeM('shelfModal')">
   <div class="sheet" style="background:#f2f2f7">
     <div class="sh">
@@ -927,7 +1375,7 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:12px 16px 40
           <div class="ios-ico" style="background:#007aff">☁️</div>
           <div>
             <div class="ios-lbl">Save ទៅ Cloud (Firebase)</div>
-            <div class="ios-sub">ផ្ញើទិន្នន័យមេទៅក្រុមការងារទាំងអស់</div>
+            <div class="ios-sub">ផ្ញើទិន្នន័យមេ & LIVE ទៅក្រុមការងារទាំងអស់</div>
           </div>
         </div>
         <div class="ios-right">
@@ -941,7 +1389,7 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:12px 16px 40
           <div class="ios-ico" style="background:#5ac8fa">⬇️</div>
           <div>
             <div class="ios-lbl">ទាញទិន្នន័យពី Cloud</div>
-            <div class="ios-sub">ទាញ Catalog & រូបថ្មីពីក្រុមការងារ</div>
+            <div class="ios-sub">ទាញ Catalog, LIVE & រូបថ្មីពីក្រុមការងារ</div>
           </div>
         </div>
         <div class="ios-right">
@@ -1017,7 +1465,7 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:12px 16px 40
         <div class="ios-row-left">
           <div class="ios-ico" style="background:#34c759">📊</div>
           <div>
-            <div class="ios-lbl">ទាញយក Excel លទ្ធផល</div>
+            <div class="ios-lbl">ទាញយក Excel លទ្ធផល (ស្តុក + LIVE)</div>
             <div class="ios-sub" id="stats">រាប់ហើយ 0 កូដ</div>
           </div>
         </div>
@@ -1090,6 +1538,7 @@ const MAX_GIFS=20;
 const DEFAULT_FIREBASE_DB_URL='https://stok-8afca-default-rtdb.asia-southeast1.firebasedatabase.app';
 const CLOUD_SHARED_NODE='khim_stock_shared_catalog';
 const SHELF_NOTES_NODE='khim_shelf_notes_sync';
+const LIVE_CLOUD_NODE='khim_live_samples_sync';
 const ANDROID_APK_URL='https://github.com/skhm1111-code/skhm1111-code.github.io/releases/latest/download/KHIM-Stock.apk';
 const DEFAULT_SHELF_SHEET_URL='https://docs.google.com/spreadsheets/d/1Vbaa5NgbN5iL7vLe1skF2TB3YSgHOgN9mTGS1VPunFA/edit?usp=sharing';
 
@@ -1098,6 +1547,10 @@ const SHELF_ICON_SVG=`<svg class="shelf-svg-ico" viewBox="0 0 24 24" fill="none"
 const KH_DIGITS={'០':'0','១':'1','២':'2','៣':'3','៤':'4','៥':'5','៦':'6','៧':'7','៨':'8','៩':'9'};
 const normDigits=s=>String(s||'').replace(/[០-៩]/g,d=>KH_DIGITS[d]||d);
 const normCode=s=>normDigits(s).trim().toUpperCase().replace(/\s+/g,'');
+
+const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+const yesterdayISO=()=>{const d=new Date(Date.now()-86400000);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+const fmtShortDate=iso=>{if(!iso)return '—';const p=String(iso).split('-');return p.length===3?`${p[2]}.${p[1]}.${p[0].slice(-2)}`:iso;};
 
 const UI_THEMES={
   green :{g:'#14532d',g2:'#166534',gs:'#dcfce7',rgb:'20,83,45'},
@@ -1191,7 +1644,7 @@ function setIconPack(packName){meta.iconPack=packName;applyUiThemeAndIcons();sav
     x.font='800 32px "Plus Jakarta Sans",sans-serif';x.fillText('STOCK',256,464);
     const pngUrl=c.toDataURL('image/png');
     $('iosIcon').href=pngUrl;$('favIcon').href=pngUrl;
-    const manifest={name:'KHIM - រាប់ស្តុក',short_name:'KHIM Stock',start_url:location.href,display:'standalone',background_color:'#ffffff',theme_color:'#14532d',icons:[{src:pngUrl,sizes:'512x512',type:'image/png'}]};
+    const manifest={name:'KHIM - រាប់ស្តុក & LIVE',short_name:'KHIM Stock',start_url:location.href,display:'standalone',background_color:'#ffffff',theme_color:'#14532d',icons:[{src:pngUrl,sizes:'512x512',type:'image/png'}]};
     $('manifestLink').href=URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:'application/json'}));
   }catch(e){}
 })();
@@ -1201,15 +1654,16 @@ const SAMPLE=[{shortCode:'Y158',name:'ច្រាស់ដុសធ្មេញ
 
 let catalog=[];
 let ledger={};
+let liveSamples=[];
 let meta={
   active:'',sync:'',exported:{},logoFlipped:false,stageEnabled:true,darkMode:false,updatedAt:0,
-  uiTheme:'green',iconPack:'outline',
+  uiTheme:'green',iconPack:'outline',appMode:'stock',
   apkUrl:'',firebaseUrl:DEFAULT_FIREBASE_DB_URL,
   tableFont:"'Kantumruy Pro','Plus Jakarta Sans',sans-serif",
   customFontData:'',customFontLabel:''
 };
 let gifs=[], gifIdx=0;
-let index=new Map(), dups=new Set();
+let index=new Map(), indexMulti=new Map(), dups=new Set();
 let shelfCodeIndex=new Map();
 let undoStack=[], hlKey=null;
 let isSyncingCloud=false;
@@ -1262,6 +1716,28 @@ function getApkUrl(){return (meta.apkUrl && meta.apkUrl.trim()) || ANDROID_APK_U
 function saveApkUrl(val){meta.apkUrl=(val||'').trim();save('meta');toast('បានរក្សាទុក Link APK');}
 function downloadAndroidApk(){const url=getApkUrl();if(!url){toast('សូមដាក់ Link File .apk ក្នុង Settings ជាមុនសិន','warn');openM('adminModal');return;}window.open(url,'_blank','noopener');}
 function applyHeaderFlip(){const hdr=$('mainHeader');if(hdr)hdr.classList.toggle('flipped',!!meta.logoFlipped);}
+
+/* Smooth App Mode Switcher: Stock vs LIVE */
+function switchAppMode(mode){
+  meta.appMode = (mode==='live') ? 'live' : 'stock';
+  const isLive = meta.appMode==='live';
+  const btnS=$('tabBtnStock'), btnL=$('tabBtnLive');
+  const panS=$('stockViewPanel'), panL=$('liveViewPanel');
+  if(btnS)btnS.className='mode-tab-btn'+(isLive?'':' active-stock');
+  if(btnL)btnL.className='mode-tab-btn'+(isLive?' active-live':'');
+  if(panS)panS.style.display=isLive?'none':'block';
+  if(panL)panL.style.display=isLive?'block':'none';
+  save('meta');
+  if(isLive){
+    if($('liveDateOutInput') && !$('liveDateOutInput').value)$('liveDateOutInput').value=todayISO();
+    if($('liveDateRetInput') && !$('liveDateRetInput').value)$('liveDateRetInput').value=todayISO();
+    renderLiveView();
+    setTimeout(()=>$('liveScanInput')?.focus(),90);
+  }else{
+    render();
+    setTimeout(()=>$('scanInput')?.focus(),90);
+  }
+}
 
 let stageSwapTimer;
 function toggleDrawer(id){const el=$(id);if(el)el.classList.toggle('open');}
@@ -1318,13 +1794,20 @@ async function syncSharedToCloud(notify){
   updateCloudStrip('⏳ កំពុង Save ទៅ Firebase...','សូមរង់ចាំបន្តិច');
   try{
     meta.updatedAt=Date.now();
-    const res=await fetch(`${fbUrl}/${CLOUD_SHARED_NODE}.json`,{
-      method:'PUT',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({updatedAt:meta.updatedAt,gifs,catalog,tableFont:meta.tableFont,shelfRacks:shelfData.racks,shelfNotes:shelfData.notes})
-    });
-    if(!res.ok)throw new Error('HTTP '+res.status);
-    setBadge('☁️ Shared Synced');updateCloudStrip('☁️ បាន Save ទៅ Firebase រួចរាល់',`${catalog.length} កូដ • ក្រុមការងារប្រើរួមគ្នាបានភ្លាម`);
+    const [resMain]=await Promise.all([
+      fetch(`${fbUrl}/${CLOUD_SHARED_NODE}.json`,{
+        method:'PUT',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({updatedAt:meta.updatedAt,gifs,catalog,tableFont:meta.tableFont,shelfRacks:shelfData.racks,shelfNotes:shelfData.notes})
+      }),
+      fetch(`${fbUrl}/${LIVE_CLOUD_NODE}.json`,{
+        method:'PUT',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({updatedAt:meta.updatedAt,items:liveSamples})
+      }).catch(()=>null)
+    ]);
+    if(!resMain.ok)throw new Error('HTTP '+resMain.status);
+    setBadge('☁️ Shared Synced');updateCloudStrip('☁️ បាន Save ទៅ Firebase រួចរាល់',`${catalog.length} កូដ • LIVE ${liveSamples.length} មុខ`);
     if(notify)toast('✓ Save & ផ្ញើទៅ Firebase រួចរាល់!');
   }catch(e){
     setBadge('Local · Offline');updateCloudStrip('⚠️ Save ក្នុងម៉ាស៊ីន','ចុច Settings ដើម្បីពិនិត្យ Firebase');
@@ -1336,14 +1819,23 @@ async function pullSharedFromCloud(notify){
   const fbUrl=getFirebaseUrl();if(!fbUrl || isSyncingCloud)return;
   isSyncingCloud=true;
   try{
-    const [res, notesRes]=await Promise.all([
+    const [res, notesRes, liveRes]=await Promise.all([
       fetch(`${fbUrl}/${CLOUD_SHARED_NODE}.json?_t=${Date.now()}`,{cache:'no-store'}),
-      fetch(`${fbUrl}/${SHELF_NOTES_NODE}.json?_t=${Date.now()}`,{cache:'no-store'}).catch(()=>null)
+      fetch(`${fbUrl}/${SHELF_NOTES_NODE}.json?_t=${Date.now()}`,{cache:'no-store'}).catch(()=>null),
+      fetch(`${fbUrl}/${LIVE_CLOUD_NODE}.json?_t=${Date.now()}`,{cache:'no-store'}).catch(()=>null)
     ]);
     if(!res.ok)throw new Error('HTTP '+res.status);
     const data=await res.json();
     let liveNotes=null;
     if(notesRes && notesRes.ok){try{liveNotes=await notesRes.json();}catch(_){}}
+    if(liveRes && liveRes.ok){
+      try{
+        const lData=await liveRes.json();
+        if(lData && Array.isArray(lData.items)){
+          mergeLiveSamplesFromCloud(lData.items, notify);
+        }
+      }catch(_){}
+    }
 
     if(data){
       if(Array.isArray(data.gifs) && data.gifs.length){gifs=data.gifs.slice(0,MAX_GIFS);gifIdx=0;renderStage(true);renderGifGrid();save('gifs');}
@@ -1370,8 +1862,8 @@ async function pullSharedFromCloud(notify){
       shelfData.notes={...shelfData.notes,...liveNotes};
       saveShelfData();
     }
-    render();setBadge('☁️ Shared Synced');updateCloudStrip('☁️ ទិន្នន័យរួមសកម្ម',`${catalog.length} កូដ`);
-    if(notify)toast('✓ ទាញ Catalog & Note ថ្មីពី Firebase រួចរាល់!');
+    render();renderLiveView();setBadge('☁️ Shared Synced');updateCloudStrip('☁️ ទិន្នន័យរួមសកម្ម',`${catalog.length} កូដ • LIVE ${liveSamples.length} មុខ`);
+    if(notify)toast('✓ ទាញ Catalog, LIVE & Note ថ្មីពី Firebase រួចរាល់!');
   }catch(e){if(notify)toast('ទាញពី Firebase មិនបាន','err');}
   finally{isSyncingCloud=false;}
 }
@@ -1384,8 +1876,8 @@ function handleQuickMasterDrop(ev){
       try{
         const d=JSON.parse(r.result);const list=Array.isArray(d)?d:(Array.isArray(d.catalog)?d.catalog:null);
         if(!list||!list.length)throw new Error('Invalid JSON');
-        catalog=list;if(d.ledger&&typeof d.ledger==='object')ledger=d.ledger;if(Array.isArray(d.gifs))gifs=d.gifs.slice(0,MAX_GIFS);
-        meta.sync=fmtDate();meta.active=catalog[0].shortCode;buildIndex();renderStage(true);save('catalog','ledger','meta','gifs');render();
+        catalog=list;if(d.ledger&&typeof d.ledger==='object')ledger=d.ledger;if(Array.isArray(d.liveSamples))liveSamples=d.liveSamples;if(Array.isArray(d.gifs))gifs=d.gifs.slice(0,MAX_GIFS);
+        meta.sync=fmtDate();meta.active=catalog[0].shortCode;buildIndex();renderStage(true);save('catalog','ledger','liveSamples','meta','gifs');render();renderLiveView();
         await syncSharedToCloud(true);
       }catch(err){toast('File JSON មិនត្រឹមត្រូវ!','err');}
       ev.target.value='';
@@ -1502,10 +1994,10 @@ async function idbPutMany(o){
   const db=await idb();return new Promise((res,rej)=>{const t=db.transaction('kv','readwrite'),s=t.objectStore('kv');for(const k in o)s.put(o[k],k);t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error);});
 }
 const dirty=new Set();let saveTimer;
-function save(...keys){keys.forEach(k=>dirty.add(k));setBadge('កំពុងរក្សា…');clearTimeout(saveTimer);saveTimer=setTimeout(flush,80);}
+function save(...keys){keys.forEach(k=>dirty.add(k));setBadge('កំពុងរក្សា…');clearTimeout(saveTimer);saveTimer=setTimeout(flush,70);}
 async function flush(){
   clearTimeout(saveTimer);if(!dirty.size)return;
-  const src={catalog,ledger,meta,gifs},out={};dirty.forEach(k=>out[k]=src[k]);dirty.clear();
+  const src={catalog,ledger,liveSamples,meta,gifs},out={};dirty.forEach(k=>out[k]=src[k]);dirty.clear();
   try{await idbPutMany(out);setBadge('✓ Saved '+(meta.sync?'· '+meta.sync:''));}catch(e){setBadge('✓ Local '+(meta.sync?'· '+meta.sync:''));}
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
@@ -1528,23 +2020,434 @@ function beep(ok){
   if(navigator.vibrate)navigator.vibrate(ok?30:[120,60,120]);
 }
 let toastT;
-function toast(msg,type='ok'){const t=$('toast');t.textContent=msg;t.className=type;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',type==='err'?3200:2600)}
+function toast(msg,type='ok'){const t=$('toast');t.textContent=msg;t.className=type;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',type==='err'?3200:2500)}
 
 function buildIndex(){
-  index=new Map();dups=new Set();
+  index=new Map();indexMulti=new Map();dups=new Set();
   catalog.forEach(p=>p.variants.forEach(v=>{
     [v.barcode,v.pCode].forEach(k=>{
       if(!k)return;const kl=normCode(k),ex=index.get(kl);
+      if(!indexMulti.has(kl))indexMulti.set(kl,[]);
+      indexMulti.get(kl).push({p,v});
       if(ex&&ex.v!==v)dups.add(kl);else index.set(kl,{p,v});
     });
   }));
+}
+
+function parseColorAndSize(rawAttr){
+  const s=String(rawAttr||'').trim();
+  if(!s || s==='-')return {color:'-',size:''};
+  const parts=s.split(/\s*[-–—/|]\s*/);
+  if(parts.length>=2){
+    const maybeSize=parts[parts.length-1].trim();
+    if(/^(?:\d{2,3}|XXS|XS|S|M|L|XL|XXL|2XL|3XL|4XL|FREE)$/i.test(maybeSize)){
+      return {color:parts.slice(0,-1).join(' - ')||'-', size:maybeSize.toUpperCase()};
+    }
+  }
+  const mTrail=s.match(/^(.+?)\s+((?:\d{2,3}|XXS|XS|S|M|L|XL|XXL|2XL|3XL|4XL|FREE))$/i);
+  if(mTrail)return {color:mTrail[1].trim(), size:mTrail[2].toUpperCase()};
+  return {color:s, size:''};
 }
 
 function bump(p,v,d){const key=vKey(p,v),prev=ledger[key]?ledger[key].n:null,cur=prev||0,n=Math.max(0,cur+d);undoStack.push({key,prev});if(undoStack.length>50)undoStack.shift();ledger[key]={n,t:Date.now()};save('ledger','meta');}
 function setCount(p,v,n){const key=vKey(p,v),prev=ledger[key]?ledger[key].n:null;undoStack.push({key,prev});ledger[key]={n:Math.max(0,n|0),t:Date.now()};save('ledger');}
 function undo(){const u=undoStack.pop();if(!u)return toast('គ្មានអ្វីត្រូវ Undo','warn');if(u.prev===null)delete ledger[u.key];else ledger[u.key]={n:u.prev,t:Date.now()};save('ledger');render();toast('Undo រួចរាល់');}
 
-/* តារាងឆាន — Select ប្រឡោះ -> ចុច + ដាក់ចូលប្រឡោះនោះ Auto + Save Auto */
+/* =========================================================
+   LIVE SAMPLE TRACKER ENGINE (Scan 1->1, Scan 2->2, Multi-Row)
+   ========================================================= */
+let liveScanDir='return'; // 'return' | 'out'
+let liveFilterMode='today';
+let liveCloudPushTimer=null;
+
+function setLiveScanDirection(dir){
+  liveScanDir = (dir==='out') ? 'out' : 'return';
+  const isOut = liveScanDir==='out';
+  if($('liveDirRetBtn'))$('liveDirRetBtn').className='live-dir-btn'+(isOut?'':' active-ret');
+  if($('liveDirOutBtn'))$('liveDirOutBtn').className='live-dir-btn'+(isOut?' active-out':'');
+  if($('liveScanBar'))$('liveScanBar').classList.toggle('mode-out',isOut);
+  if($('liveScanGoBtn'))$('liveScanGoBtn').textContent=isOut?'+ យកទៅ Live':'+ ទម្លាក់មក';
+  $('liveScanInput')?.focus();
+}
+
+function setLiveFilter(mode){
+  liveFilterMode=mode;
+  document.querySelectorAll('#liveFilterBar .lf-chip').forEach(btn=>btn.classList.toggle('on',btn.dataset.f===mode));
+  renderLiveView();
+}
+
+function scheduleLiveCloudPush(){
+  const fbUrl=getFirebaseUrl();if(!fbUrl)return;
+  clearTimeout(liveCloudPushTimer);
+  liveCloudPushTimer=setTimeout(async()=>{
+    try{
+      await fetch(`${fbUrl}/${LIVE_CLOUD_NODE}.json`,{
+        method:'PUT',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({updatedAt:Date.now(),items:liveSamples})
+      });
+    }catch(_){}
+  },550);
+}
+
+function mergeLiveSamplesFromCloud(cloudItems, notify=false){
+  if(!Array.isArray(cloudItems))return;
+  const map=new Map();
+  liveSamples.forEach(x=>{if(x&&x.id)map.set(x.id,x);});
+  cloudItems.forEach(c=>{
+    if(!c||!c.id)return;
+    const loc=map.get(c.id);
+    if(!loc || (c.updatedAt||0) > (loc.updatedAt||0))map.set(c.id,c);
+  });
+  liveSamples=[...map.values()].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  save('liveSamples');
+  updateLiveBadge();
+  if(meta.appMode==='live')renderLiveView();
+}
+
+function updateLiveBadge(){
+  const pendCount=liveSamples.filter(x=>(x.retQty||0)>0 && !x.verified).length;
+  const b=$('liveAlertBadge');
+  if(!b)return;
+  if(pendCount>0){b.textContent=String(pendCount);b.classList.add('show');}
+  else{b.textContent='0';b.classList.remove('show');}
+}
+
+function recordLiveSampleAction({shortCode, name, color, size, pCode, barcode, dir, delta=1}){
+  const code=normCode(shortCode);if(!code)return;
+  const col=String(color||'-').trim()||'-';
+  const sz=String(size||'').trim().toUpperCase();
+  const dateOut=($('liveDateOutInput')?.value)||todayISO();
+  const dateRet=($('liveDateRetInput')?.value)||todayISO();
+  const activeDate = (dir==='out') ? dateOut : dateRet;
+
+  // Match existing row by same code + color + size + active day
+  let item=liveSamples.find(x=>
+    normCode(x.shortCode)===code &&
+    (x.color||'-')===col &&
+    (x.size||'')===sz &&
+    ((dir==='out' && x.dateOut===activeDate) || (dir==='return' && (x.dateRet===activeDate || (!x.dateRet && x.dateOut===activeDate))))
+  );
+
+  if(!item){
+    item={
+      id:'lv_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),
+      shortCode:code,
+      name:name||code,
+      color:col,
+      size:sz,
+      pCode:pCode||'',
+      barcode:barcode||'',
+      outQty:0,
+      retQty:0,
+      dateOut:dateOut,
+      dateRet:(dir==='return')?dateRet:'',
+      verified:false,
+      note:'',
+      updatedAt:Date.now()
+    };
+    liveSamples.unshift(item);
+  }
+
+  if(dir==='out'){
+    item.outQty=Math.max(0,(item.outQty||0)+delta);
+    if(!item.dateOut)item.dateOut=dateOut;
+  }else{
+    item.retQty=Math.max(0,(item.retQty||0)+delta);
+    item.dateRet=dateRet;
+    item.verified=false; // Needs Stock verification
+  }
+  item.updatedAt=Date.now();
+  // Move touched row to top for instant visual feedback
+  liveSamples=[item, ...liveSamples.filter(x=>x.id!==item.id)];
+  save('liveSamples');
+  updateLiveBadge();
+  renderLiveView();
+  scheduleLiveCloudPush();
+  beep(true);
+
+  const locs=findCodeLocations(code);
+  const rackTxt=locs.length?` • ឆាន ${[...new Set(locs.map(x=>x.rackId))].join(', ')}`:'';
+  const attrTxt=[col!=='-'?col:'', sz].filter(Boolean).join(' / ');
+  toast(dir==='out'
+    ? `📤 យកទៅ Live: ${code}${attrTxt?' ('+attrTxt+')':''} = ${item.outQty}${rackTxt}`
+    : `📥 ទម្លាក់មក Stock: ${code}${attrTxt?' ('+attrTxt+')':''} = ${item.retQty}${rackTxt}`
+  );
+}
+
+function showLiveMultiTray(title, candidates){
+  const tray=$('liveMultiTray'), rows=$('liveMultiRows'), ttl=$('liveMultiTitle');
+  if(!tray||!rows)return;
+  if(ttl)ttl.textContent=title;
+  rows.innerHTML=candidates.map((c,idx)=>{
+    const attr=[c.color&&c.color!=='-'?c.color:'', c.size||''].filter(Boolean).join(' • ') || 'ទូទៅ';
+    return `<div class="live-multi-row">
+      <div style="min-width:0;flex:1">
+        <div style="font-size:13.5px;font-weight:800;color:var(--g)">${esc(c.shortCode)} <span style="color:#111827;font-weight:700">${esc(c.name)}</span></div>
+        <div style="font-size:11.5px;font-weight:700;color:#475569;margin-top:1px">${esc(attr)} ${c.pCode?'• '+esc(c.pCode):''}</div>
+      </div>
+      <div class="live-multi-actions">
+        <button type="button" class="lm-btn out" onclick="pickLiveCandidate(${idx},'out')">+1 ទៅ Live</button>
+        <button type="button" class="lm-btn ret" onclick="pickLiveCandidate(${idx},'return')">+1 ទម្លាក់មក</button>
+      </div>
+    </div>`;
+  }).join('');
+  window._liveMultiCandidates=candidates;
+  tray.classList.add('show');
+}
+
+function pickLiveCandidate(idx, dir){
+  const list=window._liveMultiCandidates||[];
+  const c=list[idx];if(!c)return;
+  recordLiveSampleAction({...c, dir, delta:1});
+}
+
+function closeLiveMultiTray(){$('liveMultiTray')?.classList.remove('show');}
+
+function onLiveScanEnter(){
+  const inp=$('liveScanInput');if(!inp)return;
+  const raw=inp.value.trim();if(!raw)return;
+  const q=normCode(raw);
+  inp.value='';
+  inp.focus();
+
+  // 1. Check Barcode / P-Code exact matches (including duplicate/shared barcodes)
+  const multiHits=indexMulti.get(q);
+  if(multiHits && multiHits.length){
+    if(multiHits.length===1){
+      closeLiveMultiTray();
+      const {p,v}=multiHits[0];
+      const {color,size}=parseColorAndSize(v.color);
+      recordLiveSampleAction({shortCode:p.shortCode,name:p.name,color,size,pCode:v.pCode,barcode:v.barcode,dir:liveScanDir,delta:1});
+      return;
+    }else{
+      // Barcode shared across multiple colors/sizes -> Drop down rows for fast selection!
+      beep(true);
+      const candidates=multiHits.map(({p,v})=>{
+        const {color,size}=parseColorAndSize(v.color);
+        return {shortCode:p.shortCode,name:p.name,color,size,pCode:v.pCode,barcode:v.barcode};
+      });
+      showLiveMultiTray(`⚡ Barcode "${q}" មាន ${candidates.length} ជួរ (រើសពណ៌/Size ខាងក្រោម)៖`, candidates);
+      return;
+    }
+  }
+
+  // 2. Check Short Code exact match (e.g. Y158, 9H)
+  const prod=catalog.find(p=>normCode(p.shortCode)===q);
+  if(prod){
+    if(prod.variants.length===1){
+      closeLiveMultiTray();
+      const v=prod.variants[0];
+      const {color,size}=parseColorAndSize(v.color);
+      recordLiveSampleAction({shortCode:prod.shortCode,name:prod.name,color,size,pCode:v.pCode,barcode:v.barcode,dir:liveScanDir,delta:1});
+      return;
+    }else{
+      // Multi-variant short code -> Drop down all color/size rows below!
+      beep(true);
+      const candidates=prod.variants.map(v=>{
+        const {color,size}=parseColorAndSize(v.color);
+        return {shortCode:prod.shortCode,name:prod.name,color,size,pCode:v.pCode,barcode:v.barcode};
+      });
+      showLiveMultiTray(`⚡ កូដ ${prod.shortCode} មាន ${candidates.length} ពណ៌/Size (ចុចបន្ថែមខាងក្រោម)៖`, candidates);
+      return;
+    }
+  }
+
+  // 3. Partial match across catalog
+  const ql=q.toLowerCase();
+  const partials=catalog.filter(p=>normCode(p.shortCode).toLowerCase().includes(ql)||p.name.toLowerCase().includes(ql)).slice(0,8);
+  if(partials.length){
+    beep(true);
+    const candidates=[];
+    partials.forEach(p=>p.variants.forEach(v=>{
+      const {color,size}=parseColorAndSize(v.color);
+      candidates.push({shortCode:p.shortCode,name:p.name,color,size,pCode:v.pCode,barcode:v.barcode});
+    }));
+    showLiveMultiTray(`🔍 លទ្ធផលស្វែងរក "${raw}" (${candidates.length} ជួរ)៖`, candidates.slice(0,15));
+    return;
+  }
+
+  // 4. Unknown new code -> Record directly as new Live Sample so fast scanning never stops!
+  closeLiveMultiTray();
+  recordLiveSampleAction({shortCode:q,name:q,color:'-',size:'',pCode:'',barcode:'',dir:liveScanDir,delta:1});
+}
+
+function adjustLiveQty(id, field, delta){
+  const item=liveSamples.find(x=>x.id===id);if(!item)return;
+  item[field]=Math.max(0,(item[field]||0)+delta);
+  if(field==='retQty' && item.retQty>0 && !item.dateRet)item.dateRet=todayISO();
+  if(field==='retQty' && delta>0)item.verified=false;
+  item.updatedAt=Date.now();
+  save('liveSamples');updateLiveBadge();renderLiveView();scheduleLiveCloudPush();
+}
+
+function toggleLiveVerified(id){
+  const item=liveSamples.find(x=>x.id===id);if(!item)return;
+  item.verified=!item.verified;
+  item.updatedAt=Date.now();
+  save('liveSamples');updateLiveBadge();renderLiveView();scheduleLiveCloudPush();
+  if(item.verified){triggerBlessingDance('✓ Stock ទទួល Sample រួចរាល់!');}
+}
+
+function openLiveManualModal(editId=''){
+  const item=editId ? liveSamples.find(x=>x.id===editId) : null;
+  $('lmEditId').value=item?item.id:'';
+  $('liveModalTitle').textContent=item?`✏️ កែប្រែ Sample ${item.shortCode}`:'+ បន្ថែម Sample LIVE ថ្មី';
+  $('lmCode').value=item?item.shortCode:'';
+  $('lmName').value=item?item.name:'';
+  $('lmColor').value=item?(item.color==='-'?'':item.color):'';
+  $('lmSize').value=item?(item.size||''):'';
+  $('lmOutQty').value=item?(item.outQty||0):1;
+  $('lmRetQty').value=item?(item.retQty||0):1;
+  $('lmDateOut').value=item?(item.dateOut||todayISO()):(($('liveDateOutInput')?.value)||todayISO());
+  $('lmDateRet').value=item?(item.dateRet||''):(($('liveDateRetInput')?.value)||todayISO());
+  $('lmNote').value=item?(item.note||''):'';
+  $('lmDeleteBtn').style.display=item?'block':'none';
+  openM('liveItemModal');
+}
+
+function saveLiveModalItem(){
+  const code=normCode($('lmCode').value);
+  if(!code)return toast('សូមបញ្ចូលកូដអីវ៉ាន់!','err');
+  const editId=$('lmEditId').value;
+  const catHit=catalog.find(p=>normCode(p.shortCode)===code);
+  const name=$('lmName').value.trim() || (catHit?catHit.name:code);
+  const color=$('lmColor').value.trim() || '-';
+  const size=$('lmSize').value.trim().toUpperCase();
+  const outQty=Math.max(0,parseInt($('lmOutQty').value,10)||0);
+  const retQty=Math.max(0,parseInt($('lmRetQty').value,10)||0);
+  const dateOut=$('lmDateOut').value || todayISO();
+  const dateRet=$('lmDateRet').value || '';
+  const note=$('lmNote').value.trim();
+
+  if(editId){
+    const item=liveSamples.find(x=>x.id===editId);
+    if(item){
+      Object.assign(item,{shortCode:code,name,color,size,outQty,retQty,dateOut,dateRet,note,updatedAt:Date.now()});
+    }
+  }else{
+    liveSamples.unshift({
+      id:'lv_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),
+      shortCode:code,name,color,size,pCode:'',barcode:'',outQty,retQty,dateOut,dateRet,verified:false,note,updatedAt:Date.now()
+    });
+  }
+  save('liveSamples');updateLiveBadge();renderLiveView();scheduleLiveCloudPush();
+  closeM('liveItemModal');
+  toast('✓ បានរក្សាទុក Sample '+code+' រួចរាល់!');
+}
+
+function deleteLiveModalItem(){
+  const editId=$('lmEditId').value;
+  if(!editId || !confirm('លុបជួរនេះចេញពីតារាង LIVE?'))return;
+  liveSamples=liveSamples.filter(x=>x.id!==editId);
+  save('liveSamples');updateLiveBadge();renderLiveView();scheduleLiveCloudPush();
+  closeM('liveItemModal');
+  toast('បានលុបចេញពីតារាង LIVE');
+}
+
+function getFilteredLiveSamples(){
+  const td=todayISO(), yd=yesterdayISO();
+  return liveSamples.filter(x=>{
+    if(liveFilterMode==='today')return x.dateRet===td || x.dateOut===td;
+    if(liveFilterMode==='yesterday')return x.dateRet===yd || x.dateOut===yd;
+    if(liveFilterMode==='pending')return (x.retQty||0)>0 && !x.verified;
+    if(liveFilterMode==='missing')return (x.outQty||0) > (x.retQty||0);
+    return true;
+  });
+}
+
+function renderLiveView(){
+  const list=getFilteredLiveSamples();
+  let sumOut=0, sumRet=0, sumPend=0;
+  list.forEach(x=>{
+    sumOut+=(x.outQty||0);
+    sumRet+=(x.retQty||0);
+    if((x.retQty||0)>0 && !x.verified)sumPend++;
+  });
+  if($('liveStatOut'))$('liveStatOut').textContent=sumOut;
+  if($('liveStatRet'))$('liveStatRet').textContent=sumRet;
+  if($('liveStatPend'))$('liveStatPend').textContent=sumPend;
+
+  const tbody=$('liveTableBody');if(!tbody)return;
+  if(!list.length){
+    tbody.innerHTML=`<tr><td colspan="5" style="text-align:center;padding:24px 12px;color:#64748b;font-weight:700">មិនទាន់មានទិន្នន័យ Sample LIVE ក្នុងតម្រងនេះទេ — បាញ់ Scan ឬចុច "+ ថែមថ្មី"</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML=list.map(x=>{
+    const locs=findCodeLocations(x.shortCode);
+    const racks=[...new Set(locs.map(l=>l.rackId))];
+    const rackTag=racks.length?`<span style="background:var(--gs);color:var(--g);padding:1px 6px;border-radius:5px;font-weight:800;font-size:10px">ឆាន ${esc(racks.join(', '))}</span>`:'';
+    const attr=[x.color&&x.color!=='-'?x.color:'', x.size||''].filter(Boolean).join(' • ');
+    const isPend=(x.retQty||0)>0 && !x.verified;
+    const isMissing=(x.outQty||0) > (x.retQty||0);
+
+    return `<tr class="${isPend?'row-pending':(x.verified?'row-verified':'')}">
+      <td onclick="openLiveManualModal('${esc(x.id)}')" style="cursor:pointer">
+        <div class="lt-code">${esc(x.shortCode)} ${rackTag}</div>
+        <div class="lt-sub">${esc(x.name)}${attr?' • <b>'+esc(attr)+'</b>':''}</div>
+        ${x.note?`<div style="font-size:10px;color:#b45309;font-weight:700;margin-top:2px">📝 ${esc(x.note)}</div>`:''}
+      </td>
+      <td>
+        <div class="lt-pill-qty out">
+          <button type="button" style="border:none;background:transparent;font-weight:800;cursor:pointer;padding:0 3px" onclick="adjustLiveQty('${esc(x.id)}','outQty',-1)">−</button>
+          <span>${x.outQty||0}</span>
+          <button type="button" style="border:none;background:transparent;font-weight:800;cursor:pointer;padding:0 3px" onclick="adjustLiveQty('${esc(x.id)}','outQty',1)">+</button>
+        </div>
+      </td>
+      <td>
+        <div class="lt-pill-qty ret">
+          <button type="button" style="border:none;background:transparent;font-weight:800;cursor:pointer;padding:0 3px" onclick="adjustLiveQty('${esc(x.id)}','retQty',-1)">−</button>
+          <span>${x.retQty||0}</span>
+          <button type="button" style="border:none;background:transparent;font-weight:800;cursor:pointer;padding:0 3px" onclick="adjustLiveQty('${esc(x.id)}','retQty',1)">+</button>
+        </div>
+      </td>
+      <td style="font-size:11px;line-height:1.35;white-space:nowrap">
+        <div>📤 Live: <b>${fmtShortDate(x.dateOut)}</b></div>
+        <div>📥 មក: <b>${fmtShortDate(x.dateRet)}</b></div>
+      </td>
+      <td>
+        ${(x.retQty||0)>0
+          ? `<button type="button" class="lt-status-btn ${x.verified?'ok':'pend'}" onclick="toggleLiveVerified('${esc(x.id)}')">${x.verified?'✓ Stock ទទួលរួច':'🔴 ចុចទទួល'}</button>`
+          : (isMissing ? `<span style="font-size:10.5px;font-weight:800;color:#b45309;background:#fef3c7;padding:3px 7px;border-radius:7px;white-space:nowrap">🟡 នៅ Live</span>` : '—')
+        }
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function exportLivePNG(){
+  const card=$('liveTableCard');if(!card)return;
+  html2canvas(card,{scale:2.5,backgroundColor:'#ffffff',useCORS:true}).then(cv=>{
+    cv.toBlob(b=>{
+      if(!b)return toast('បង្កើត PNG មិនបាន','err');
+      const fname=`KHIM_LIVE_Sample_${fmtDate()}.png`, f=new File([b],fname,{type:'image/png'});
+      triggerBlessingDance();
+      if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'KHIM LIVE Sample'}).catch(()=>dl(fname,b));
+      else dl(fname,b);
+    },'image/png');
+  }).catch(()=>toast('បង្កើត PNG មិនបាន','err'));
+}
+
+function copyLiveTelegram(){
+  const list=getFilteredLiveSamples();
+  if(!list.length)return toast('មិនមានទិន្នន័យត្រូវ Copy ទេ','warn');
+  let txt=`🔴 របាយការណ៍ Sample LIVE (${fmtDate()})\n----------------------\n`;
+  list.forEach((x,i)=>{
+    const attr=[x.color&&x.color!=='-'?x.color:'', x.size||''].filter(Boolean).join('/');
+    const locs=findCodeLocations(x.shortCode);
+    const rTxt=locs.length?` [ឆាន ${[...new Set(locs.map(l=>l.rackId))].join(',')}]`:'';
+    const st=x.verified?'✅ Stock ទទួលរួច':((x.retQty||0)>0?'🔴 រង់ចាំឆែក':'🟡 នៅ Live');
+    txt+=`${i+1}. ${x.shortCode}${attr?' ('+attr+')':''}${rTxt}: ទៅ ${x.outQty||0} | មកវិញ ${x.retQty||0} ➔ ${st}\n`;
+  });
+  copyTextFallback(txt.trim(),'✓ Copy របាយការណ៍ LIVE រួចរាល់');
+}
+
+$('liveScanInput')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();onLiveScanEnter();}});
+
+/* =========================================================
+   SHELF RACK MAP & GOOGLE SHEET SYNC
+   ========================================================= */
 const SHELF_KEY='khim_shelf_map_v5';
 const TIER_NAMES={1:'ជួរ ១',2:'ជួរ ២',3:'ជួរ ៣',4:'ជួរ ៤'};
 const SLOT_NAMES={0:'ប្រឡោះ ១',1:'ប្រឡោះ ២',2:'ប្រឡោះ ៣',3:'ប្រឡោះ ៤',4:'ប្រឡោះ ៥'};
@@ -1836,7 +2739,13 @@ function openM(id){
   }
   $(id).classList.add('open');
 }
-function closeM(id){$(id).classList.remove('open');if(id==='adminModal')$('scanInput').focus()}
+function closeM(id){
+  $(id).classList.remove('open');
+  if(id==='adminModal'){
+    if(meta.appMode==='live')$('liveScanInput')?.focus();
+    else $('scanInput')?.focus();
+  }
+}
 
 function edRow(v,i){return `<div class="erow" data-i="${i}"><input class="inp c" value="${esc(v.color||'')}" placeholder="ពណ៌"><input class="inp n" type="number" value="${v.n||0}"><input class="inp s" type="number" value="${v.sys||0}"><button class="del" onclick="this.parentElement.remove()">×</button></div>`;}
 function openEdit(){const p=curP();if(!p)return;$('edCode').value=p.shortCode;$('edPrice').value=p.price;$('edName').value=p.name;$('edGroup').value=p.group||'';$('edRows').innerHTML=p.variants.map((v,i)=>edRow({color:v.color,n:cnt(p,v),sys:v.sysStock},i)).join('');openM('editModal');}
@@ -1893,13 +2802,19 @@ function exportExcel(){
   const head=['Short Code','P-Code','Barcode','Product Name','Group','Color','Price ($)','System Stock','Counted','Diff','Status','Shelf','Shelf Note','Counted At'];
   const all=[head],bad=[head];
   catalog.forEach(p=>{const loc=findCodeLocations(p.shortCode)[0];const rId=loc?loc.rackId:'';const rNote=rId&&shelfData.notes&&shelfData.notes[rId]?shelfData.notes[rId]:'';p.variants.forEach(v=>{const e=ledger[vKey(p,v)],n=e?.n||0,d=n-(v.sysStock||0);const s=!e?'មិនទាន់រាប់':d===0?'ត្រូវ':d<0?'ខ្វះ':'លើស';const r=[p.shortCode,v.pCode,v.barcode,p.name,p.group,v.color,p.price,v.sysStock||0,n,d,s,rId,rNote,e?new Date(e.t).toLocaleString():''];all.push(r);if(e&&d!==0)bad.push(r);});});
-  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(all),'Stock_Audit');XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(bad),'Mismatch');XLSX.writeFile(wb,`KHIM_Stock_Check_${fmtDate()}.xlsx`);
+  const liveSheet=[['Code','Name','Color','Size','Sample Out','Returned','Live Date','Return Date','Shelf','Verified','Note']];
+  liveSamples.forEach(x=>{const loc=findCodeLocations(x.shortCode)[0];liveSheet.push([x.shortCode,x.name,x.color,x.size||'',x.outQty||0,x.retQty||0,x.dateOut||'',x.dateRet||'',loc?loc.rackId:'',x.verified?'Yes':'Pending',x.note||'']);});
+  const wb=XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(all),'Stock_Audit');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(bad),'Mismatch');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(liveSheet),'LIVE_Samples');
+  XLSX.writeFile(wb,`KHIM_Stock_LIVE_${fmtDate()}.xlsx`);
 }
 function dl(name,blob){const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-function backupJSON(){dl(`KHIM_backup_${fmtDate()}.json`,new Blob([JSON.stringify({v:1,catalog,ledger,meta,gifs,shelfData})],{type:'application/json'}))}
+function backupJSON(){dl(`KHIM_backup_${fmtDate()}.json`,new Blob([JSON.stringify({v:2,catalog,ledger,liveSamples,meta,gifs,shelfData})],{type:'application/json'}))}
 function restoreJSON(ev){
   const f=ev.target.files[0];if(!f)return;const r=new FileReader();
-  r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.catalog)||typeof d.ledger!=='object')throw 0;if(!confirm('Restore នឹងជំនួសទិន្នន័យទាំងអស់។ បន្ត?'))return;catalog=d.catalog;ledger=d.ledger;meta={...meta,...(d.meta||{})};if(d.shelfData&&d.shelfData.racks){shelfData={...shelfData,...d.shelfData};if(!shelfData.notes)shelfData.notes={};if(!shelfData.selectedSlotKey)shelfData.selectedSlotKey='1_0';rebuildShelfIndex();saveShelfData();}gifs=Array.isArray(d.gifs)?d.gifs.slice(0,MAX_GIFS):gifs;if(!meta.exported)meta.exported={};undoStack=[];applyHeaderFlip();applyUiThemeAndIcons();applyTableFontStyle(meta.tableFont,meta.customFontData,meta.customFontLabel);renderStage(true);renderGifGrid();buildIndex();save('catalog','ledger','meta','gifs');render();toast('Restore ជោគជ័យ');}catch(e){alert('File Backup មិនត្រឹមត្រូវ!')}ev.target.value=''};
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.catalog)||typeof d.ledger!=='object')throw 0;if(!confirm('Restore នឹងជំនួសទិន្នន័យទាំងអស់។ បន្ត?'))return;catalog=d.catalog;ledger=d.ledger;if(Array.isArray(d.liveSamples))liveSamples=d.liveSamples;meta={...meta,...(d.meta||{})};if(d.shelfData&&d.shelfData.racks){shelfData={...shelfData,...d.shelfData};if(!shelfData.notes)shelfData.notes={};if(!shelfData.selectedSlotKey)shelfData.selectedSlotKey='1_0';rebuildShelfIndex();saveShelfData();}gifs=Array.isArray(d.gifs)?d.gifs.slice(0,MAX_GIFS):gifs;if(!meta.exported)meta.exported={};undoStack=[];applyHeaderFlip();applyUiThemeAndIcons();applyTableFontStyle(meta.tableFont,meta.customFontData,meta.customFontLabel);renderStage(true);renderGifGrid();buildIndex();save('catalog','ledger','liveSamples','meta','gifs');updateLiveBadge();render();renderLiveView();toast('Restore ជោគជ័យ');}catch(e){alert('File Backup មិនត្រឹមត្រូវ!')}ev.target.value=''};
   r.readAsText(f);
 }
 function resetCounts(){if(!confirm('លុបចំនួនរាប់ទាំងអស់?'))return;if(!confirm('ប្រាកដមែនទេ?'))return;ledger={};meta.exported={};undoStack=[];save('ledger','meta');render();toast('បានលុបចំនួនរាប់');}
@@ -2011,375 +2926,491 @@ function updateShelfToggleText(){
   }
   if($('shelfDebugInfo')){
     const linkInfo=shelfData.sheetUrl2 ? '2 Link សកម្ម' : '1 Link សកម្ម';
-    $('shelfDebugInfo').textContent=`📊 ${linkInfo} • ${rackCount} ឆាន • ${codeCount} កូដ` + (sampleCodes ? ` (ឧ. ${sampleCodes})` : '');
+    $('shelfDebugInfo').innerHTML=`✓ ទិន្នន័យឆាន៖ <b>${rackCount} ឆាន</b> | <b>${codeCount} កូដ</b> (${linkInfo}) • ឧ. ${esc(sampleCodes||'—')}`;
   }
 }
 
-function toggleShelfEnabled(on){shelfData.enabled=!!on;shelfData.activeLocIdx=0;saveShelfData();updateShelfToggleText();render();toast(shelfData.enabled?'✓ បានបើកបង្ហាញលេខក្បាលឆាន':'បានបិទបង្ហាញឆាន');}
+function toggleShelfEnabled(on){shelfData.enabled=!!on;saveShelfData();updateShelfToggleText();render();toast(shelfData.enabled?'✓ បានបើកបង្ហាញតារាងឆាន':'បានបិទតារាងឆាន');}
 function saveShelfSheetUrl(val){shelfData.sheetUrl=(val||'').trim()||DEFAULT_SHELF_SHEET_URL;saveShelfData();toast('បានរក្សាទុក Link Google Sheet ទី 1');}
-function saveShelfPrefix(val){shelfData.prefix=(val||'').trim().toUpperCase();saveShelfData();toast(shelfData.prefix?`Link 1 កំណត់ត្រកូល "${shelfData.prefix}"`:'Link 1 ចាប់ទាំងអស់');}
-function saveShelfSheetUrl2(val){shelfData.sheetUrl2=(val||'').trim();if($('shelfPrefixBadge'))$('shelfPrefixBadge').textContent=shelfData.sheetUrl2?'2 Link':'1 Link';saveShelfData();toast(shelfData.sheetUrl2?'✓ បានរក្សាទុក Link Google Sheet ទី 2':'បានលុប Link ទី 2');}
-function saveShelfPrefix2(val){shelfData.prefix2=(val||'').trim().toUpperCase();saveShelfData();toast(shelfData.prefix2?`Link 2 កំណត់ត្រកូល "${shelfData.prefix2}"`:'Link 2 ចាប់ទាំងអស់');}
+function saveShelfPrefix(val){shelfData.prefix=(val||'').trim().toUpperCase();saveShelfData();toast('បានរក្សាទុកត្រកូល Link ទី 1');}
+function saveShelfSheetUrl2(val){shelfData.sheetUrl2=(val||'').trim();saveShelfData();if($('shelfPrefixBadge'))$('shelfPrefixBadge').textContent=shelfData.sheetUrl2?'2 Link':'1 Link';toast('បានរក្សាទុក Link Google Sheet ទី 2');}
+function saveShelfPrefix2(val){shelfData.prefix2=(val||'').trim().toUpperCase();saveShelfData();toast('បានរក្សាទុកត្រកូល Link ទី 2');}
 
-function parseRawCsvToGrid(text){
-  const cleanText=String(text||'').replace(/^\uFEFF/,'');
-  const firstLine=cleanText.split(/\r?\n/)[0]||'';
-  const delim=((firstLine.match(/\t/g)||[]).length > (firstLine.match(/,/g)||[]).length)?'\t':',';
-  const rows=[];let row=[], cur='', inQuotes=false;
-  for(let i=0;i<cleanText.length;i++){
-    const ch=cleanText[i], next=cleanText[i+1];
-    if(inQuotes){
-      if(ch==='"' && next==='"'){cur+='"';i++;}
-      else if(ch==='"')inQuotes=false;
-      else cur+=ch;
-    }else{
-      if(ch==='"')inQuotes=true;
-      else if(ch===delim){row.push(cur.trim());cur='';}
-      else if(ch==='\r' && next==='\n'){row.push(cur.trim());rows.push(row);row=[];cur='';i++;}
-      else if(ch==='\n' || ch==='\r'){row.push(cur.trim());rows.push(row);row=[];cur='';}
-      else cur+=ch;
-    }
-  }
-  if(cur.length>0 || row.length>0){row.push(cur.trim());rows.push(row);}
-  return rows;
+function announceShelfLocation(shortCode){
+  if(shelfData.enabled===false)return;
+  const hits=findCodeLocations(shortCode);
+  if(!hits.length)return;
+  const uniqueRacks=[...new Set(hits.map(x=>x.rackId))];
+  toast(`ឆាន ${uniqueRacks.join(', ')} ➔ កូដ ${shortCode}`);
 }
 
-function extractCodesFromCell(rawCell){
-  const cleaned=normDigits(rawCell||'').toUpperCase().trim();
-  if(!cleaned)return[];
-  if(/^NOTE\s*[:：]/i.test(String(rawCell||'').trim()))return[];
-  if(/^(?:ឆាន|ធ្នើរ|ថ្នើរ)?\s*[A-Z]{1,4}\s*[-–—_/]\s*\d{1,4}$/.test(cleaned))return[];
-  if(/^(?:ជួរ|ប្រឡោះ|ថ្នើរ|TIER|ROW|SLOT)?\s*[0-9]{1,2}$/.test(cleaned))return[];
-  const out=[];
-  for(const tok of cleaned.split(/[\s,;/|+\n()]+/).map(x=>x.trim()).filter(Boolean)){
-    if(/^(?:ឆាន|ធ្នើរ|ថ្នើរ)?[A-Z]{1,4}[-–—_/]\d{1,4}$/.test(tok))continue;
-    const alphaNumMatches=tok.match(/[A-Z]{1,5}[-_]?\d{1,7}[A-Z0-9]*/g);
-    if(alphaNumMatches){
-      for(const m of alphaNumMatches){
-        const cleanM=m.replace(/^[-_]+|[-_]+$/g,'');
-        if(cleanM.length>=2 && !out.includes(cleanM))out.push(cleanM);
-      }
-      continue;
+function renderMiniShelfForProduct(p){
+  const box=$('dShelfMini'), badgeText=$('dShelfBadgeText'), locEl=$('dShelfLoc'), grid=$('dShelfGrid'), tabs=$('dShelfTabs');
+  if(!box || !p)return;
+  if(shelfData.enabled===false){box.style.display='none';return;}
+  box.style.display='flex';
+
+  const hits=findCodeLocations(p.shortCode);
+  if(!hits.length){
+    box.classList.add('empty');
+    if(badgeText)badgeText.textContent='ឆាន —';
+    if(tabs)tabs.innerHTML='';
+    if(locEl)locEl.textContent='ចុចដើម្បីរក/ដាក់ឆាន';
+    let h='';
+    for(let t=4;t>=1;t--){
+      h+='<div class="shelf-mini-row" style="grid-template-columns:repeat(3,1fr)">';
+      for(let s=0;s<3;s++)h+='<div class="shelf-mini-cell"></div>';
+      h+='</div>';
     }
-    if(/^\d{3,14}$/.test(tok) && !out.includes(tok))out.push(tok);
-  }
-  return out;
-}
-
-function parseWarehouseGridToRacks(grid, prefixFilter='', targetRacks=null, sourceNum=1, targetRackCols=null, targetRackSource=null, targetNotes=null){
-  const prefixList=parsePrefixList(prefixFilter);
-  const isRackHeader=txt=>{
-    const clean=normDigits(txt||'').trim();
-    if(!clean)return false;
-    return /^(?:ឆាន|ធ្នើរ|ថ្នើរ)\s*[A-Z]{1,4}\s*[-–—_/]?\s*[0-9]{1,4}$/i.test(clean) ||
-           /^[A-Z]{1,4}\s*[-–—_/]\s*[0-9]{1,4}$/i.test(clean);
-  };
-  const normalizeRackId=txt=>{
-    let s=normDigits(txt||'').trim().replace(/^(?:ឆាន|ធ្នើរ|ថ្នើរ)\s*/i,'').toUpperCase().replace(/\s+/g,'');
-    return s.replace(/^([A-Z]+)[-–—_/]?(\d+)$/,'$1-$2');
-  };
-
-  const rackHeaders=[];
-  for(let r=0;r<grid.length;r++){
-    for(let c=0;c<(grid[r]||[]).length;c++){
-      const cell=String(grid[r][c]||'').trim();
-      if(isRackHeader(cell))rackHeaders.push({row:r,col:c,rackId:normalizeRackId(cell)});
-    }
-  }
-  if(!rackHeaders.length)return null;
-
-  const newRacks=targetRacks||{}, rCols=targetRackCols||{}, rSrc=targetRackSource||{}, rNotes=targetNotes||{};
-  for(let idx=0;idx<rackHeaders.length;idx++){
-    const cur=rackHeaders[idx];
-    let blockWidth=3;
-    const sameRowNext=rackHeaders.find(h=>h.row===cur.row && h.col>cur.col);
-    if(sameRowNext)blockWidth=Math.max(1,Math.min(5,sameRowNext.col-cur.col));
-    else{
-      let maxDataCol=cur.col+2;
-      for(let off=1;off<=8 && (cur.row+off)<grid.length;off++){
-        const rr=grid[cur.row+off]||[];
-        for(let cc=cur.col;cc<Math.min(rr.length,cur.col+5);cc++){if(String(rr[cc]||'').trim())maxDataCol=Math.max(maxDataCol,cc);}
-      }
-      blockWidth=Math.max(1,Math.min(5,maxDataCol-cur.col+1));
-    }
-
-    let extractedNote='';
-    for(let cc=cur.col+1;cc<Math.min((grid[cur.row]||[]).length,cur.col+blockWidth);cc++){
-      const adj=String(grid[cur.row]?.[cc]||'').trim();
-      const nm=adj.match(/^NOTE\s*[:：]\s*(.+)$/i);
-      if(nm){extractedNote=nm[1].trim();break;}
-    }
-
-    const rowEntries=[];
-    let maxUsedColOffset=0;
-    for(let offset=1;offset<=12;offset++){
-      const r=cur.row+offset;if(r>=grid.length)break;
-      if(rackHeaders.some(h=>h.row===r && h.col>=cur.col && h.col<cur.col+blockWidth))break;
-      const colsInRow=[];
-      for(let cOffset=0;cOffset<blockWidth;cOffset++){
-        const rawCell=String(grid[r]?.[cur.col+cOffset]||'').trim();
-        if(!rawCell || isRackHeader(rawCell))continue;
-        const noteMatch=rawCell.match(/^NOTE\s*[:：]\s*(.+)$/i);
-        if(noteMatch){extractedNote=noteMatch[1].trim();continue;}
-        let codes=extractCodesFromCell(rawCell);
-        if(prefixList.length && !matchesPrefixRules(cur.rackId,prefixList))codes=codes.filter(cd=>matchesPrefixRules(cd,prefixList));
-        if(codes.length){colsInRow.push({cOffset,codes});if(cOffset>maxUsedColOffset)maxUsedColOffset=cOffset;}
-      }
-      if(colsInRow.length){rowEntries.push(colsInRow);if(rowEntries.length>=4)break;}
-    }
-
-    if(!rowEntries.length && prefixList.length && !matchesPrefixRules(cur.rackId,prefixList))continue;
-    const detectedCols=Math.max(3,Math.min(5,Math.max(blockWidth,maxUsedColOffset+1)));
-    const rackKey=(newRacks[cur.rackId] && rSrc[cur.rackId] && rSrc[cur.rackId]!==sourceNum)?`${cur.rackId} (L${sourceNum})`:cur.rackId;
-    if(!newRacks[rackKey])newRacks[rackKey]={};
-    rCols[rackKey]=Math.max(rCols[rackKey]||3,detectedCols);
-    rSrc[rackKey]=sourceNum;
-    if(extractedNote)rNotes[rackKey]=extractedNote;
-
-    const totalRowsFound=rowEntries.length;
-    rowEntries.forEach((colsInRow, rIdx)=>{
-      const tierNum = totalRowsFound >= 4 ? (4 - rIdx) : Math.max(1, Math.min(4, totalRowsFound - rIdx));
-      colsInRow.forEach(({cOffset,codes})=>{
-        const slotIdx=Math.max(0,Math.min(4,cOffset));
-        const slotKey=`${tierNum}_${slotIdx}`;
-        if(!newRacks[rackKey][slotKey])newRacks[rackKey][slotKey]=[];
-        codes.forEach(code=>{if(!newRacks[rackKey][slotKey].includes(code))newRacks[rackKey][slotKey].push(code);});
-      });
-    });
-  }
-  return newRacks;
-}
-
-function parseNotesTabFromWorkbook(wb, targetNotes){
-  if(!wb || !wb.SheetNames)return;
-  wb.SheetNames.forEach(name=>{
-    if(!/note|ចំណាំ|កំណត់/i.test(name))return;
-    const rows=XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,defval:'',raw:false});
-    rows.forEach(r=>{
-      if(!r || r.length<2)return;
-      const rk=normDigits(String(r[0]||'')).trim().replace(/^(?:ឆាន|ធ្នើរ|ថ្នើរ)\s*/i,'').toUpperCase().replace(/\s+/g,'').replace(/^([A-Z]+)[-–—_/]?(\d+)$/,'$1-$2');
-      const nt=String(r[1]||'').trim();
-      if(/^[A-Z]{1,4}-\d{1,4}$/.test(rk) && nt && !/^note$/i.test(nt))targetNotes[rk]=nt;
-    });
-  });
-}
-
-async function fetchSheetGridFromGoogle(sheetId){
-  if(!sheetId)return null;
-  try{
-    const res=await fetch(`https://docs.google.com/spreadsheets/d/${sheetId}/export?format=xlsx&_t=${Date.now()}`,{cache:'no-store',mode:'cors'});
-    if(res.ok){
-      const buf=await res.arrayBuffer();
-      if(buf && buf.byteLength>200){
-        const wb=XLSX.read(new Uint8Array(buf),{type:'array'});
-        if(wb && wb.SheetNames && wb.SheetNames.length){
-          const sheetNotes={};
-          parseNotesTabFromWorkbook(wb,sheetNotes);
-          return {grids:wb.SheetNames.map(name=>XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,defval:'',raw:false})),sheetCount:wb.SheetNames.length,sheetNotes};
-        }
-      }
-    }
-  }catch(_){}
-  for(const url of [
-    `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv&_t=${Date.now()}`,
-    `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&_t=${Date.now()}`
-  ]){
-    try{
-      const res=await fetch(url,{cache:'no-store',mode:'cors'});
-      if(res.ok){
-        const txt=await res.text();
-        if(txt && !txt.trim().startsWith('<!DOCTYPE') && !txt.trim().startsWith('<html')){
-          const grid=parseRawCsvToGrid(txt);
-          if(grid.length)return {grids:[grid],sheetCount:1,sheetNotes:{}};
-        }
-      }
-    }catch(_){}
-  }
-  return null;
-}
-
-async function syncShelfFromGoogleSheet(notify=false){
-  const sheetId1=extractGoogleSheetId(shelfData.sheetUrl || DEFAULT_SHELF_SHEET_URL);
-  const sheetId2=extractGoogleSheetId(shelfData.sheetUrl2 || '');
-  try{
-    if(notify)toast('⏳ កំពុងទាញតារាងឆាន & Note...');
-    const mergedRacks={}, mergedCols={}, mergedSrc={}, sheetExtractedNotes={};
-    let totalTabs=0;
-    if(sheetId1){
-      const f1=await fetchSheetGridFromGoogle(sheetId1);
-      if(f1 && f1.grids.length){
-        totalTabs+=f1.sheetCount;
-        Object.assign(sheetExtractedNotes,f1.sheetNotes||{});
-        f1.grids.forEach(g=>parseWarehouseGridToRacks(g,shelfData.prefix,mergedRacks,1,mergedCols,mergedSrc,sheetExtractedNotes));
-      }
-    }
-    if(sheetId2){
-      const f2=await fetchSheetGridFromGoogle(sheetId2);
-      if(f2 && f2.grids.length){
-        totalTabs+=f2.sheetCount;
-        Object.assign(sheetExtractedNotes,f2.sheetNotes||{});
-        f2.grids.forEach(g=>parseWarehouseGridToRacks(g,shelfData.prefix2,mergedRacks,2,mergedCols,mergedSrc,sheetExtractedNotes));
-      }
-    }
-    const fbUrl=getFirebaseUrl();
-    if(fbUrl){
-      try{
-        const nRes=await fetch(`${fbUrl}/${SHELF_NOTES_NODE}.json?_t=${Date.now()}`,{cache:'no-store'});
-        if(nRes.ok){
-          const nData=await nRes.json();
-          if(nData && typeof nData==='object')shelfData.notes={...shelfData.notes,...nData};
-        }
-      }catch(_){}
-    }
-    if(Object.keys(sheetExtractedNotes).length){
-      shelfData.notes={...shelfData.notes,...sheetExtractedNotes};
-    }
-
-    const rackTotal=Object.keys(mergedRacks).length, codeTotal=countTotalShelfCodes(mergedRacks);
-    if(!rackTotal){if(notify)toast('រកមិនឃើញក្បាលឆាន (ឧ. K-1 ឬ A-1) ក្នុង Sheet ទេ','warn');return;}
-    shelfData.racks=mergedRacks;shelfData.rackCols=mergedCols;shelfData.rackSource=mergedSrc;
-    shelfData.lastSynced=`Sheet (${totalTabs} Tab) `+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-    const firstRack=Object.keys(mergedRacks)[0];
-    if(firstRack && !mergedRacks[shelfData.selectedRack])shelfData.selectedRack=firstRack;
-    saveShelfData();updateShelfToggleText();render();liveSearch();scheduleSharedPush();
-    if($('shelfModal')?.classList.contains('open'))renderShelfModalGrid();
-    if(notify)toast(`✓ Sync ឆាន & Note ជោគជ័យ (${rackTotal} ឆាន • ${codeTotal} កូដ)!`);
-  }catch(e){if(notify)toast('ទាញពី Google Sheet មិនបាន','err');}
-}
-
-/* Search ក្បាលឆាន & Select ប្រឡោះ -> ចុច + ដាក់ចូលប្រឡោះនោះ Auto + Save Auto */
-function getSortedRackIds(){
-  const rackSet=new Set(Object.keys(shelfData.racks||{}));
-  if(!rackSet.size){for(let i=1;i<=10;i++)rackSet.add('K-'+i);}
-  return [...rackSet].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
-}
-
-function getActiveProductCodeForShelf(){
-  const typed=normCode($('scanInput')?.value||'');
-  if(typed && (index.has(typed) || catalog.some(x=>normCode(x.shortCode)===typed) || shelfCodeIndex.has(typed)))return typed;
-  return normCode(curP()?.shortCode||'');
-}
-
-function formatSlotShortLabel(slotKey){
-  const parts=String(slotKey||'1_0').split('_');
-  const t=parseInt(parts[0],10)||1;
-  const s=(parseInt(parts[1],10)||0)+1;
-  return `ជួរ ${t}-${s}`;
-}
-
-function updateQuickAddButtonLabel(){
-  const btn=$('shelfQuickAddBtn');if(!btn)return;
-  const code=getActiveProductCodeForShelf();
-  const slotLbl=formatSlotShortLabel(shelfData.selectedSlotKey||'1_0');
-  btn.textContent=code ? `+ ដាក់ ${code} ➔ ${slotLbl}` : `+ ដាក់កូដនេះ ➔ ${slotLbl}`;
-}
-
-function renderShelfSearchDropdown(rawQuery=''){
-  const drop=$('shelfSearchDrop');if(!drop)return;
-  const q=normDigits(rawQuery||'').trim().toUpperCase();
-  const qNoDash=q.replace(/[-–—_/\s]/g,'');
-  const allRacks=getSortedRackIds();
-  const matches=allRacks.filter(id=>{
-    if(!q)return true;
-    const idClean=id.toUpperCase();
-    const idNoDash=idClean.replace(/[-–—_/\s]/g,'');
-    const noteTxt=normDigits((shelfData.notes&&shelfData.notes[id])||'').toUpperCase();
-    const codes=Object.values(shelfData.racks[id]||{}).flat().map(c=>normCode(c));
-    return idClean.includes(q) || idNoDash.includes(qNoDash) || noteTxt.includes(q) || codes.some(c=>c.includes(qNoDash));
-  }).slice(0,40);
-
-  if(!matches.length){
-    drop.innerHTML=`<div class="shelf-drop-item" style="color:#6b7280;font-size:12.5px">រកមិនឃើញក្បាលឆាន "${esc(rawQuery)}"</div>`;
-    drop.classList.add('show');
+    if(grid)grid.innerHTML=h;
     return;
   }
 
-  drop.innerHTML=matches.map(id=>{
-    const cntCodes=Object.values(shelfData.racks[id]||{}).reduce((a,b)=>a+(b?.length||0),0);
-    const noteStr=(shelfData.notes&&shelfData.notes[id])||'';
-    const noteBadge=noteStr?`<div style="font-size:11px;color:#b45309;font-weight:700;margin-top:2px">📝 ${esc(noteStr.slice(0,42))}</div>`:'';
-    return `<div class="shelf-drop-item ${id===shelfData.selectedRack?'active':''}" onclick="selectShelfRackFromSearch('${esc(id)}')">
+  box.classList.remove('empty');
+  const uniqueRacks=[...new Set(hits.map(x=>x.rackId))];
+  const idx=Math.min(shelfData.activeLocIdx||0, hits.length-1);
+  const activeHit=hits[idx];
+  const cols=getRackColCount(activeHit.rackId);
+  const order=getSlotIndicesLTR(cols);
+
+  if(badgeText)badgeText.textContent='ឆាន '+uniqueRacks.join(', ');
+  if(tabs){
+    if(uniqueRacks.length>1){
+      tabs.innerHTML=uniqueRacks.map(rName=>{
+        const firstIdx=hits.findIndex(h=>h.rackId===rName);
+        return `<button type="button" class="shelf-mtab ${activeHit.rackId===rName?'on':''}" onclick="selectShelfLocIdx(${firstIdx})">${esc(rName)}</button>`;
+      }).join('');
+    }else tabs.innerHTML='';
+  }
+
+  const rNote=(shelfData.notes && shelfData.notes[activeHit.rackId])||'';
+  if(locEl)locEl.textContent=rNote ? `📝 ${rNote}` : `ឆាន ${activeHit.rackId}`;
+
+  let html='';
+  for(let t=4;t>=1;t--){
+    html+=`<div class="shelf-mini-row" style="grid-template-columns:repeat(${cols},1fr)">`;
+    for(const s of order){
+      const isHit=hits.some(x=>x.rackId===activeHit.rackId && x.tier===t && x.slot===s);
+      html+=`<div class="shelf-mini-cell ${isHit?'hit':''}">${isHit?esc(p.shortCode):''}</div>`;
+    }
+    html+='</div>';
+  }
+  if(grid)grid.innerHTML=html;
+}
+
+function selectShelfLocIdx(i){shelfData.activeLocIdx=i;const p=curP();if(p)renderMiniShelfForProduct(p);}
+
+function openShelfModalForCurrent(){
+  const p=curP();
+  if(p){
+    const hits=findCodeLocations(p.shortCode);
+    if(hits.length){
+      const h=hits[Math.min(shelfData.activeLocIdx||0,hits.length-1)];
+      shelfData.selectedRack=h.rackId;
+      shelfData.selectedSlotKey=`${h.tier}_${h.slot}`;
+    }
+  }
+  const rackIds=getSortedRackIds();
+  if(rackIds.length && !shelfData.racks[shelfData.selectedRack])shelfData.selectedRack=rackIds[0];
+  if($('shelfRackSearchInput'))$('shelfRackSearchInput').value='';
+  if($('shelfSearchClearBtn'))$('shelfSearchClearBtn').classList.remove('show');
+  if($('shelfSearchDrop'))$('shelfSearchDrop').classList.remove('show');
+  shelfData.editingSlot=null;
+  if($('shelfSlotEditor'))$('shelfSlotEditor').style.display='none';
+  updateShelfToggleText();
+  renderShelfModal();
+  openM('shelfModal');
+}
+
+function getSortedRackIds(){
+  return Object.keys(shelfData.racks||{}).sort((a,b)=>{
+    const ma=a.match(/^([A-Z]+)-(\d+)$/), mb=b.match(/^([A-Z]+)-(\d+)$/);
+    if(ma && mb){if(ma[1]!==mb[1])return ma[1].localeCompare(mb[1]);return parseInt(ma[2],10)-parseInt(mb[2],10);}
+    return a.localeCompare(b,undefined,{numeric:true});
+  });
+}
+
+function renderShelfSearchDropdown(rawQuery){
+  const drop=$('shelfSearchDrop');if(!drop)return;
+  const q=normDigits(rawQuery||'').trim().toUpperCase().replace(/\s+/g,'');
+  const rackIds=getSortedRackIds();
+  const normalizedRackQ=q.replace(/^(?:ឆាន|ធ្នើរ|ថ្នើរ)/,'').replace(/^([A-Z]+)[-–—_/]?(\d+)$/,'$1-$2');
+  const matchedRacks=q ? rackIds.filter(r=>r.includes(normalizedRackQ)||r.replace('-','').includes(q)) : rackIds;
+
+  let html=matchedRacks.slice(0,45).map(r=>{
+    const note=(shelfData.notes&&shelfData.notes[r])||'';
+    const slots=shelfData.racks[r]||{};
+    const codes=[];Object.values(slots).forEach(arr=>(arr||[]).forEach(c=>{if(codes.length<4)codes.push(c);}));
+    const isAct=r===shelfData.selectedRack;
+    return `<div class="shelf-drop-item ${isAct?'active':''}" onclick="selectRackFromSearch('${esc(r)}')">
       <div style="min-width:0;flex:1">
-        <div style="font-size:13.5px;font-weight:800;color:var(--g)">${SHELF_ICON_SVG} ឆាន ${esc(id)} <span style="font-size:11px;font-weight:600;color:#6b7280">(${getRackColCount(id)} ប្រឡោះ • ${cntCodes} កូដ)</span></div>
-        ${noteBadge}
+        <div style="font-size:13.5px;font-weight:800;color:var(--g)">ឆាន ${esc(r)} ${note?`<span style="font-size:11px;color:#b45309;font-weight:700">• 📝 ${esc(note)}</span>`:''}</div>
+        <div style="font-size:11px;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${codes.length?'កូដ: '+esc(codes.join(', ')):'ទទេ'}</div>
       </div>
-      <span style="font-size:11px;font-weight:800;color:var(--g2)">រើស ›</span>
+      <span style="font-size:11px;font-weight:800;color:var(--g2)">បើក ›</span>
     </div>`;
   }).join('');
+
+  if(q){
+    const codeHits=findShelfCodesByQuery(q).slice(0,15);
+    html += codeHits.map(ch=>{
+      const rNames=[...new Set(ch.locs.map(x=>x.rackId))];
+      return `<div class="shelf-drop-item" onclick="selectRackFromSearch('${esc(rNames[0])}','${esc(ch.code)}')">
+        <div><strong style="color:var(--g);font-size:13.5px">${esc(ch.code)}</strong> <span style="background:var(--gs);color:var(--g);padding:1px 7px;border-radius:6px;font-size:11px;font-weight:800">ឆាន ${esc(rNames.join(', '))}</span></div>
+        <span style="font-size:11px;color:var(--g2);font-weight:800">ទៅឆាន ›</span>
+      </div>`;
+    }).join('');
+  }
+
+  drop.innerHTML=html || `<div class="shelf-drop-item" style="color:#6b7280">រកមិនឃើញក្បាលឆាន "${esc(rawQuery)}"</div>`;
   drop.classList.add('show');
 }
 
-function selectShelfRackFromSearch(rackId){
+function selectRackFromSearch(rackId, highlightCode=''){
   shelfData.selectedRack=rackId;
-  if(!shelfData.selectedSlotKey)shelfData.selectedSlotKey='1_0';
+  shelfData.selectedSlotKey='1_0';
+  shelfData.editingSlot=null;
+  if($('shelfSlotEditor'))$('shelfSlotEditor').style.display='none';
+  if($('shelfSearchDrop'))$('shelfSearchDrop').classList.remove('show');
+  if($('shelfRackSearchInput'))$('shelfRackSearchInput').value=rackId;
+  if($('shelfSearchClearBtn'))$('shelfSearchClearBtn').classList.add('show');
   saveShelfData();
-  const inp=$('shelfRackSearchInput');
-  if(inp)inp.value=rackId;
-  $('shelfSearchClearBtn')?.classList.toggle('show',!!rackId);
-  $('shelfSearchDrop')?.classList.remove('show');
-  renderShelfModalGrid();
+  renderShelfModal(highlightCode);
 }
 
 function clearShelfSearch(){
-  const inp=$('shelfRackSearchInput');
-  if(inp){inp.value='';inp.focus();}
-  $('shelfSearchClearBtn')?.classList.remove('show');
-  renderShelfSearchDropdown('');
-}
-
-let shelfNoteSyncTimer=null;
-function setNoteSyncStatus(state,text){
-  const pill=$('shelfNoteSyncPill');if(!pill)return;
-  pill.className='shelf-note-sync-pill'+(state==='saving'?' saving':state==='err'?' err':'');
-  pill.textContent=text;
-}
-
-async function pushShelfNoteToCloud(rackId, noteText){
-  setNoteSyncStatus('saving','⏳ កំពុង Sync...');
-  const fbUrl=getFirebaseUrl();
-  let okCloud=false;
-  if(fbUrl){
-    try{
-      const encodedRack=encodeURIComponent(rackId);
-      const res=await fetch(`${fbUrl}/${SHELF_NOTES_NODE}/${encodedRack}.json`,{
-        method:'PUT',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify(noteText)
-      });
-      if(res.ok)okCloud=true;
-    }catch(_){}
-  }
-  scheduleSharedPush();
-  setNoteSyncStatus(okCloud?'ok':'err',okCloud?'☁️ Synced Auto':'✓ Saved Local');
-}
-
-function onShelfNoteInput(val){
-  const rackId=shelfData.selectedRack||'K-1';
-  if(!shelfData.notes)shelfData.notes={};
-  const trimmed=String(val||'');
-  if(trimmed.trim())shelfData.notes[rackId]=trimmed;
-  else delete shelfData.notes[rackId];
-  saveShelfData();
-  render();
-  setNoteSyncStatus('saving','⏳ កំពុងរក្សា...');
-  clearTimeout(shelfNoteSyncTimer);
-  shelfNoteSyncTimer=setTimeout(()=>pushShelfNoteToCloud(rackId,trimmed.trim()),800);
+  if($('shelfRackSearchInput'))$('shelfRackSearchInput').value='';
+  if($('shelfSearchClearBtn'))$('shelfSearchClearBtn').classList.remove('show');
+  if($('shelfSearchDrop'))$('shelfSearchDrop').classList.remove('show');
+  $('shelfRackSearchInput')?.focus();
 }
 
 $('shelfRackSearchInput')?.addEventListener('focus',e=>renderShelfSearchDropdown(e.target.value));
 $('shelfRackSearchInput')?.addEventListener('input',e=>{
   const v=e.target.value;
-  $('shelfSearchClearBtn')?.classList.toggle('show',!!v.trim());
+  if($('shelfSearchClearBtn'))$('shelfSearchClearBtn').classList.toggle('show',!!v.trim());
   renderShelfSearchDropdown(v);
+  const clean=normDigits(v).trim().toUpperCase().replace(/^(?:ឆាន|ធ្នើរ|ថ្នើរ)/,'').replace(/^([A-Z]+)[-–—_/]?(\d+)$/,'$1-$2');
+  if(shelfData.racks[clean]){shelfData.selectedRack=clean;shelfData.selectedSlotKey='1_0';saveShelfData();renderShelfModal();}
 });
 $('shelfRackSearchInput')?.addEventListener('keydown',e=>{
   if(e.key==='Enter'){
     e.preventDefault();
-    const firstItem=$('shelfSearchDrop')?.querySelector('.shelf-drop-item[onclick]');
-    if(firstItem)firstItem.click();
+    const v=$('shelfRackSearchInput').value.trim();
+    const clean=normDigits(v).toUpperCase().replace(/^(?:ឆាន|ធ្នើរ|ថ្នើរ)/,'').replace(/^([A-Z]+)[-–—_/]?(\d+)$/,'$1-$2');
+    if(shelfData.racks[clean]){selectRackFromSearch(clean);return;}
+    const hits=findShelfCodesByQuery(clean);
+    if(hits.length)selectRackFromSearch(hits[0].locs[0].rackId, hits[0].code);
   }
 });
-$('shelfRackNoteInput')?.addEventListener('input',e=>onShelfNoteInput(e.target.value));
+
+let noteSyncTimer=null;
+function setNoteSyncStatus(state,text){
+  const el=$('shelfNoteSyncPill');if(!el)return;
+  el.className='shelf-note-sync-pill'+(state?' '+state:'');
+  el.textContent=text;
+}
+async function pushSingleShelfNoteToCloud(rackId, noteText){
+  const fbUrl=getFirebaseUrl();if(!fbUrl || !rackId)return;
+  setNoteSyncStatus('saving','⏳ កំពុង Sync...');
+  try{
+    const res=await fetch(`${fbUrl}/${SHELF_NOTES_NODE}/${encodeURIComponent(rackId)}.json`,{
+      method:'PUT',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(noteText)
+    });
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    setNoteSyncStatus('','☁️ Auto Sync រួចរាល់');
+    scheduleSharedPush();
+  }catch(_){
+    setNoteSyncStatus('err','⚠️ Save ក្នុងម៉ាស៊ីន');
+  }
+}
+
+$('shelfRackNoteInput')?.addEventListener('input',e=>{
+  const rackId=shelfData.selectedRack;if(!rackId)return;
+  const val=e.target.value;
+  if(!shelfData.notes)shelfData.notes={};
+  if(val.trim())shelfData.notes[rackId]=val;
+  else delete shelfData.notes[rackId];
+  saveShelfData();
+  render();
+  setNoteSyncStatus('saving','⏳ កំពុងរក្សាទុក...');
+  clearTimeout(noteSyncTimer);
+  noteSyncTimer=setTimeout(()=>pushSingleShelfNoteToCloud(rackId, val),480);
+});
+
+function renderShelfModal(forcedHighlightCode=''){
+  const p=curP();
+  const activeCode=forcedHighlightCode || (p?p.shortCode:'');
+  const rackIds=getSortedRackIds();
+  if(!rackIds.length)return;
+  if(!shelfData.racks[shelfData.selectedRack])shelfData.selectedRack=rackIds[0];
+
+  const rack=shelfData.selectedRack;
+  const cols=getRackColCount(rack);
+  const order=getSlotIndicesLTR(cols);
+
+  const validKeys=[];
+  for(let t=4;t>=1;t--)for(const s of order)validKeys.push(`${t}_${s}`);
+  if(!shelfData.selectedSlotKey || !validKeys.includes(shelfData.selectedSlotKey)){
+    shelfData.selectedSlotKey='1_0';
+  }
+
+  const [selT,selS]=shelfData.selectedSlotKey.split('_').map(Number);
+  const selPosLabel=`${TIER_NAMES[selT]||('ជួរ '+selT)} • ${SLOT_NAMES[selS]||('ប្រឡោះ '+(selS+1))}`;
+
+  if($('shelfQuickAddBtn')){
+    $('shelfQuickAddBtn').textContent=activeCode ? `+ ដាក់ ${activeCode}` : '+ ដាក់កូដនេះ';
+  }
+  if($('shelfNoteLabel'))$('shelfNoteLabel').textContent=`📝 Note ក្បាលឆាន ${rack}`;
+  if($('shelfRackNoteInput'))$('shelfRackNoteInput').value=(shelfData.notes && shelfData.notes[rack])||'';
+
+  const srcNum=(shelfData.rackSource && shelfData.rackSource[rack])||1;
+  if($('shelfRackTitle')){
+    $('shelfRackTitle').innerHTML=`<span>ឆាន ${esc(rack)}</span> <span style="font-size:11px;background:#fff;color:var(--g);padding:2px 8px;border-radius:999px;border:1px solid #86efac">Link ${srcNum}</span> <span style="font-size:11px;background:#faf5ff;color:#6b21a8;padding:2px 8px;border-radius:999px;border:1px solid #d8b4fe">${esc(selPosLabel)}</span>`;
+  }
+
+  const slots=shelfData.racks[rack]||{};
+  let html='';
+  for(let t=4;t>=1;t--){
+    html+=`<div class="shelf-tier-row" style="grid-template-columns:46px repeat(${cols},minmax(0,1fr))"><div class="shelf-tier-lbl">${TIER_NAMES[t]}</div>`;
+    for(const s of order){
+      const key=`${t}_${s}`, codes=slots[key]||[];
+      const isHit=activeCode && codes.some(c=>normCode(c)===normCode(activeCode));
+      const isSel=(shelfData.selectedSlotKey===key);
+      html+=`<div class="shelf-slot-cell ${codes.length?'has-codes':''} ${isHit?'is-hit':''} ${isSel?'is-selected':''}" onclick="selectAndEditShelfSlot('${rack}',${t},${s})">
+        <div class="shelf-slot-pos"><span>${SLOT_NAMES[s]||('ប្រឡោះ '+(s+1))}</span>${isSel?'<span>✓</span>':''}</div>
+        <div class="shelf-slot-codes">${codes.length?codes.map(c=>esc(c)).join(', '):'<span style="color:#d1d5db">+</span>'}</div>
+      </div>`;
+    }
+    html+='</div>';
+  }
+  if($('shelfTierGrid'))$('shelfTierGrid').innerHTML=html;
+}
+
+function selectAndEditShelfSlot(rack,tier,slot){
+  shelfData.selectedRack=rack;
+  shelfData.selectedSlotKey=`${tier}_${slot}`;
+  saveShelfData();
+  renderShelfModal();
+  openShelfSlotEditor(rack,tier,slot);
+}
+
+function quickAssignCurrentCodeToSelectedSlot(){
+  const p=curP();
+  const rawInput=($('scanInput')?.value||'').trim();
+  const code=p?normCode(p.shortCode):normCode(rawInput);
+  if(!code)return toast('សូមរើស ឬវាយកូដអីវ៉ាន់ជាមុនសិន!','warn');
+
+  const rack=shelfData.selectedRack||'K-1';
+  const [tier,slot]=(shelfData.selectedSlotKey||'1_0').split('_').map(Number);
+  if(!shelfData.racks[rack])shelfData.racks[rack]={};
+  const key=`${tier}_${slot}`;
+  const existing=shelfData.racks[rack][key]||[];
+
+  if(!existing.some(c=>normCode(c)===code)){
+    existing.push(code);
+    shelfData.racks[rack][key]=existing;
+    saveShelfData();
+    scheduleSharedPush();
+    render();
+    renderShelfModal();
+    openShelfSlotEditor(rack,tier,slot);
+    beep(true);
+    toast(`✓ បានដាក់ ${code} ចូលឆាន ${rack} (${TIER_NAMES[tier]} • ${SLOT_NAMES[slot]})`);
+  }else{
+    openShelfSlotEditor(rack,tier,slot);
+    toast(`កូដ ${code} មានក្នុងប្រឡោះនេះរួចហើយ`,'warn');
+  }
+}
+
+function renderSlotChips(rack,tier,slot){
+  const wrap=$('shelfSlotChips');if(!wrap)return;
+  const codes=(shelfData.racks[rack]&&shelfData.racks[rack][`${tier}_${slot}`])||[];
+  if(!codes.length){wrap.innerHTML='<span style="font-size:11.5px;color:#9ca3af">មិនទាន់មានកូដក្នុងប្រឡោះនេះទេ</span>';return;}
+  wrap.innerHTML=codes.map((c,idx)=>`<span class="slot-chip">${esc(c)} <button type="button" onclick="removeCodeFromSlot('${esc(rack)}',${tier},${slot},${idx})" title="លុបកូដនេះ">×</button></span>`).join('');
+}
+
+function removeCodeFromSlot(rack,tier,slot,idx){
+  const key=`${tier}_${slot}`;
+  const arr=(shelfData.racks[rack]&&shelfData.racks[rack][key])||[];
+  arr.splice(idx,1);
+  if(arr.length)shelfData.racks[rack][key]=arr;
+  else delete shelfData.racks[rack][key];
+  if($('shelfSlotInput'))$('shelfSlotInput').value=arr.join(', ');
+  saveShelfData();scheduleSharedPush();render();renderShelfModal();renderSlotChips(rack,tier,slot);
+}
+
+function openShelfSlotEditor(rack,tier,slot){
+  shelfData.editingSlot={rack,tier,slot};
+  const cur=(shelfData.racks[rack]&&shelfData.racks[rack][`${tier}_${slot}`])||[];
+  if($('shelfEditorTitle'))$('shelfEditorTitle').textContent=`ឆាន ${rack} • ${TIER_NAMES[tier]} (${SLOT_NAMES[slot]||('ប្រឡោះ '+(slot+1))})`;
+  if($('shelfSlotInput'))$('shelfSlotInput').value=cur.join(', ');
+  renderSlotChips(rack,tier,slot);
+  if($('shelfSlotEditor'))$('shelfSlotEditor').style.display='block';
+}
+
+function saveShelfSlotCodes(notify=true){
+  if(!shelfData.editingSlot)return;
+  const {rack,tier,slot}=shelfData.editingSlot;
+  const raw=$('shelfSlotInput').value||'';
+  const codes=raw.split(/[\s,;/]+/).map(x=>normCode(x)).filter(Boolean);
+  if(!shelfData.racks[rack])shelfData.racks[rack]={};
+  if(codes.length)shelfData.racks[rack][`${tier}_${slot}`]=[...new Set(codes)];
+  else delete shelfData.racks[rack][`${tier}_${slot}`];
+  saveShelfData();scheduleSharedPush();render();renderShelfModal();renderSlotChips(rack,tier,slot);
+  if(notify)toast(`✓ បានរក្សាទុកឆាន ${rack}`);
+}
+
+$('shelfSlotInput')?.addEventListener('change',()=>saveShelfSlotCodes(false));
+
+function isRackHeaderCell(val){
+  const clean=normDigits(val).trim().toUpperCase().replace(/\s+/g,'').replace(/^(?:ឆាន|ធ្នើរ|ថ្នើរ)/,'');
+  return /^[A-Z]{1,4}[-–—_/]?\d{1,4}$/.test(clean) ? clean.replace(/^([A-Z]+)[-–—_/]?(\d+)$/,'$1-$2') : '';
+}
+
+function normalizeGridCodeCell(rawCell){
+  const s=normDigits(rawCell).trim().toUpperCase();
+  if(!s)return[];
+  if(/^(?:ជួរ|ប្រឡោះ|ថ្នើរ|ធ្នើរ|ឆាន|NOTE|កំណត់ចំណាំ|សម្គាល់|ROW|TIER|SLOT|SHELF|RACK)/.test(s))return[];
+  const tokens=s.split(/[\s,;/|&+]+/).map(x=>x.trim()).filter(Boolean);
+  const valid=[];
+  for(const tok of tokens){
+    if(isRackHeaderCell(tok))continue;
+    if(/^[A-Z0-9][A-Z0-9\-_.]{1,15}$/.test(tok) && !/^\d{1,2}$/.test(tok)){
+      valid.push(tok);
+    }
+  }
+  return valid;
+}
+
+function parseShelfMatrix(matrix, prefixFilterStr='', sourceNum=1){
+  const parsedRacks={}, parsedCols={}, parsedNotes={};
+  const prefixRules=parsePrefixList(prefixFilterStr);
+  if(!Array.isArray(matrix) || !matrix.length)return {racks:parsedRacks,cols:parsedCols,notes:parsedNotes};
+
+  const maxRows=matrix.length;
+  let maxCols=0;matrix.forEach(r=>{if(Array.isArray(r)&&r.length>maxCols)maxCols=r.length;});
+
+  const blocks=[];
+  for(let r=0;r<maxRows;r++){
+    const row=matrix[r]||[];
+    for(let c=0;c<row.length;c++){
+      const rackName=isRackHeaderCell(row[c]);
+      if(rackName){
+        let noteCandidate='';
+        for(let nc=c+1;nc<Math.min(maxCols,c+6);nc++){
+          const adj=String(row[nc]||'').trim();
+          if(!adj)continue;
+          if(isRackHeaderCell(adj))break;
+          noteCandidate=adj;break;
+        }
+        blocks.push({rackName,r,c,noteCandidate});
+      }
+    }
+  }
+
+  if(!blocks.length)return {racks:parsedRacks,cols:parsedCols,notes:parsedNotes};
+
+  blocks.sort((a,b)=>(a.r-b.r)||(a.c-b.c));
+  const rowBands=[];
+  blocks.forEach(b=>{
+    let band=rowBands.find(rb=>Math.abs(rb.baseRow-b.r)<=1);
+    if(!band){band={baseRow:b.r,items:[]};rowBands.push(band);}
+    band.items.push(b);
+  });
+  rowBands.sort((a,b)=>a.baseRow-b.baseRow);
+
+  for(let bi=0;bi<rowBands.length;bi++){
+    const band=rowBands[bi];
+    band.items.sort((a,b)=>a.c-b.c);
+    const nextBandRow=(bi+1<rowBands.length)?rowBands[bi+1].baseRow:maxRows;
+
+    for(let idx=0;idx<band.items.length;idx++){
+      const blk=band.items[idx];
+      const nextCol=(idx+1<band.items.length)?band.items[idx+1].c:maxCols;
+      const startRow=blk.r+1;
+      const endRow=Math.min(nextBandRow, startRow+8);
+
+      const candidateStartCols=[blk.c];
+      if(blk.c>0){
+        let leftHasCodes=false;
+        for(let rr=startRow;rr<Math.min(endRow,startRow+4);rr++){
+          if(normalizeGridCodeCell((matrix[rr]||[])[blk.c-1]).length){leftHasCodes=true;break;}
+        }
+        if(leftHasCodes)candidateStartCols.unshift(blk.c-1);
+      }
+      const cStart=candidateStartCols[0];
+      const cEnd=Math.min(nextCol, cStart+5);
+
+      const tierRows=[];
+      let detectedMaxWidth=3;
+      const extraNoteLines=[];
+      for(let rr=startRow;rr<endRow;rr++){
+        const rowArr=matrix[rr]||[];
+        const rowJoined=rowArr.slice(cStart,cEnd).map(x=>String(x||'').trim()).filter(Boolean).join(' ');
+        if(/^(?:note|កំណត់ចំណាំ|សម្គាល់)\s*[:：\-]/i.test(rowJoined)){
+          extraNoteLines.push(rowJoined.replace(/^(?:note|កំណត់ចំណាំ|សម្គាល់)\s*[:：\-]\s*/i,'').trim());
+          continue;
+        }
+        const slotsInRow=[];
+        let hasAnyCode=false;
+        for(let cc=cStart;cc<cEnd;cc++){
+          const codes=normalizeGridCodeCell(rowArr[cc]);
+          if(codes.length)hasAnyCode=true;
+          slotsInRow.push(codes);
+        }
+        if(hasAnyCode){
+          tierRows.push(slotsInRow);
+          if(slotsInRow.length>detectedMaxWidth)detectedMaxWidth=Math.min(5,slotsInRow.length);
+          if(tierRows.length>=4)break;
+        }
+      }
+
+      if(tierRows.length){
+        const rackPasses=matchesPrefixRules(blk.rackName,prefixRules);
+        const slotMap={};
+        let keptCodes=0;
+        tierRows.forEach((slotsArr,tIdx)=>{
+          const tierNum=4-tIdx;
+          if(tierNum<1)return;
+          for(let sIdx=0;sIdx<Math.min(5,slotsArr.length);sIdx++){
+            const filtered=rackPasses ? slotsArr[sIdx] : slotsArr[sIdx].filter(code=>matchesPrefixRules(code,prefixRules));
+            if(filtered.length){
+              slotMap[`${tierNum}_${sIdx}`]=[...new Set(filtered)];
+              keptCodes+=filtered.length;
+            }
+          }
+        });
+        if(keptCodes>0 || rackPasses){
+          parsedRacks[blk.rackName]=slotMap;
+          parsedCols[blk.rackName]=Math.max(3,Math.min(5,detectedMaxWidth));
+          const combinedNote=[blk.noteCandidate, ...extraNoteLines].filter(Boolean).join(' • ');
+          if(combinedNote)parsedNotes[blk.rackName]=combinedNote;
+        }
+      }
+    }
+  }
+  return {racks:parsedRacks,cols:parsedCols,notes:parsedNotes};
+}
+
+function importShelfFromPaste(){
+  const raw=($('shelfPasteArea')?.value||'').trim();
+  if(!raw)return toast('សូម Paste ទិន្នន័យឆានជាមុនសិន!','warn');
+  const lines=raw.split(/\r?\n/).map(line=>line.includes('\t')?line.split('\t'):line.split(/\s{2,}|,/));
+  const {racks,cols,notes}=parseShelfMatrix(lines, shelfData.prefix, 1);
+  const count=Object.keys(racks).length;
+  if(!count)return toast('រកមិនឃើញក្បាលឆាន (ឧ. K-1, Y158) ក្នុងអត្ថបទ Paste ទេ!','err');
+  shelfData.racks={...shelfData.racks,...racks};
+  shelfData.rackCols={...(shelfData.rackCols||{}),...cols};
+  shelfData.notes={...(shelfData.notes||{}),...notes};
+  Object.keys(racks).forEach(r=>{if(!shelfData.rackSource)shelfData.rackSource={};shelfData.rackSource[r]=1;});
+  shelfData.selectedRack=Object.keys(racks)[0];
+  shelfData.lastSynced='Paste '+fmtDate();
+  saveShelfData();updateShelfToggleText();scheduleSharedPush();render();
+  toast(`✓ បញ្ចូលបាន ${count} ឆាន (${countTotalShelfCodes(racks)} កូដ)!`);
+}
 
 function importShelfFile(ev){
   const file=ev.target.files[0];if(!file)return;
@@ -2387,251 +3418,120 @@ function importShelfFile(ev){
   rd.onload=e=>{
     try{
       const wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'});
-      const mergedRacks={}, mergedCols={}, mergedSrc={}, mergedNotes={...(shelfData.notes||{})};
-      parseNotesTabFromWorkbook(wb,mergedNotes);
-      wb.SheetNames.forEach(shName=>{
-        const grid=XLSX.utils.sheet_to_json(wb.Sheets[shName],{header:1,defval:'',raw:false});
-        parseWarehouseGridToRacks(grid,shelfData.prefix,mergedRacks,1,mergedCols,mergedSrc,mergedNotes);
+      let totalRacks=0, totalCodes=0;
+      wb.SheetNames.forEach(sName=>{
+        const matrix=XLSX.utils.sheet_to_json(wb.Sheets[sName],{header:1,defval:'',raw:false});
+        const {racks,cols,notes}=parseShelfMatrix(matrix, shelfData.prefix, 1);
+        const keys=Object.keys(racks);
+        if(keys.length){
+          shelfData.racks={...shelfData.racks,...racks};
+          shelfData.rackCols={...(shelfData.rackCols||{}),...cols};
+          shelfData.notes={...(shelfData.notes||{}),...notes};
+          keys.forEach(r=>{if(!shelfData.rackSource)shelfData.rackSource={};shelfData.rackSource[r]=1;});
+          totalRacks+=keys.length;totalCodes+=countTotalShelfCodes(racks);
+        }
       });
-      if(!Object.keys(mergedRacks).length){toast('រកមិនឃើញឆាន (ឧ. K-1) ក្នុង File នេះទេ!','err');return;}
-      shelfData.racks=mergedRacks;shelfData.rackCols=mergedCols;shelfData.rackSource=mergedSrc;shelfData.notes=mergedNotes;shelfData.lastSynced='File: '+file.name;
-      const firstRack=Object.keys(mergedRacks)[0];if(firstRack)shelfData.selectedRack=firstRack;
-      saveShelfData();updateShelfToggleText();render();liveSearch();scheduleSharedPush();
-      toast(`✓ Convert តារាងឆានបាន ${Object.keys(mergedRacks).length} ឆាន (${countTotalShelfCodes(mergedRacks)} កូដ)!`);
-    }catch(err){toast('មានបញ្ហាក្នុងការអាន File ឆាន!','err');}
+      if(!totalRacks){toast('រកមិនឃើញទម្រង់តារាងឆានក្នុង File នេះទេ!','err');return;}
+      shelfData.lastSynced='File '+fmtDate();
+      saveShelfData();updateShelfToggleText();scheduleSharedPush();render();
+      toast(`✓ Convert File ឆានជោគជ័យ: ${totalRacks} ឆាន (${totalCodes} កូដ)!`);
+    }catch(_){toast('អាន File ឆានមិនបាន!','err');}
     ev.target.value='';
   };
   rd.readAsArrayBuffer(file);
 }
 
-function importShelfFromPaste(){
-  const raw=($('shelfPasteArea')?.value||'').trim();
-  if(!raw)return toast('សូម Copy ពី Sheet មក Paste ក្នុងប្រអប់ជាមុនសិន','warn');
+async function fetchOneGoogleSheetSource(rawUrl, prefixStr, sourceNum){
+  const sheetId=extractGoogleSheetId(rawUrl);
+  if(!sheetId)return null;
+  const gvizUrl=`https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&_t=${Date.now()}`;
+  const res=await fetch(gvizUrl,{cache:'no-store'});
+  if(!res.ok)throw new Error('HTTP '+res.status);
+  const csvText=await res.text();
+  if(csvText.trim().startsWith('<!DOCTYPE')||csvText.trim().startsWith('<html'))throw new Error('Private sheet');
+  const wb=XLSX.read(csvText,{type:'string'});
+  const matrix=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:'',raw:false});
+  return parseShelfMatrix(matrix, prefixStr, sourceNum);
+}
+
+async function syncShelfFromGoogleSheet(notify=false){
+  const url1=(shelfData.sheetUrl||DEFAULT_SHELF_SHEET_URL).trim();
+  const url2=(shelfData.sheetUrl2||'').trim();
+  if($('shelfSyncStatus'))$('shelfSyncStatus').textContent='⏳ កំពុងទាញទិន្នន័យឆាន & Note...';
+
   try{
-    const grid=parseRawCsvToGrid(raw);
-    const mergedRacks={...shelfData.racks}, mergedCols={...(shelfData.rackCols||{})}, mergedSrc={...(shelfData.rackSource||{})}, mergedNotes={...(shelfData.notes||{})};
-    parseWarehouseGridToRacks(grid,'',mergedRacks,1,mergedCols,mergedSrc,mergedNotes);
-    if(!Object.keys(mergedRacks).length)return toast('រកមិនឃើញឈ្មោះឆាន (ឧ. K-1) ក្នុងអត្ថបទដែល Paste ទេ','err');
-    shelfData.racks=mergedRacks;shelfData.rackCols=mergedCols;shelfData.rackSource=mergedSrc;shelfData.notes=mergedNotes;
-    shelfData.lastSynced='Paste '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-    const firstRack=Object.keys(mergedRacks)[0];if(firstRack)shelfData.selectedRack=firstRack;
-    saveShelfData();updateShelfToggleText();render();liveSearch();scheduleSharedPush();
-    toast(`✓ បញ្ចូលបាន ${Object.keys(mergedRacks).length} ឆាន (${countTotalShelfCodes(mergedRacks)} កូដ) រួចរាល់!`);
-  }catch(err){toast('មានបញ្ហាក្នុងការអានទិន្នន័យ Paste','err');}
-}
+    const jobs=[fetchOneGoogleSheetSource(url1, shelfData.prefix, 1)];
+    if(url2)jobs.push(fetchOneGoogleSheetSource(url2, shelfData.prefix2, 2));
+    const results=await Promise.allSettled(jobs);
 
-function announceShelfLocation(shortCode){
-  if(shelfData.enabled===false)return;
-  const hits=findCodeLocations(shortCode);if(!hits.length)return;
-  const uniqueRacks=[...new Set(hits.map(h=>h.rackId))];
-  const noteTxt=uniqueRacks[0] && shelfData.notes && shelfData.notes[uniqueRacks[0]] ? ` (${shelfData.notes[uniqueRacks[0]]})` : '';
-  toast(`${normCode(shortCode)} ➔ ឆាន ${uniqueRacks.join(', ')}${noteTxt}`);
-}
+    let mergedRacks={}, mergedCols={}, mergedNotes={}, mergedSrc={}, okSources=0;
+    results.forEach((r,idx)=>{
+      if(r.status==='fulfilled' && r.value){
+        const srcNum=idx+1;
+        const {racks,cols,notes}=r.value;
+        if(Object.keys(racks).length){
+          okSources++;
+          Object.assign(mergedRacks,racks);
+          Object.assign(mergedCols,cols);
+          Object.assign(mergedNotes,notes);
+          Object.keys(racks).forEach(rk=>{mergedSrc[rk]=srcNum;});
+        }
+      }
+    });
 
-function renderMiniShelfForProduct(p){
-  const box=$('dShelfMini'), badgeText=$('dShelfBadgeText'), tabs=$('dShelfTabs'), grid=$('dShelfGrid'), locEl=$('dShelfLoc');
-  if(!box||!grid||!badgeText||!locEl)return;
-  if(shelfData.enabled===false || !p){box.style.display='none';return;}
-  box.style.display='flex';
-  const hits=findCodeLocations(p.shortCode);
-  if(!hits.length){
-    box.classList.add('empty');badgeText.textContent='ឆាន —';tabs.innerHTML='';locEl.textContent='+ ឆាន';
-    grid.innerHTML=[4,3,2,1].map(()=>`<div class="shelf-mini-row" style="grid-template-columns:repeat(3,1fr)">${[0,1,2].map(()=>`<div class="shelf-mini-cell"></div>`).join('')}</div>`).join('');
-    return;
-  }
-  box.classList.remove('empty');
-  if(shelfData.activeLocIdx>=hits.length)shelfData.activeLocIdx=0;
-  const curHit=hits[shelfData.activeLocIdx], colCount=getRackColCount(curHit.rackId), slotCols=getSlotIndicesLTR(colCount);
-  badgeText.textContent='ឆាន '+curHit.rackId;
-  const uniqueRacks=[...new Set(hits.map(h=>h.rackId))];
-  tabs.innerHTML = uniqueRacks.length>1 ? uniqueRacks.map(rId=>{
-    const firstIdx=hits.findIndex(x=>x.rackId===rId);
-    return `<button type="button" class="shelf-mtab ${curHit.rackId===rId?'on':''}" onclick="selectShelfHit(${firstIdx})">${esc(rId)}</button>`;
-  }).join('') : '';
-  const rNote=(shelfData.notes&&shelfData.notes[curHit.rackId])||'';
-  locEl.textContent=rNote ? `📝 ${rNote}` : `ឆាន ${curHit.rackId} (${colCount} ប្រឡោះ)`;
-  grid.innerHTML=[4,3,2,1].map(tNum=>`<div class="shelf-mini-row" style="grid-template-columns:repeat(${colCount},1fr)">${slotCols.map(sIdx=>{
-    const isHit=(curHit.tier===tNum && curHit.slot===sIdx);
-    return `<div class="shelf-mini-cell ${isHit?'hit':''}">${isHit?esc(p.shortCode):''}</div>`;
-  }).join('')}</div>`).join('');
-}
+    const totalRacks=Object.keys(mergedRacks).length;
+    const totalCodes=countTotalShelfCodes(mergedRacks);
+    if(!totalRacks){
+      updateShelfToggleText();
+      if(notify)toast('រកមិនឃើញក្បាលឆានក្នុង Sheet ទេ! សូមពិនិត្យ Link ឬ Share Public','warn');
+      return;
+    }
 
-function selectShelfHit(idx){shelfData.activeLocIdx=idx;renderMiniShelfForProduct(curP());}
-
-function openShelfModalForCurrent(){
-  updateShelfToggleText();
-  const qVal=normCode($('scanInput')?.value||''), p=curP();
-  const hits=(qVal && findCodeLocations(qVal).length) ? findCodeLocations(qVal) : (p?findCodeLocations(p.shortCode):[]);
-  if(hits.length){
-    const chosen=hits[shelfData.activeLocIdx] || hits[0];
-    shelfData.selectedRack=chosen.rackId;
-    shelfData.selectedSlotKey=`${chosen.tier}_${chosen.slot}`;
-  }else if(!shelfData.selectedSlotKey){
-    shelfData.selectedSlotKey='1_0';
-  }
-  if($('shelfRackSearchInput'))$('shelfRackSearchInput').value=shelfData.selectedRack||'K-1';
-  $('shelfSearchClearBtn')?.classList.toggle('show',!!shelfData.selectedRack);
-  $('shelfSearchDrop')?.classList.remove('show');
-  renderShelfModalGrid();
-  const [tStr,sStr]=String(shelfData.selectedSlotKey||'1_0').split('_');
-  openSlotEditor(shelfData.selectedRack||'K-1', shelfData.selectedSlotKey||'1_0', parseInt(tStr,10)||1, parseInt(sStr,10)||0);
-  openM('shelfModal');
-}
-
-function setSelectedRackColumns(cols){
-  const rackId=shelfData.selectedRack||'K-1';
-  if(!shelfData.rackCols)shelfData.rackCols={};
-  shelfData.rackCols[rackId]=Math.max(3,Math.min(5,cols));
-  saveShelfData();renderShelfModalGrid();render();
-}
-
-function renderShelfModalGrid(){
-  const rackId=shelfData.selectedRack||'K-1';
-  if(!shelfData.selectedSlotKey)shelfData.selectedSlotKey='1_0';
-  saveShelfData();
-  updateQuickAddButtonLabel();
-  const colCount=getRackColCount(rackId), slotCols=getSlotIndicesLTR(colCount);
-
-  if($('shelfNoteLabel'))$('shelfNoteLabel').textContent=`📝 Note ក្បាលឆាន ${rackId}`;
-  if($('shelfRackNoteInput'))$('shelfRackNoteInput').value=(shelfData.notes&&shelfData.notes[rackId])||'';
-  setNoteSyncStatus('ok','☁️ Auto Sync');
-
-  if($('shelfRackTitle')){
-    $('shelfRackTitle').innerHTML=`${SHELF_ICON_SVG} <span>ឆាន ${esc(rackId)} (${colCount} ប្រឡោះ)</span>
-      <span style="display:inline-flex;gap:3px;vertical-align:middle">
-        ${[3,4,5].map(n=>`<button type="button" onclick="setSelectedRackColumns(${n})" style="border:1px solid var(--g);background:${colCount===n?'var(--g)':'#fff'};color:${colCount===n?'#fff':'var(--g)'};border-radius:6px;padding:1px 6px;font-size:10px;font-weight:800;cursor:pointer">${n}</button>`).join('')}
-      </span>`;
-  }
-  const activeCode=getActiveProductCodeForShelf();
-  const rackSlots=shelfData.racks[rackId]||{};
-  $('shelfTierGrid').innerHTML=[4,3,2,1].map(tNum=>{
-    const cells=slotCols.map(sIdx=>{
-      const key=`${tNum}_${sIdx}`, list=rackSlots[key]||[], hasCodes=list.length>0;
-      const isHit=activeCode && list.some(c=>normCode(c)===activeCode);
-      const isSel=(shelfData.selectedSlotKey===key);
-      return `<div class="shelf-slot-cell ${hasCodes?'has-codes':''} ${isHit?'is-hit':''} ${isSel?'is-selected':''}" onclick="selectAndEditSlot('${esc(rackId)}','${key}',${tNum},${sIdx})">
-        <div class="shelf-slot-pos"><span>${SLOT_NAMES[sIdx]}</span>${isSel?'<span>✓</span>':''}</div>
-        <div class="shelf-slot-codes">${hasCodes?esc(list.join(', ')):`<span style="color:#9ca3af;font-weight:600">+ ដាក់</span>`}</div>
-      </div>`;
-    }).join('');
-    return `<div class="shelf-tier-row" style="grid-template-columns:56px repeat(${colCount},1fr)"><div class="shelf-tier-lbl">${TIER_NAMES[tNum]}</div>${cells}</div>`;
-  }).join('');
-}
-
-function selectAndEditSlot(rackId,key,tNum,sIdx){
-  shelfData.selectedRack=rackId;
-  shelfData.selectedSlotKey=key;
-  saveShelfData();
-  renderShelfModalGrid();
-  openSlotEditor(rackId,key,tNum,sIdx);
-}
-
-function renderSlotChips(rackId,key){
-  const wrap=$('shelfSlotChips');if(!wrap)return;
-  const list=(shelfData.racks[rackId]&&shelfData.racks[rackId][key])||[];
-  if(!list.length){wrap.innerHTML='';return;}
-  wrap.innerHTML=list.map(code=>`<span class="slot-chip">${esc(code)}<button type="button" onclick="removeCodeFromSelectedSlot('${esc(code)}')" title="ដកចេញ">×</button></span>`).join('');
-}
-
-function openSlotEditor(rackId,key,tNum,sIdx){
-  shelfData.editingSlot={rackId,key};
-  shelfData.selectedSlotKey=key;
-  const list=(shelfData.racks[rackId]&&shelfData.racks[rackId][key])||[];
-  if($('shelfEditorTitle'))$('shelfEditorTitle').textContent=`ប្រឡោះរើស • ឆាន ${rackId} (${TIER_NAMES[tNum]} - ${SLOT_NAMES[sIdx]})`;
-  if($('shelfSlotInput'))$('shelfSlotInput').value=list.join(', ');
-  renderSlotChips(rackId,key);
-  if($('shelfSlotEditor'))$('shelfSlotEditor').style.display='block';
-  updateQuickAddButtonLabel();
-}
-
-function removeCodeFromSelectedSlot(codeToRemove){
-  const rackId=shelfData.selectedRack||'K-1';
-  const key=shelfData.selectedSlotKey||'1_0';
-  if(!shelfData.racks[rackId] || !shelfData.racks[rackId][key])return;
-  const target=normCode(codeToRemove);
-  const nextList=shelfData.racks[rackId][key].filter(c=>normCode(c)!==target);
-  if(nextList.length)shelfData.racks[rackId][key]=nextList;
-  else delete shelfData.racks[rackId][key];
-  saveShelfData();updateShelfToggleText();
-  if($('shelfSlotInput'))$('shelfSlotInput').value=nextList.join(', ');
-  renderSlotChips(rackId,key);
-  renderShelfModalGrid();render();scheduleSharedPush();
-  toast(`✓ បានដក ${target} ចេញ & Save Auto`);
-}
-
-function saveShelfSlotCodes(closeAfter=false){
-  if(!shelfData.editingSlot)return;
-  const {rackId,key}=shelfData.editingSlot;
-  const rawList=normDigits($('shelfSlotInput')?.value||'').toUpperCase().split(/[,\s]+/).map(s=>s.trim()).filter(Boolean);
-  const codes=[...new Set(rawList)];
-  if(!shelfData.racks[rackId])shelfData.racks[rackId]={};
-  if(codes.length)shelfData.racks[rackId][key]=codes;else delete shelfData.racks[rackId][key];
-  saveShelfData();updateShelfToggleText();scheduleSharedPush();
-  renderSlotChips(rackId,key);
-  if(closeAfter && $('shelfSlotEditor'))$('shelfSlotEditor').style.display='none';
-  renderShelfModalGrid();render();toast('✓ បានរក្សាទុកប្រឡោះ Auto');
-}
-
-function quickAssignCurrentCodeToSelectedSlot(){
-  const code=getActiveProductCodeForShelf();
-  if(!code)return toast('មិនទាន់មានកូដត្រូវបញ្ចូលទេ!','warn');
-  const rackId=shelfData.selectedRack||'K-1';
-  const key=shelfData.selectedSlotKey||'1_0';
-  const [tStr,sStr]=key.split('_');
-  const tNum=parseInt(tStr,10)||1, sIdx=parseInt(sStr,10)||0;
-
-  if(!shelfData.racks[rackId])shelfData.racks[rackId]={};
-  const list=shelfData.racks[rackId][key]||[];
-  const alreadyHas=list.some(c=>normCode(c)===code);
-  if(!alreadyHas)list.push(code);
-  shelfData.racks[rackId][key]=list;
-
-  saveShelfData();
-  updateShelfToggleText();
-  renderShelfModalGrid();
-  openSlotEditor(rackId,key,tNum,sIdx);
-  render();
-  scheduleSharedPush();
-  beep(true);
-  toast(alreadyHas
-    ? `✓ ${code} មានក្នុង ឆាន ${rackId} (${TIER_NAMES[tNum]} - ${SLOT_NAMES[sIdx]}) រួចហើយ`
-    : `✓ បញ្ចូល ${code} ➔ ឆាន ${rackId} (${TIER_NAMES[tNum]} - ${SLOT_NAMES[sIdx]}) & Save Auto!`
-  );
-}
-
-let shelfAutoTypeTimer=null;
-$('shelfSlotInput')?.addEventListener('input',()=>{
-  clearTimeout(shelfAutoTypeTimer);
-  shelfAutoTypeTimer=setTimeout(()=>saveShelfSlotCodes(false),650);
-});
-
-let appInitialized=false;
-async function initApp(){
-  if(appInitialized)return;
-  appInitialized=true;
-  loadShelfData();
-  startGifTimer();
-  try{
-    if(navigator.storage?.persist)navigator.storage.persist();
-    const [c,l,m,g]=await Promise.all([idbGet('catalog'),idbGet('ledger'),idbGet('meta'),idbGet('gifs')]);
-    catalog=c&&c.length?c:JSON.parse(JSON.stringify(SAMPLE));
-    ledger=l||{};meta={...meta,...(m||{})};gifs=Array.isArray(g)?g.slice(0,MAX_GIFS):[];
-    if(!meta.exported)meta.exported={};
-    applyHeaderFlip();applyUiThemeAndIcons();applyTableFontStyle(meta.tableFont,meta.customFontData,meta.customFontLabel);
-    renderStage(true);setBadge('✓ Ready '+(meta.sync?'· '+meta.sync:''));
-    await pullSharedFromCloud(false);
-    await syncShelfFromGoogleSheet(false);
+    shelfData.racks=mergedRacks;
+    shelfData.rackCols=mergedCols;
+    shelfData.rackSource=mergedSrc;
+    shelfData.notes={...mergedNotes, ...(shelfData.notes||{})};
+    shelfData.lastSynced=`Sync ${fmtDate()} (${okSources} Link)`;
+    saveShelfData();
+    updateShelfToggleText();
+    scheduleSharedPush();
+    render();
+    if($('shelfModal')?.classList.contains('open'))renderShelfModal();
+    if(notify)toast(`✓ Sync ឆានជោគជ័យ: ${totalRacks} ឆាន (${totalCodes} កូដ) ពី ${okSources} Link!`);
   }catch(e){
-    catalog=JSON.parse(JSON.stringify(SAMPLE));applyUiThemeAndIcons();renderStage(true);setBadge('✓ Ready');
+    updateShelfToggleText();
+    if(notify)toast('ទាញ Google Sheet មិនបាន! សូមប្រាកដថា Sheet បានបើក "Anyone with the link can view"','err');
   }
-  buildIndex();rebuildShelfIndex();render();$('scanInput')?.focus();
 }
 
-if(document.readyState==='loading'){
-  document.addEventListener('DOMContentLoaded',initApp,{once:true});
-}else{
-  initApp();
-}
+/* BOOT: Instant Local Render + Background Non-Blocking Cloud Sync */
+(async function boot(){
+  loadShelfData();
+  const [c,l,lv,m,g]=await Promise.all([idbGet('catalog'),idbGet('ledger'),idbGet('liveSamples'),idbGet('meta'),idbGet('gifs')]);
+  catalog=Array.isArray(c)&&c.length?c:SAMPLE;
+  ledger=l&&typeof l==='object'?l:{};
+  liveSamples=Array.isArray(lv)?lv:[];
+  meta=m&&typeof m==='object'?{...meta,...m}:meta;
+  if(!meta.exported)meta.exported={};
+  if(!meta.firebaseUrl)meta.firebaseUrl=DEFAULT_FIREBASE_DB_URL;
+  gifs=Array.isArray(g)?g.slice(0,MAX_GIFS):[];
+
+  // Render immediately for ultra-fast startup
+  applyHeaderFlip();
+  applyUiThemeAndIcons();
+  applyTableFontStyle(meta.tableFont,meta.customFontData,meta.customFontLabel);
+  renderStage(true);
+  renderGifGrid();
+  buildIndex();
+  updateLiveBadge();
+  switchAppMode(meta.appMode||'stock');
+  startGifTimer();
+  setBadge(c?'✓ រួចរាល់ '+(meta.sync?'· '+meta.sync:''):'⚡ ទាញពី Cloud...');
+
+  // Background Cloud & Google Sheet Sync (does not block initial tap speed)
+  pullSharedFromCloud(false);
+  if(shelfData.enabled!==false)syncShelfFromGoogleSheet(false);
+})();
 </script>
 </body>
 </html>
