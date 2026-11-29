@@ -57,25 +57,24 @@ main ~ main, header ~ header { display:none !important; }
 
 .shelf-svg-ico{width:14px;height:14px;display:inline-block;vertical-align:-2px;flex-shrink:0}
 
-/* Smooth App Entrance & View Transitions */
 @keyframes appRevealSlow{
-  0%{opacity:0;transform:translateY(14px) scale(0.985)}
+  0%{opacity:0;transform:translateY(12px) scale(0.988)}
   100%{opacity:1;transform:translateY(0) scale(1)}
 }
 @keyframes viewSlideIn{
-  0%{opacity:0;transform:translateY(12px) scale(0.988)}
+  0%{opacity:0;transform:translateY(10px) scale(0.99)}
   100%{opacity:1;transform:translateY(0) scale(1)}
 }
 .view-panel{
   width:100%;
-  animation:viewSlideIn 0.44s var(--ease-slow) both;
+  animation:viewSlideIn 0.38s var(--ease-slow) both;
   will-change:transform,opacity;
 }
 
-.pull-cord-wrap{position:absolute;top:0;left:128px;z-index:130;display:flex;flex-direction:column;align-items:center;cursor:pointer;user-select:none;touch-action:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.22))}
-.pull-cord-line{width:4.5px;height:26px;border-radius:0 0 3px 3px;background:repeating-linear-gradient(-35deg,#b45309 0px,#d97706 3px,#f59e0b 6px,#92400e 9px);border-left:1px solid rgba(255,255,255,.35);border-right:1px solid rgba(0,0,0,.25);transition:height .46s var(--ease-spring)}
-.pull-cord-wrap.pulled .pull-cord-line{height:44px}
-.pull-cord-pendant{display:flex;flex-direction:column;align-items:center;margin-top:-2px;transition:transform .46s var(--ease-spring)}
+.pull-cord-wrap{position:absolute;top:0;left:116px;z-index:130;display:flex;flex-direction:column;align-items:center;cursor:pointer;user-select:none;touch-action:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.22))}
+.pull-cord-line{width:4.5px;height:24px;border-radius:0 0 3px 3px;background:repeating-linear-gradient(-35deg,#b45309 0px,#d97706 3px,#f59e0b 6px,#92400e 9px);border-left:1px solid rgba(255,255,255,.35);border-right:1px solid rgba(0,0,0,.25);transition:height .44s var(--ease-spring)}
+.pull-cord-wrap.pulled .pull-cord-line{height:42px}
+.pull-cord-pendant{display:flex;flex-direction:column;align-items:center;margin-top:-2px;transition:transform .44s var(--ease-spring)}
 .pull-cord-wrap.pulled .pull-cord-pendant{transform:translateY(4px) rotate(3deg)}
 .pull-cord-cap{width:12px;height:7px;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,#fbbf24 0%,#b45309 100%);border:1px solid rgba(120,53,15,.45)}
 .pull-cord-bead{width:15px;height:15px;border-radius:999px;margin-top:-1px;background:radial-gradient(circle at 32% 28%,#fde68a 0%,#d97706 55%,#78350f 100%);border:1.5px solid rgba(255,255,255,.5);box-shadow:inset 0 -2px 3px rgba(0,0,0,.35)}
@@ -87,25 +86,25 @@ button, input, select, textarea, label, .pill, .ab, .qb, .it, .ios-row, .ck, .ca
 .star-spark{position:absolute;width:7px;height:7px;border-radius:999px;background:radial-gradient(circle,#fffbeb 0%,#fde047 60%,transparent 100%);box-shadow:0 0 10px rgba(250,204,21,.65);animation:smoothStarTwinkle 3.8s ease-in-out infinite;will-change:transform,opacity}
 @keyframes smoothStarTwinkle{0%,100%{opacity:.18;transform:scale(.82)}50%{opacity:.92;transform:scale(1.12)}}
 
-.hdr{width:100%;max-width:520px;background:rgba(255,255,255,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:8px 14px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;border-bottom:1px solid rgba(255,255,255,.8);box-shadow:0 4px 18px rgba(15,23,42,.05);position:sticky;top:0;z-index:60;isolation:isolate;transition:all .35s var(--ease-slow)}
+.hdr{width:100%;max-width:520px;background:rgba(255,255,255,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:8px 12px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px;border-bottom:1px solid rgba(255,255,255,.85);box-shadow:0 4px 18px rgba(15,23,42,.05);position:sticky;top:0;z-index:60;isolation:isolate;transition:all .35s var(--ease-slow)}
 .hdr.flipped .brand{order:3;justify-content:flex-end}
 .hdr.flipped .center-stage{order:2}
 .hdr.flipped .hdr-right{order:1;justify-content:flex-start;flex-direction:row-reverse}
 
-.brand{display:flex;align-items:center;gap:7px;justify-self:start;min-width:0}
-.bname{font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:.2px;color:var(--g)}
-.badge{font-size:10.5px;font-weight:700;color:var(--g);background:var(--gs);padding:2.5px 8px;border-radius:20px;white-space:nowrap;transition:all .3s ease}
+.brand{display:flex;align-items:center;gap:6px;justify-self:start;min-width:0}
+.bname{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;letter-spacing:.2px;color:var(--g)}
+.badge{font-size:10px;font-weight:700;color:var(--g);background:var(--gs);padding:2px 7px;border-radius:20px;white-space:nowrap;transition:all .3s ease}
 .badge.bad{color:#991b1b;background:#fee2e2}
 
-.center-stage{position:relative;display:flex;align-items:center;justify-content:center;justify-self:center;cursor:pointer;flex-shrink:0;width:58px;height:50px;background:transparent;border:none;box-shadow:none;overflow:visible;transition:transform .32s var(--ease-spring)}
+.center-stage{position:relative;display:flex;align-items:center;justify-content:center;justify-self:center;cursor:pointer;flex-shrink:0;width:54px;height:46px;background:transparent;border:none;box-shadow:none;overflow:visible;transition:transform .32s var(--ease-spring)}
 .center-stage:active{transform:scale(.91)}
 .center-stage.party{animation:stageDance .48s ease-in-out infinite}
-.center-stage img{width:54px;height:48px;object-fit:contain;display:block;filter:drop-shadow(0 3px 6px rgba(17,24,39,.12));opacity:1;transform:scale(1) translateY(0);transition:opacity .4s ease, transform .46s var(--ease-spring)}
+.center-stage img{width:50px;height:44px;object-fit:contain;display:block;filter:drop-shadow(0 3px 6px rgba(17,24,39,.12));opacity:1;transform:scale(1) translateY(0);transition:opacity .4s ease, transform .46s var(--ease-spring)}
 .center-stage img.fading{opacity:0;transform:scale(.8) translateY(6px)}
-.dancer-fig{width:44px;height:44px;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .38s ease, transform .38s ease;animation:idleDance 2s ease-in-out infinite;transform-origin:bottom center}
+.dancer-fig{width:42px;height:42px;display:flex;align-items:center;justify-content:center;opacity:1;transition:opacity .38s ease, transform .38s ease;animation:idleDance 2s ease-in-out infinite;transform-origin:bottom center}
 .dancer-fig.fading{opacity:0;transform:scale(.84)}
 .center-stage.party .dancer-fig{animation:partyDance .42s ease-in-out infinite}
-.dancer-fig svg{width:42px;height:42px;overflow:visible}
+.dancer-fig svg{width:40px;height:40px;overflow:visible}
 .dancer-arm-l{transform-origin:11px 21px;animation:waveLeft 1.9s ease-in-out infinite}
 .dancer-arm-r{transform-origin:25px 21px;animation:waveRight 1.9s ease-in-out infinite}
 .center-stage.party .dancer-arm-l{animation:waveLeftFast .42s ease-in-out infinite}
@@ -122,101 +121,83 @@ button, input, select, textarea, label, .pill, .ab, .qb, .it, .ios-row, .ck, .ca
 .blessing-bubble{position:fixed;top:64px;left:50%;transform:translateX(-50%) translateY(-8px) scale(0.95);background:var(--g);color:#fef08a;font-size:12.5px;font-weight:800;padding:6px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(var(--g-rgb),.28);z-index:280;opacity:0;pointer-events:none;white-space:nowrap;transition:opacity .32s ease, transform .38s var(--ease-spring)}
 .blessing-bubble.show{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
 
-.hdr-right{display:flex;align-items:center;gap:9px;justify-self:end;flex-shrink:0}
-.logo-wrap{position:relative;cursor:grab;flex-shrink:0;padding:2px 2px 0 2px;touch-action:none;user-select:none}
+/* Compact Header Right: Small LIVE Pill next to KHIM Logo + Burger */
+.hdr-right{display:flex;align-items:center;gap:6px;justify-self:end;flex-shrink:0}
+.hdr-live-chip{
+  position:relative;
+  height:31px;
+  padding:0 9px;
+  border-radius:999px;
+  border:1.5px solid #fecaca;
+  background:linear-gradient(145deg,#ffffff 0%,#fef2f2 100%);
+  color:#dc2626;
+  font-family:'Plus Jakarta Sans','Kantumruy Pro',sans-serif;
+  font-size:11.5px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  cursor:pointer;
+  box-shadow:0 3px 10px rgba(220,38,38,0.12);
+  transition:all .28s var(--ease-spring);
+  white-space:nowrap;
+}
+.hdr-live-chip:active{transform:scale(.91)}
+.hdr-live-chip.is-live-active{
+  background:linear-gradient(180deg,#ef4444 0%,#b91c1c 100%);
+  border-color:#991b1b;
+  color:#ffffff;
+  box-shadow:0 4px 12px rgba(220,38,38,0.32);
+}
+.live-pulse-dot{
+  width:7px;height:7px;border-radius:999px;background:#ef4444;display:inline-block;
+  box-shadow:0 0 0 0 rgba(239,68,68,0.7);
+  animation:livePulse 1.8s infinite;
+}
+.hdr-live-chip.is-live-active .live-pulse-dot{background:#fef08a;box-shadow:0 0 0 0 rgba(254,240,138,0.8)}
+@keyframes livePulse{
+  0%{transform:scale(0.95);box-shadow:0 0 0 0 rgba(239,68,68,0.65)}
+  70%{transform:scale(1.05);box-shadow:0 0 0 6px rgba(239,68,68,0)}
+  100%{transform:scale(0.95);box-shadow:0 0 0 0 rgba(239,68,68,0)}
+}
+.live-chip-badge{
+  position:absolute;
+  top:-6px;
+  right:-5px;
+  min-width:17px;
+  height:17px;
+  padding:0 4px;
+  border-radius:999px;
+  background:#dc2626;
+  color:#ffffff;
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:10px;
+  font-weight:800;
+  line-height:14px;
+  text-align:center;
+  border:1.8px solid #ffffff;
+  box-shadow:0 2px 6px rgba(220,38,38,0.45);
+  display:none;
+}
+.live-chip-badge.show{display:inline-block}
+
+.logo-wrap{position:relative;cursor:grab;flex-shrink:0;padding:2px 1px 0 1px;touch-action:none;user-select:none}
 .logo-wrap:active{cursor:grabbing}
-.app-logo{position:relative;z-index:3;height:35px;display:flex;align-items:center;justify-content:center;background:transparent;border:none;box-shadow:none;padding:0;transition:transform .26s var(--ease-spring)}
+.app-logo{position:relative;z-index:3;height:33px;display:flex;align-items:center;justify-content:center;background:transparent;border:none;box-shadow:none;padding:0;transition:transform .26s var(--ease-spring)}
 .logo-wrap.dragging .app-logo{transform:scale(1.12)}
-.app-logo svg{height:34px;width:34px;display:block}
-.logo-badge{position:absolute;top:-4px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#ef4444;color:#ffffff;font-family:'Plus Jakarta Sans',sans-serif;font-size:10.5px;font-weight:800;line-height:18px;text-align:center;border:2px solid #ffffff;box-shadow:0 2px 5px rgba(220,38,38,.4);display:none;z-index:6}
+.app-logo svg{height:32px;width:32px;display:block}
+.logo-badge{position:absolute;top:-4px;right:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:#ef4444;color:#ffffff;font-family:'Plus Jakarta Sans',sans-serif;font-size:10px;font-weight:800;line-height:14px;text-align:center;border:1.8px solid #ffffff;box-shadow:0 2px 5px rgba(220,38,38,.4);display:none;z-index:6}
 .logo-badge.show{display:inline-block}
 
 .burst-layer{position:fixed;inset:0;pointer-events:none;z-index:260;overflow:hidden}
 .burst-piece{position:fixed;font-size:20px;line-height:1;pointer-events:none;will-change:transform,opacity;animation:burstFly 1.35s cubic-bezier(.22,.8,.36,1) forwards}
 @keyframes burstFly{0%{opacity:1;transform:translate(0,0) rotate(0deg) scale(.5)}25%{opacity:1;transform:translate(calc(var(--dx)*.45),calc(var(--dy)*.45 - 24px)) rotate(calc(var(--rot)*.4)) scale(1.2)}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 95px)) rotate(var(--rot)) scale(.85)}}
 
-.burger{width:40px;height:40px;border:1.5px solid rgba(255,255,255,.92);background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(241,245,249,.68));backdrop-filter:blur(10px);border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4.5px;cursor:pointer;box-shadow:0 4px 12px rgba(15,23,42,.08),inset 0 1px 1px #fff;transition:transform .22s var(--ease-spring)}
+.burger{width:38px;height:38px;border:1.5px solid rgba(255,255,255,.92);background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(241,245,249,.68));backdrop-filter:blur(10px);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;box-shadow:0 4px 12px rgba(15,23,42,.08),inset 0 1px 1px #fff;transition:transform .22s var(--ease-spring)}
 .burger:active{transform:scale(.91)}
-.burger span{width:19px;height:2.2px;background:var(--g);border-radius:2px}
+.burger span{width:18px;height:2.2px;background:var(--g);border-radius:2px}
 
-main{position:relative;z-index:1;width:100%;max-width:520px;padding:10px 15px 44px;animation:appRevealSlow 0.45s var(--ease-slow) both}
-
-/* Liquid Glass Mode Switcher: 📦 រាប់ស្តុក vs 🔴 LIVE */
-.mode-switcher-wrap{
-  position:relative;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:6px;
-  padding:5px;
-  margin-bottom:11px;
-  border-radius:18px;
-  background:linear-gradient(135deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.45) 100%);
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
-  border:1.5px solid rgba(255,255,255,0.92);
-  box-shadow:0 6px 18px rgba(15,23,42,0.06), inset 0 1.5px 2px #ffffff;
-}
-.mode-tab-btn{
-  position:relative;
-  height:42px;
-  border:none;
-  border-radius:13px;
-  background:transparent;
-  color:#475569;
-  font-size:14px;
-  font-weight:800;
-  cursor:pointer;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:7px;
-  transition:all .36s var(--ease-spring);
-  z-index:1;
-}
-.mode-tab-btn:active{transform:scale(.95)}
-.mode-tab-btn.active-stock{
-  background:linear-gradient(180deg,var(--g2) 0%,var(--g) 100%);
-  color:#ffffff;
-  box-shadow:0 5px 14px rgba(var(--g-rgb),0.28);
-}
-.mode-tab-btn.active-live{
-  background:linear-gradient(180deg,#ef4444 0%,#b91c1c 100%);
-  color:#ffffff;
-  box-shadow:0 5px 14px rgba(220,38,38,0.32);
-}
-.live-pulse-dot{
-  width:8px;height:8px;border-radius:999px;background:#ef4444;display:inline-block;
-  box-shadow:0 0 0 0 rgba(239,68,68,0.7);
-  animation:livePulse 1.8s infinite;
-}
-.mode-tab-btn.active-live .live-pulse-dot{background:#fef08a;box-shadow:0 0 0 0 rgba(254,240,138,0.8)}
-@keyframes livePulse{
-  0%{transform:scale(0.95);box-shadow:0 0 0 0 rgba(239,68,68,0.65)}
-  70%{transform:scale(1.05);box-shadow:0 0 0 7px rgba(239,68,68,0)}
-  100%{transform:scale(0.95);box-shadow:0 0 0 0 rgba(239,68,68,0)}
-}
-.live-alert-badge{
-  position:absolute;
-  top:-6px;
-  right:8px;
-  min-width:21px;
-  height:21px;
-  padding:0 6px;
-  border-radius:999px;
-  background:#dc2626;
-  color:#ffffff;
-  font-family:'Plus Jakarta Sans',sans-serif;
-  font-size:11px;
-  font-weight:800;
-  line-height:17px;
-  text-align:center;
-  border:2px solid #ffffff;
-  box-shadow:0 3px 8px rgba(220,38,38,0.45);
-  display:none;
-  animation:badgePop .4s var(--ease-spring);
-}
-.live-alert-badge.show{display:inline-block}
-@keyframes badgePop{0%{transform:scale(0.4)}100%{transform:scale(1)}}
+main{position:relative;z-index:1;width:100%;max-width:520px;padding:10px 15px 44px;animation:appRevealSlow 0.42s var(--ease-slow) both}
 
 .progress{font-size:12px;font-weight:700;color:var(--mut);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
 
@@ -355,205 +336,295 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:10px 15px 44
 .pill.unexp{border-color:#f59e0b;background:#fffbeb;color:#b45309}
 
 /* =========================================================
-   LIVE SAMPLE TRACKER WORKSPACE (SEPARATE DEDICATED VIEW)
+   COMPACT & CLEAN LIVE SAMPLE TRACKER UI/UX
    ========================================================= */
-.live-hero-card{
-  background:linear-gradient(145deg,#ffffff 0%,#fef2f2 100%);
-  border:1.8px solid #fecaca;
-  border-radius:22px;
-  padding:14px;
-  margin-bottom:12px;
-  box-shadow:0 10px 26px rgba(220,38,38,0.08);
-}
-.live-mode-row{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:7px;
-  margin-bottom:10px;
-}
-.live-dir-btn{
-  border:1.5px solid #e5e7eb;
-  background:#ffffff;
-  color:#374151;
-  border-radius:13px;
-  padding:9px 8px;
-  font-size:12.5px;
-  font-weight:800;
-  cursor:pointer;
+.live-top-bar{
   display:flex;
   align-items:center;
-  justify-content:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:9px;
+}
+.live-back-btn{
+  height:34px;
+  padding:0 12px;
+  border-radius:999px;
+  border:1.5px solid #cbd5e1;
+  background:#ffffff;
+  color:var(--g);
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
   gap:5px;
-  transition:all .26s var(--ease-spring);
+  box-shadow:0 2px 6px rgba(15,23,42,0.05);
+  transition:transform .18s var(--ease-spring);
 }
-.live-dir-btn:active{transform:scale(.95)}
-.live-dir-btn.active-ret{
-  background:linear-gradient(180deg,#16a34a 0%,#14532d 100%);
-  border-color:#14532d;
-  color:#ffffff;
-  box-shadow:0 4px 12px rgba(20,83,45,0.25);
+.live-back-btn:active{transform:scale(.93)}
+
+/* Role Switcher: 📤 ខាង Live vs 📦 ខាង Stock */
+.live-role-tabs{
+  display:inline-flex;
+  background:rgba(255,255,255,0.85);
+  border:1.2px solid #e2e8f0;
+  border-radius:999px;
+  padding:3px;
+  gap:3px;
 }
-.live-dir-btn.active-out{
-  background:linear-gradient(180deg,#f59e0b 0%,#d97706 100%);
-  border-color:#b45309;
-  color:#ffffff;
-  box-shadow:0 4px 12px rgba(217,119,6,0.25);
+.live-role-tab{
+  height:28px;
+  padding:0 11px;
+  border:none;
+  border-radius:999px;
+  background:transparent;
+  color:#64748b;
+  font-size:11.5px;
+  font-weight:800;
+  cursor:pointer;
+  transition:all .24s var(--ease-spring);
 }
+.live-role-tab.on-live{background:#dc2626;color:#ffffff;box-shadow:0 2px 8px rgba(220,38,38,0.28)}
+.live-role-tab.on-stock{background:var(--g);color:#ffffff;box-shadow:0 2px 8px rgba(var(--g-rgb),0.28)}
+
+.live-compact-card{
+  background:linear-gradient(145deg,#ffffff 0%,#fffafa 100%);
+  border:1.5px solid #fecaca;
+  border-radius:20px;
+  padding:12px;
+  margin-bottom:10px;
+  box-shadow:0 8px 22px rgba(15,23,42,0.05);
+}
+
+/* Segmented Input Action: Scan បញ្ចូល vs ស៊ើបរកកូដ + ទិសដៅ (ទៅ Live / ទម្លាក់មក) */
+.live-controls-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  margin-bottom:8px;
+}
+.live-seg-box{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:#f1f5f9;
+  border-radius:11px;
+  padding:2.5px;
+  gap:2px;
+}
+.lseg-btn{
+  border:none;
+  border-radius:9px;
+  padding:6px 4px;
+  font-size:11px;
+  font-weight:800;
+  color:#475569;
+  background:transparent;
+  cursor:pointer;
+  transition:all .2s var(--ease-spring);
+  white-space:nowrap;
+}
+.lseg-btn.on-scan{background:#111827;color:#ffffff;box-shadow:0 2px 6px rgba(0,0,0,0.16)}
+.lseg-btn.on-lookup{background:#0284c7;color:#ffffff;box-shadow:0 2px 6px rgba(2,132,199,0.25)}
+.lseg-btn.on-ret{background:#16a34a;color:#ffffff;box-shadow:0 2px 6px rgba(22,163,74,0.25)}
+.lseg-btn.on-out{background:#d97706;color:#ffffff;box-shadow:0 2px 6px rgba(217,119,6,0.25)}
+
 .live-scan-bar{
   position:relative;
   display:flex;
   align-items:center;
-  height:50px;
-  border-radius:16px;
+  height:44px;
+  border-radius:13px;
   background:#ffffff;
-  border:2px solid #ef4444;
-  padding:0 8px 0 14px;
-  box-shadow:0 6px 16px rgba(220,38,38,0.12);
-  transition:border-color .25s ease, box-shadow .25s ease;
+  border:1.8px solid #dc2626;
+  padding:0 6px 0 12px;
+  box-shadow:0 4px 12px rgba(220,38,38,0.08);
+  transition:border-color .22s ease;
 }
-.live-scan-bar.mode-out{border-color:#d97706;box-shadow:0 6px 16px rgba(217,119,6,0.12)}
+.live-scan-bar.is-lookup{border-color:#0284c7;box-shadow:0 4px 12px rgba(2,132,199,0.10)}
+.live-scan-bar.is-out{border-color:#d97706}
 #liveScanInput{
   flex:1;min-width:0;height:100%;border:none;background:transparent;
-  font-size:15px;font-weight:800;color:#111827;outline:none;padding-right:8px;
+  font-size:14px;font-weight:800;color:#111827;outline:none;padding-right:6px;
 }
-#liveScanInput::placeholder{color:#9ca3af;font-weight:600;font-size:12.5px}
+#liveScanInput::placeholder{color:#94a3b8;font-weight:600;font-size:12px}
 .live-scan-go{
-  height:36px;padding:0 13px;border:none;border-radius:11px;
-  background:#dc2626;color:#ffffff;font-size:12.5px;font-weight:800;cursor:pointer;
+  height:32px;padding:0 11px;border:none;border-radius:9px;
+  background:#dc2626;color:#ffffff;font-size:11.5px;font-weight:800;cursor:pointer;
   display:flex;align-items:center;gap:4px;flex-shrink:0;
-  transition:transform .16s var(--ease-spring);
+  transition:transform .15s var(--ease-spring);
 }
-.live-scan-bar.mode-out .live-scan-go{background:#d97706}
+.live-scan-bar.is-lookup .live-scan-go{background:#0284c7}
+.live-scan-bar.is-out .live-scan-go{background:#d97706}
 .live-scan-go:active{transform:scale(.92)}
 
+/* Lookup Result Card (ពេលគាត់ស៊ើបរកកូដ) */
+.live-lookup-card{
+  display:none;
+  margin-top:8px;
+  background:#f0f9ff;
+  border:1.5px solid #7dd3fc;
+  border-radius:14px;
+  padding:10px 12px;
+  animation:viewSlideIn .28s var(--ease-slow);
+}
+.live-lookup-card.show{display:block}
+
+/* Compact Date + Manual Add Strip */
 .live-dates-strip{
   display:grid;
   grid-template-columns:1fr 1fr auto;
-  gap:7px;
-  margin-top:9px;
+  gap:6px;
+  margin-top:8px;
   align-items:end;
 }
-.live-date-box label{display:block;font-size:10.5px;font-weight:800;color:#6b7280;margin-bottom:3px}
+.live-date-box label{display:block;font-size:10px;font-weight:800;color:#64748b;margin-bottom:2px}
 .live-date-box input{
-  width:100%;height:34px;border:1.2px solid #d1d5db;border-radius:9px;
-  padding:0 8px;font-size:12px;font-weight:700;background:#fff;color:#111827;outline:none;
+  width:100%;height:31px;border:1.2px solid #cbd5e1;border-radius:8px;
+  padding:0 7px;font-size:11.5px;font-weight:700;background:#fff;color:#111827;outline:none;
 }
 .live-add-manual-btn{
-  height:34px;padding:0 11px;border:1.5px solid #dc2626;background:#fff;color:#dc2626;
-  border-radius:9px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;
-  transition:all .2s var(--ease-spring);
+  height:31px;padding:0 10px;border:1.5px solid var(--g);background:var(--gs);color:var(--g);
+  border-radius:8px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;
+  transition:transform .16s var(--ease-spring);
 }
-.live-add-manual-btn:active{transform:scale(.94)}
+.live-add-manual-btn:active{transform:scale(.93)}
 
-/* Multi-Variant Drop Tray (ពេលបាញ់កូដសែន / ច្រើនពណ៌ ឬ Size ទម្លាក់ជាជួរទៅក្រោម) */
+/* Multi-Variant Drop Tray */
 .live-multi-tray{
   display:none;
-  margin-top:10px;
+  margin-top:8px;
   background:#ffffff;
-  border:1.8px solid #f59e0b;
-  border-radius:16px;
-  padding:11px;
-  box-shadow:0 8px 22px rgba(217,119,6,0.14);
-  animation:viewSlideIn .34s var(--ease-slow);
+  border:1.5px solid #f59e0b;
+  border-radius:14px;
+  padding:9px;
+  box-shadow:0 6px 18px rgba(217,119,6,0.12);
+  animation:viewSlideIn .28s var(--ease-slow);
 }
 .live-multi-tray.show{display:block}
 .live-multi-hdr{
   display:flex;justify-content:space-between;align-items:center;gap:6px;
-  padding-bottom:7px;margin-bottom:7px;border-bottom:1px dashed #fde68a;
+  padding-bottom:6px;margin-bottom:6px;border-bottom:1px dashed #fde68a;
 }
 .live-multi-row{
-  display:flex;justify-content:space-between;align-items:center;gap:8px;
-  padding:8px 6px;border-bottom:1px solid #f3f4f6;border-radius:9px;
-  transition:background .2s ease;
+  display:flex;justify-content:space-between;align-items:center;gap:6px;
+  padding:6px 4px;border-bottom:1px solid #f3f4f6;
 }
 .live-multi-row:last-child{border-bottom:none}
-.live-multi-row:hover{background:#fffbeb}
-.live-multi-actions{display:flex;align-items:center;gap:6px}
 .lm-btn{
-  border:none;border-radius:8px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer;
-  transition:transform .14s var(--ease-spring);
+  border:none;border-radius:7px;padding:5px 8px;font-size:11px;font-weight:800;cursor:pointer;
 }
-.lm-btn:active{transform:scale(.92)}
 .lm-btn.ret{background:var(--gs);color:var(--g);border:1px solid #86efac}
 .lm-btn.out{background:#fef3c7;color:#b45309;border:1px solid #fcd34d}
 
-/* Live Summary & Filter Chips */
-.live-stats-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
+/* Collapsible Table Wrapper */
+.live-table-shell{
+  background:#ffffff;
+  border:1.5px solid #e2e8f0;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 6px 20px rgba(15,23,42,0.04);
+}
+.live-table-hdr-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
   gap:8px;
-  margin-bottom:10px;
+  padding:9px 12px;
+  background:#f8fafc;
+  border-bottom:1px solid #e2e8f0;
 }
-.live-stat-card{
-  background:#ffffff;border:1.2px solid #e5e7eb;border-radius:14px;padding:9px 8px;text-align:center;
-  box-shadow:0 3px 10px rgba(15,23,42,0.03);
+.live-mini-stats{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+  font-size:11px;
+  font-weight:800;
 }
-.live-stat-num{font-size:20px;font-weight:800;line-height:1.15}
-.live-stat-lbl{font-size:10.5px;font-weight:700;color:#6b7280;margin-top:2px}
+.lms-pill{
+  padding:2.5px 8px;
+  border-radius:999px;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+.lms-pill.out{background:#fef3c7;color:#b45309}
+.lms-pill.ret{background:#dcfce7;color:#14532d}
+.lms-pill.pend{background:#fee2e2;color:#b91c1c}
+.live-collapse-btn{
+  border:1.2px solid #cbd5e1;
+  background:#ffffff;
+  color:#334155;
+  border-radius:999px;
+  padding:4px 10px;
+  font-size:11px;
+  font-weight:800;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:all .2s var(--ease-spring);
+}
+.live-collapse-btn:active{transform:scale(.93)}
 
 .live-filter-bar{
-  display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;
-  scrollbar-width:none;
+  display:flex;gap:5px;overflow-x:auto;padding:7px 10px;background:#ffffff;
+  border-bottom:1px solid #f1f5f9;scrollbar-width:none;
 }
 .live-filter-bar::-webkit-scrollbar{display:none}
 .lf-chip{
-  border:1.2px solid #d1d5db;background:#ffffff;color:#374151;
-  border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:800;
-  white-space:nowrap;cursor:pointer;transition:all .2s var(--ease-spring);
+  border:1.2px solid #e2e8f0;background:#f8fafc;color:#475569;
+  border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;
+  white-space:nowrap;cursor:pointer;transition:all .18s var(--ease-spring);
 }
-.lf-chip:active{transform:scale(.94)}
-.lf-chip.on{background:#111827;color:#ffffff;border-color:#111827}
+.lf-chip.on{background:var(--g);color:#ffffff;border-color:var(--g)}
 
-/* Interactive Live Table */
-.live-table-card{
-  background:#ffffff;
-  border:1.5px solid #e5e7eb;
-  border-radius:20px;
-  overflow:hidden;
-  box-shadow:0 8px 24px rgba(15,23,42,0.05);
-}
 .live-table-scroll{
   width:100%;
-  overflow-x:auto;
+  max-height:360px;
+  overflow:auto;
   -webkit-overflow-scrolling:touch;
+  transition:max-height .36s var(--ease-slow), opacity .28s ease;
+}
+.live-table-scroll.collapsed{
+  max-height:0 !important;
+  opacity:0;
+  overflow:hidden;
 }
 .live-tbl{
   width:100%;
-  min-width:460px;
+  min-width:440px;
   border-collapse:collapse;
   font-family:var(--table-font);
 }
 .live-tbl th{
-  background:#f8fafc;
-  color:#475569;
-  font-size:11px;
-  font-weight:800;
-  text-align:left;
-  padding:10px 9px;
-  border-bottom:1.5px solid #e2e8f0;
-  white-space:nowrap;
+  position:sticky;top:0;z-index:2;
+  background:#f8fafc;color:#475569;font-size:10.5px;font-weight:800;
+  text-align:left;padding:8px 8px;border-bottom:1px solid #e2e8f0;white-space:nowrap;
 }
 .live-tbl td{
-  padding:10px 9px;
-  border-bottom:1px solid #f1f5f9;
-  font-size:12.5px;
-  vertical-align:middle;
-  transition:background .2s ease;
+  padding:8px 8px;border-bottom:1px solid #f1f5f9;font-size:12px;vertical-align:middle;
 }
 .live-tbl tr:last-child td{border-bottom:none}
 .live-tbl tr.row-pending{background:#fffafa}
 .live-tbl tr.row-verified{background:#f7fee7}
-.live-tbl tr:hover td{background:#f8fafc}
-.lt-code{font-size:14px;font-weight:800;color:var(--g)}
-.lt-sub{font-size:11px;color:#64748b;font-weight:600;margin-top:1px}
-.lt-pill-qty{
-  display:inline-flex;align-items:center;gap:4px;
-  background:#f1f5f9;border-radius:8px;padding:3px 7px;font-weight:800;font-size:12.5px;
+.lt-code{font-size:13.5px;font-weight:800;color:var(--g)}
+.lt-sub{font-size:10.5px;color:#64748b;font-weight:600;margin-top:1px}
+
+/* Clean Capsule +/- Stepper for Out & Return */
+.lt-capsule{
+  display:inline-flex;align-items:center;gap:3px;
+  border-radius:999px;padding:2px 6px;font-weight:800;font-size:12px;
 }
-.lt-pill-qty.out{background:#fef3c7;color:#b45309}
-.lt-pill-qty.ret{background:#dcfce7;color:#14532d}
+.lt-capsule.out{background:#fef3c7;color:#92400e;border:1px solid #fde68a}
+.lt-capsule.ret{background:#dcfce7;color:#14532d;border:1px solid #bbf7d0}
+.lt-cap-btn{
+  border:none;background:rgba(255,255,255,0.75);color:inherit;
+  width:19px;height:19px;border-radius:999px;font-size:12px;font-weight:800;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+}
+.lt-cap-btn:active{transform:scale(.88)}
+
 .lt-status-btn{
-  border:none;border-radius:9px;padding:5px 9px;font-size:11px;font-weight:800;
+  border:none;border-radius:999px;padding:4px 9px;font-size:10.5px;font-weight:800;
   cursor:pointer;white-space:nowrap;transition:transform .16s var(--ease-spring);
 }
 .lt-status-btn:active{transform:scale(.92)}
@@ -563,8 +634,8 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:10px 15px 44
 .live-bottom-actions{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:9px;
-  margin-top:12px;
+  gap:8px;
+  margin-top:10px;
 }
 
 /* Modals with Smooth Slow-Motion Sheet Animation */
@@ -622,7 +693,7 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:10px 15px 44
 .inp{width:100%;padding:10px 12px;border:1px solid #d1d1d6;border-radius:10px;font-size:14px;font-weight:600;outline:none;background:#ffffff;min-height:40px}
 .inp:focus{border-color:#007aff}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.btn{width:100%;padding:11px;min-height:42px;background:var(--g);color:#fff;border:none;border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px;transition:transform .16s var(--ease-spring),opacity .15s ease}
+.btn{width:100%;padding:10px;min-height:40px;background:var(--g);color:#fff;border:none;border-radius:11px;font-size:13.5px;font-weight:700;cursor:pointer;margin-top:8px;transition:transform .16s var(--ease-spring),opacity .15s ease}
 .btn:active{transform:scale(.97);opacity:.9}
 .btn.blue{background:#007aff}
 .btn.dk{background:#1c1c1e}
@@ -761,6 +832,13 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:10px 15px 44
   </div>
 
   <div class="hdr-right">
+    <!-- Compact LIVE Pill Button right next to KHIM Logo -->
+    <button type="button" class="hdr-live-chip" id="hdrLiveBtn" onclick="toggleLiveMode()" title="ចុចបើក/បិទ ផ្ទាំង Sample LIVE">
+      <span class="live-pulse-dot"></span>
+      <span id="hdrLiveText">LIVE</span>
+      <span class="live-chip-badge" id="liveAlertBadge">0</span>
+    </button>
+
     <div class="logo-wrap" id="logoWrap" title="អូសទៅឆ្វេង/ស្តាំ ឬចុចមើលកូដមិនទាន់ Save">
       <span class="logo-badge" id="logoBadge">0</span>
       <div class="app-logo">
@@ -784,20 +862,8 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:10px 15px 44
 <div id="toast"></div>
 
 <main id="mainAppContainer">
-  <!-- Fast Segmented Mode Switcher: Stock vs LIVE Sample Tracker -->
-  <div class="mode-switcher-wrap" role="tablist">
-    <button type="button" class="mode-tab-btn active-stock" id="tabBtnStock" onclick="switchAppMode('stock')">
-      <span>📦 រាប់ស្តុក</span>
-    </button>
-    <button type="button" class="mode-tab-btn" id="tabBtnLive" onclick="switchAppMode('live')">
-      <span class="live-pulse-dot"></span>
-      <span>LIVE (Sample)</span>
-      <span class="live-alert-badge" id="liveAlertBadge">0</span>
-    </button>
-  </div>
-
   <!-- =========================================================
-       VIEW 1: MAIN STOCK COUNTING VIEW
+       VIEW 1: CLEAN STOCK COUNTING VIEW (Full Space Preserved)
        ========================================================= -->
   <div id="stockViewPanel" class="view-panel">
     <div class="progress">
@@ -894,74 +960,91 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:10px 15px 44
   </div>
 
   <!-- =========================================================
-       VIEW 2: DEDICATED LIVE SAMPLE TRACKER VIEW
+       VIEW 2: COMPACT & CLEAR LIVE SAMPLE TRACKER VIEW
        ========================================================= -->
   <div id="liveViewPanel" class="view-panel" style="display:none">
-    <div class="live-hero-card">
-      <div class="live-mode-row">
-        <button type="button" class="live-dir-btn active-ret" id="liveDirRetBtn" onclick="setLiveScanDirection('return')">
-          📥 ទម្លាក់ Sample មកវិញ (+1)
-        </button>
-        <button type="button" class="live-dir-btn" id="liveDirOutBtn" onclick="setLiveScanDirection('out')">
-          📤 ដក Sample ទៅ Live (+1)
-        </button>
+    <!-- Top Bar: Quick Back to Stock + Role Perspective Switcher -->
+    <div class="live-top-bar">
+      <button type="button" class="live-back-btn" onclick="switchAppMode('stock')">
+        ← ត្រឡប់ទៅស្តុក
+      </button>
+      <div class="live-role-tabs">
+        <button type="button" class="live-role-tab on-live" id="roleTabLive" onclick="setLiveRolePerspective('live')">📤 ខាង Live</button>
+        <button type="button" class="live-role-tab" id="roleTabStock" onclick="setLiveRolePerspective('stock')">📦 ខាង Stock</button>
+      </div>
+    </div>
+
+    <!-- Compact Scan & Lookup Box -->
+    <div class="live-compact-card">
+      <div class="live-controls-grid">
+        <!-- Switch 1: Scan បញ្ចូល vs ស៊ើបរកកូដ -->
+        <div class="live-seg-box" title="ប្តូររវាង Scan បូកចំនួន ឬ ស៊ើបរកកូដ">
+          <button type="button" class="lseg-btn on-scan" id="actModeScanBtn" onclick="setLiveInputAction('scan')">⚡ Scan បញ្ចូល</button>
+          <button type="button" class="lseg-btn" id="actModeLookupBtn" onclick="setLiveInputAction('lookup')">🔍 ស៊ើបរកកូដ</button>
+        </div>
+        <!-- Switch 2: ទម្លាក់មកស្តុក vs យកទៅ Live -->
+        <div class="live-seg-box" id="dirSegBox">
+          <button type="button" class="lseg-btn on-ret" id="liveDirRetBtn" onclick="setLiveScanDirection('return')">📥 ទម្លាក់មក</button>
+          <button type="button" class="lseg-btn" id="liveDirOutBtn" onclick="setLiveScanDirection('out')">📤 យកទៅ Live</button>
+        </div>
       </div>
 
       <div class="live-scan-bar" id="liveScanBar">
-        <input type="text" id="liveScanInput" placeholder="Scan Barcode / កូដ (Scan ១ បាន ១, Scan ២ បាន ២)..." autocomplete="off">
-        <button type="button" class="live-scan-go" id="liveScanGoBtn" onclick="onLiveScanEnter()">+ Scan</button>
+        <input type="text" id="liveScanInput" placeholder="Scan ឬវាយកូដ (Scan ១ បាន ១, Scan ២ បាន ២)..." autocomplete="off">
+        <button type="button" class="live-scan-go" id="liveScanGoBtn" onclick="onLiveScanEnter()">+ ទម្លាក់មក</button>
+      </div>
+
+      <!-- Instant Lookup Result Box (បង្ហាញពេលចុច ស៊ើបរកកូដ) -->
+      <div class="live-lookup-card" id="liveLookupCard">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+          <span style="font-size:11.5px;font-weight:800;color:#0369a1" id="liveLookupTitle">🔍 លទ្ធផលស៊ើបរកកូដ</span>
+          <button type="button" style="border:none;background:#e0f2fe;color:#0369a1;border-radius:999px;width:20px;height:20px;font-weight:800;cursor:pointer" onclick="closeLiveLookup()">×</button>
+        </div>
+        <div id="liveLookupBody"></div>
       </div>
 
       <div class="live-dates-strip">
         <div class="live-date-box">
-          <label>📅 ថ្ងៃយកទៅ Live</label>
+          <label>📤 ថ្ងៃយកទៅ Live</label>
           <input type="date" id="liveDateOutInput">
         </div>
         <div class="live-date-box">
-          <label>📥 ថ្ងៃទម្លាក់មក Stock</label>
+          <label>📥 ថ្ងៃទម្លាក់មកស្តុក</label>
           <input type="date" id="liveDateRetInput">
         </div>
-        <button type="button" class="live-add-manual-btn" onclick="openLiveManualModal()">+ ថែមថ្មី</button>
+        <button type="button" class="live-add-manual-btn" onclick="openLiveManualModal()">+ វាយបញ្ចូល</button>
       </div>
 
-      <!-- Multi-Variant / Duplicate Code Drop-down Rows (ពេលបាញ់កូដសែន ទម្លាក់ជាជួរទៅក្រោម) -->
+      <!-- Multi-Variant / Duplicate Code Drop Tray -->
       <div class="live-multi-tray" id="liveMultiTray">
         <div class="live-multi-hdr">
-          <span style="font-size:12.5px;font-weight:800;color:#b45309" id="liveMultiTitle">⚡ រកឃើញច្រើនពណ៌ / Size — ចុចរើសខាងក្រោម៖</span>
-          <button type="button" style="border:none;background:#f3f4f6;color:#6b7280;border-radius:999px;width:22px;height:22px;font-weight:800;cursor:pointer" onclick="closeLiveMultiTray()">×</button>
+          <span style="font-size:11.5px;font-weight:800;color:#b45309" id="liveMultiTitle">⚡ រកឃើញច្រើនពណ៌ / Size — ចុចរើសខាងក្រោម៖</span>
+          <button type="button" style="border:none;background:#f3f4f6;color:#6b7280;border-radius:999px;width:20px;height:20px;font-weight:800;cursor:pointer" onclick="closeLiveMultiTray()">×</button>
         </div>
         <div id="liveMultiRows"></div>
       </div>
     </div>
 
-    <!-- Live Sample Summary Cards -->
-    <div class="live-stats-grid">
-      <div class="live-stat-card">
-        <div class="live-stat-num" style="color:#d97706" id="liveStatOut">0</div>
-        <div class="live-stat-lbl">📤 Sample ទៅ Live</div>
+    <!-- Collapsible Table Card (អាចចុចបិទ ឬបើកតារាងបាន កុំឱ្យវែងទៅក្រោមពេក) -->
+    <div class="live-table-shell" id="liveTableCard">
+      <div class="live-table-hdr-bar">
+        <div class="live-mini-stats">
+          <span class="lms-pill out">📤 ទៅ Live: <b id="liveStatOut">0</b></span>
+          <span class="lms-pill ret">📥 ទម្លាក់មក: <b id="liveStatRet">0</b></span>
+          <span class="lms-pill pend">🔴 មិនទាន់ទទួល: <b id="liveStatPend">0</b></span>
+        </div>
+        <button type="button" class="live-collapse-btn" id="liveCollapseBtn" onclick="toggleLiveTableCollapse()">▲ បិទតារាង</button>
       </div>
-      <div class="live-stat-card">
-        <div class="live-stat-num" style="color:#16a34a" id="liveStatRet">0</div>
-        <div class="live-stat-lbl">📥 ទម្លាក់មកវិញ</div>
-      </div>
-      <div class="live-stat-card">
-        <div class="live-stat-num" style="color:#dc2626" id="liveStatPend">0</div>
-        <div class="live-stat-lbl">🔴 រង់ចាំ Stock ឆែក</div>
-      </div>
-    </div>
 
-    <!-- Date & Status Filter Bar -->
-    <div class="live-filter-bar" id="liveFilterBar">
-      <button type="button" class="lf-chip on" data-f="today" onclick="setLiveFilter('today')">ថ្ងៃនេះ</button>
-      <button type="button" class="lf-chip" data-f="yesterday" onclick="setLiveFilter('yesterday')">ម្សិលមិញ</button>
-      <button type="button" class="lf-chip" data-f="pending" onclick="setLiveFilter('pending')">🔴 មិនទាន់ឆែក</button>
-      <button type="button" class="lf-chip" data-f="missing" onclick="setLiveFilter('missing')">🟡 ជាប់នៅ Live</button>
-      <button type="button" class="lf-chip" data-f="all" onclick="setLiveFilter('all')">ទាំងអស់</button>
-    </div>
+      <div class="live-filter-bar" id="liveFilterBar">
+        <button type="button" class="lf-chip on" data-f="today" onclick="setLiveFilter('today')">ថ្ងៃនេះ</button>
+        <button type="button" class="lf-chip" data-f="pending" onclick="setLiveFilter('pending')">📥 ទម្លាក់មក (មិនទាន់ទទួល)</button>
+        <button type="button" class="lf-chip" data-f="missing" onclick="setLiveFilter('missing')">📤 នៅបន្ទប់ Live</button>
+        <button type="button" class="lf-chip" data-f="verified" onclick="setLiveFilter('verified')">✅ Stock ទទួលរួច</button>
+        <button type="button" class="lf-chip" data-f="all" onclick="setLiveFilter('all')">ទាំងអស់</button>
+      </div>
 
-    <!-- Scrollable Live Sample Table -->
-    <div class="live-table-card" id="liveTableCard">
-      <div class="live-table-scroll">
+      <div class="live-table-scroll" id="liveTableScroll">
         <table class="live-tbl">
           <thead>
             <tr>
@@ -969,7 +1052,7 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:10px 15px 44
               <th>ទៅ Live</th>
               <th>ទម្លាក់មក</th>
               <th>ថ្ងៃខែ / ឆាន</th>
-              <th>ស្ថានភាព Stock</th>
+              <th>ខាង Stock</th>
             </tr>
           </thead>
           <tbody id="liveTableBody"></tbody>
@@ -978,8 +1061,8 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:10px 15px 44
     </div>
 
     <div class="live-bottom-actions">
-      <button type="button" class="btn" style="margin-top:0" onclick="exportLivePNG()">📸 Save PNG តារាង LIVE</button>
-      <button type="button" class="btn blue" style="margin-top:0" onclick="copyLiveTelegram()">✈️ Copy ផ្ញើ Telegram</button>
+      <button type="button" class="btn" style="margin-top:0" onclick="exportLivePNG()">📸 Save PNG តារាង</button>
+      <button type="button" class="btn blue" style="margin-top:0" onclick="copyLiveTelegram()">✈️ Copy Telegram</button>
     </div>
   </div>
 </main>
@@ -1046,7 +1129,7 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:10px 15px 44
 <div class="mbg" id="liveItemModal" onclick="if(event.target===this)closeM('liveItemModal')">
   <div class="sheet" style="background:#fff">
     <div class="sh">
-      <h3 id="liveModalTitle">+ បន្ថែម / កែប្រែ Sample LIVE</h3>
+      <h3 id="liveModalTitle">+ វាយបញ្ចូល / កែប្រែ Sample LIVE</h3>
       <button class="sh-done" onclick="closeM('liveItemModal')">បិទ</button>
     </div>
     <input type="hidden" id="lmEditId">
@@ -1059,15 +1142,15 @@ main{position:relative;z-index:1;width:100%;max-width:520px;padding:10px 15px 44
       <div><label class="lbl">ទំហំ (Size)</label><input class="inp" id="lmSize" placeholder="ឧ. 38, M, Free"></div>
     </div>
     <div class="g2">
-      <div><label class="lbl">ចំនួនយកទៅ Live</label><input class="inp" type="number" min="0" id="lmOutQty" value="1"></div>
-      <div><label class="lbl">ចំនួនទម្លាក់មក Stock</label><input class="inp" type="number" min="0" id="lmRetQty" value="1"></div>
+      <div><label class="lbl">📤 ចំនួនយកទៅ Live</label><input class="inp" type="number" min="0" id="lmOutQty" value="1"></div>
+      <div><label class="lbl">📥 ចំនួនទម្លាក់មកស្តុក</label><input class="inp" type="number" min="0" id="lmRetQty" value="0"></div>
     </div>
     <div class="g2">
       <div><label class="lbl">📅 ថ្ងៃយកទៅ Live</label><input class="inp" type="date" id="lmDateOut"></div>
-      <div><label class="lbl">📥 ថ្ងៃទម្លាក់មក Stock</label><input class="inp" type="date" id="lmDateRet"></div>
+      <div><label class="lbl">📥 ថ្ងៃទម្លាក់មកស្តុក</label><input class="inp" type="date" id="lmDateRet"></div>
     </div>
     <label class="lbl">ចំណាំបន្ថែម (Note អ្នក Live / Stock)</label>
-    <input class="inp" id="lmNote" placeholder="ឧ. ទម្លាក់មកគ្រប់ចំនួន ឬ ប្រឡាក់បន្តិច...">
+    <input class="inp" id="lmNote" placeholder="ឧ. ទម្លាក់មកគ្រប់ចំនួន ឬ នៅជាប់បន្ទប់ Live...">
     <button class="btn" onclick="saveLiveModalItem()">💾 រក្សាទុក & Sync LIVE</button>
     <button class="btn rd" id="lmDeleteBtn" style="display:none" onclick="deleteLiveModalItem()">🗑️ លុបជួរនេះចេញ</button>
   </div>
@@ -1549,7 +1632,6 @@ const normDigits=s=>String(s||'').replace(/[០-៩]/g,d=>KH_DIGITS[d]||d);
 const normCode=s=>normDigits(s).trim().toUpperCase().replace(/\s+/g,'');
 
 const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
-const yesterdayISO=()=>{const d=new Date(Date.now()-86400000);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
 const fmtShortDate=iso=>{if(!iso)return '—';const p=String(iso).split('-');return p.length===3?`${p[2]}.${p[1]}.${p[0].slice(-2)}`:iso;};
 
 const UI_THEMES={
@@ -1717,14 +1799,18 @@ function saveApkUrl(val){meta.apkUrl=(val||'').trim();save('meta');toast('បា
 function downloadAndroidApk(){const url=getApkUrl();if(!url){toast('សូមដាក់ Link File .apk ក្នុង Settings ជាមុនសិន','warn');openM('adminModal');return;}window.open(url,'_blank','noopener');}
 function applyHeaderFlip(){const hdr=$('mainHeader');if(hdr)hdr.classList.toggle('flipped',!!meta.logoFlipped);}
 
-/* Smooth App Mode Switcher: Stock vs LIVE */
+/* Compact Header LIVE Toggle */
+function toggleLiveMode(){
+  switchAppMode(meta.appMode==='live' ? 'stock' : 'live');
+}
+
 function switchAppMode(mode){
   meta.appMode = (mode==='live') ? 'live' : 'stock';
   const isLive = meta.appMode==='live';
-  const btnS=$('tabBtnStock'), btnL=$('tabBtnLive');
+  const chip=$('hdrLiveBtn'), chipTxt=$('hdrLiveText');
   const panS=$('stockViewPanel'), panL=$('liveViewPanel');
-  if(btnS)btnS.className='mode-tab-btn'+(isLive?'':' active-stock');
-  if(btnL)btnL.className='mode-tab-btn'+(isLive?' active-live':'');
+  if(chip)chip.classList.toggle('is-live-active',isLive);
+  if(chipTxt)chipTxt.textContent=isLive?'ស្តុក':'LIVE';
   if(panS)panS.style.display=isLive?'none':'block';
   if(panL)panL.style.display=isLive?'block':'none';
   save('meta');
@@ -1831,9 +1917,7 @@ async function pullSharedFromCloud(notify){
     if(liveRes && liveRes.ok){
       try{
         const lData=await liveRes.json();
-        if(lData && Array.isArray(lData.items)){
-          mergeLiveSamplesFromCloud(lData.items, notify);
-        }
+        if(lData && Array.isArray(lData.items))mergeLiveSamplesFromCloud(lData.items, notify);
       }catch(_){}
     }
 
@@ -2054,26 +2138,118 @@ function setCount(p,v,n){const key=vKey(p,v),prev=ledger[key]?ledger[key].n:null
 function undo(){const u=undoStack.pop();if(!u)return toast('គ្មានអ្វីត្រូវ Undo','warn');if(u.prev===null)delete ledger[u.key];else ledger[u.key]={n:u.prev,t:Date.now()};save('ledger');render();toast('Undo រួចរាល់');}
 
 /* =========================================================
-   LIVE SAMPLE TRACKER ENGINE (Scan 1->1, Scan 2->2, Multi-Row)
+   LIVE SAMPLE TRACKER ENGINE (Scan + Lookup + Role Split)
    ========================================================= */
-let liveScanDir='return'; // 'return' | 'out'
+let liveInputAction='scan'; // 'scan' | 'lookup'
+let liveScanDir='return';   // 'return' | 'out'
+let liveRolePerspective='live'; // 'live' | 'stock'
 let liveFilterMode='today';
+let liveTableCollapsed=false;
 let liveCloudPushTimer=null;
+
+function setLiveRolePerspective(role){
+  liveRolePerspective = (role==='stock') ? 'stock' : 'live';
+  const isStock = liveRolePerspective==='stock';
+  if($('roleTabLive'))$('roleTabLive').className='live-role-tab'+(isStock?'':' on-live');
+  if($('roleTabStock'))$('roleTabStock').className='live-role-tab'+(isStock?' on-stock':'');
+  if(isStock){
+    setLiveFilter('pending');
+    setLiveInputAction('lookup');
+  }else{
+    setLiveFilter('today');
+    setLiveInputAction('scan');
+  }
+}
+
+function setLiveInputAction(act){
+  liveInputAction = (act==='lookup') ? 'lookup' : 'scan';
+  const isLookup = liveInputAction==='lookup';
+  if($('actModeScanBtn'))$('actModeScanBtn').className='lseg-btn'+(isLookup?'':' on-scan');
+  if($('actModeLookupBtn'))$('actModeLookupBtn').className='lseg-btn'+(isLookup?' on-lookup':'');
+  const bar=$('liveScanBar'), btn=$('liveScanGoBtn'), inp=$('liveScanInput');
+  if(bar)bar.classList.toggle('is-lookup',isLookup);
+  if(inp)inp.placeholder=isLookup
+    ? 'ស៊ើបរកកូដ ឬ Scan មើល (ទម្លាក់មកនៅ? ខាង Stock ទទួលនៅ?)...'
+    : 'Scan ឬវាយកូដ (Scan ១ បាន ១, Scan ២ បាន ២)...';
+  if(btn)btn.textContent=isLookup ? '🔍 ស៊ើបរក' : (liveScanDir==='out'?'+ ទៅ Live':'+ ទម្លាក់មក');
+  if(!isLookup)closeLiveLookup();
+  inp?.focus();
+}
 
 function setLiveScanDirection(dir){
   liveScanDir = (dir==='out') ? 'out' : 'return';
   const isOut = liveScanDir==='out';
-  if($('liveDirRetBtn'))$('liveDirRetBtn').className='live-dir-btn'+(isOut?'':' active-ret');
-  if($('liveDirOutBtn'))$('liveDirOutBtn').className='live-dir-btn'+(isOut?' active-out':'');
-  if($('liveScanBar'))$('liveScanBar').classList.toggle('mode-out',isOut);
-  if($('liveScanGoBtn'))$('liveScanGoBtn').textContent=isOut?'+ យកទៅ Live':'+ ទម្លាក់មក';
+  if($('liveDirRetBtn'))$('liveDirRetBtn').className='lseg-btn'+(isOut?'':' on-ret');
+  if($('liveDirOutBtn'))$('liveDirOutBtn').className='lseg-btn'+(isOut?' on-out':'');
+  if($('liveScanBar'))$('liveScanBar').classList.toggle('is-out',isOut && liveInputAction==='scan');
+  if($('liveScanGoBtn') && liveInputAction==='scan'){
+    $('liveScanGoBtn').textContent=isOut?'+ ទៅ Live':'+ ទម្លាក់មក';
+  }
   $('liveScanInput')?.focus();
+}
+
+function toggleLiveTableCollapse(){
+  liveTableCollapsed=!liveTableCollapsed;
+  const sc=$('liveTableScroll'), btn=$('liveCollapseBtn');
+  if(sc)sc.classList.toggle('collapsed',liveTableCollapsed);
+  if(btn)btn.textContent=liveTableCollapsed?'▼ បើកតារាង':'▲ បិទតារាង';
 }
 
 function setLiveFilter(mode){
   liveFilterMode=mode;
   document.querySelectorAll('#liveFilterBar .lf-chip').forEach(btn=>btn.classList.toggle('on',btn.dataset.f===mode));
   renderLiveView();
+}
+
+function closeLiveLookup(){$('liveLookupCard')?.classList.remove('show');}
+
+function lookupLiveSampleStatus(rawQuery){
+  const q=normCode(rawQuery);
+  if(!q)return;
+  // Resolve barcode/pCode to shortCode if in catalog
+  let targetShortCode=q;
+  const multiHits=indexMulti.get(q);
+  if(multiHits && multiHits.length)targetShortCode=normCode(multiHits[0].p.shortCode);
+
+  const matches=liveSamples.filter(x=>
+    normCode(x.shortCode)===targetShortCode ||
+    normCode(x.shortCode).includes(q) ||
+    normCode(x.pCode||'')===q ||
+    normCode(x.barcode||'')===q
+  );
+  const locs=findCodeLocations(targetShortCode);
+  const racks=[...new Set(locs.map(l=>l.rackId))];
+  const card=$('liveLookupCard'), body=$('liveLookupBody'), ttl=$('liveLookupTitle');
+  if(!card||!body)return;
+  if(ttl)ttl.textContent=`🔍 លទ្ធផលស៊ើបរកកូដ៖ ${targetShortCode}${racks.length?' (ឆាន '+racks.join(', ')+')':''}`;
+
+  if(!matches.length){
+    body.innerHTML=`<div style="font-size:12px;font-weight:700;color:#475569">
+      មិនទាន់មានកំណត់ត្រាកូដ <b>${esc(targetShortCode)}</b> ក្នុងតារាង LIVE ទេ ${racks.length?`• ទីតាំងឃ្លាំង៖ <b style="color:var(--g)">ឆាន ${esc(racks.join(', '))}</b>`:''}
+    </div>`;
+    card.classList.add('show');
+    beep(true);
+    return;
+  }
+
+  body.innerHTML=matches.map(m=>{
+    const attr=[m.color&&m.color!=='-'?m.color:'', m.size||''].filter(Boolean).join(' • ');
+    const stTxt=m.verified
+      ? '<span style="color:#15803d;font-weight:800">✅ Stock បានទទួលរួចរាល់</span>'
+      : ((m.retQty||0)>0
+        ? '<span style="color:#dc2626;font-weight:800">📥 ទម្លាក់មកស្តុកហើយ (រង់ចាំ Stock ចុចទទួល)</span>'
+        : '<span style="color:#b45309;font-weight:800">📤 កំពុងជាប់នៅបន្ទប់ Live</span>');
+    return `<div style="background:#fff;border:1px solid #bae6fd;border-radius:10px;padding:7px 9px;margin-bottom:5px;font-size:11.5px;line-height:1.4">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong style="color:var(--g);font-size:13px">${esc(m.shortCode)} ${attr?'('+esc(attr)+')':''}</strong>
+        <span>ទៅ Live: <b>${m.outQty||0}</b> | ទម្លាក់មក: <b>${m.retQty||0}</b></span>
+      </div>
+      <div>${stTxt}</div>
+      <div style="color:#64748b;font-size:10.5px">📅 ទៅ: ${fmtShortDate(m.dateOut)} • មក: ${fmtShortDate(m.dateRet)} ${racks.length?'• ឆាន '+esc(racks.join(', ')):''}</div>
+    </div>`;
+  }).join('');
+  card.classList.add('show');
+  beep(true);
 }
 
 function scheduleLiveCloudPush(){
@@ -2090,7 +2266,7 @@ function scheduleLiveCloudPush(){
   },550);
 }
 
-function mergeLiveSamplesFromCloud(cloudItems, notify=false){
+function mergeLiveSamplesFromCloud(cloudItems){
   if(!Array.isArray(cloudItems))return;
   const map=new Map();
   liveSamples.forEach(x=>{if(x&&x.id)map.set(x.id,x);});
@@ -2121,7 +2297,6 @@ function recordLiveSampleAction({shortCode, name, color, size, pCode, barcode, d
   const dateRet=($('liveDateRetInput')?.value)||todayISO();
   const activeDate = (dir==='out') ? dateOut : dateRet;
 
-  // Match existing row by same code + color + size + active day
   let item=liveSamples.find(x=>
     normCode(x.shortCode)===code &&
     (x.color||'-')===col &&
@@ -2155,10 +2330,9 @@ function recordLiveSampleAction({shortCode, name, color, size, pCode, barcode, d
   }else{
     item.retQty=Math.max(0,(item.retQty||0)+delta);
     item.dateRet=dateRet;
-    item.verified=false; // Needs Stock verification
+    item.verified=false;
   }
   item.updatedAt=Date.now();
-  // Move touched row to top for instant visual feedback
   liveSamples=[item, ...liveSamples.filter(x=>x.id!==item.id)];
   save('liveSamples');
   updateLiveBadge();
@@ -2171,7 +2345,7 @@ function recordLiveSampleAction({shortCode, name, color, size, pCode, barcode, d
   const attrTxt=[col!=='-'?col:'', sz].filter(Boolean).join(' / ');
   toast(dir==='out'
     ? `📤 យកទៅ Live: ${code}${attrTxt?' ('+attrTxt+')':''} = ${item.outQty}${rackTxt}`
-    : `📥 ទម្លាក់មក Stock: ${code}${attrTxt?' ('+attrTxt+')':''} = ${item.retQty}${rackTxt}`
+    : `📥 ទម្លាក់មកស្តុក: ${code}${attrTxt?' ('+attrTxt+')':''} = ${item.retQty}${rackTxt}`
   );
 }
 
@@ -2183,12 +2357,12 @@ function showLiveMultiTray(title, candidates){
     const attr=[c.color&&c.color!=='-'?c.color:'', c.size||''].filter(Boolean).join(' • ') || 'ទូទៅ';
     return `<div class="live-multi-row">
       <div style="min-width:0;flex:1">
-        <div style="font-size:13.5px;font-weight:800;color:var(--g)">${esc(c.shortCode)} <span style="color:#111827;font-weight:700">${esc(c.name)}</span></div>
-        <div style="font-size:11.5px;font-weight:700;color:#475569;margin-top:1px">${esc(attr)} ${c.pCode?'• '+esc(c.pCode):''}</div>
+        <div style="font-size:13px;font-weight:800;color:var(--g)">${esc(c.shortCode)} <span style="color:#111827;font-weight:700">${esc(c.name)}</span></div>
+        <div style="font-size:11px;font-weight:700;color:#475569">${esc(attr)}</div>
       </div>
-      <div class="live-multi-actions">
-        <button type="button" class="lm-btn out" onclick="pickLiveCandidate(${idx},'out')">+1 ទៅ Live</button>
-        <button type="button" class="lm-btn ret" onclick="pickLiveCandidate(${idx},'return')">+1 ទម្លាក់មក</button>
+      <div style="display:flex;gap:4px">
+        <button type="button" class="lm-btn out" onclick="pickLiveCandidate(${idx},'out')">+1 ទៅ</button>
+        <button type="button" class="lm-btn ret" onclick="pickLiveCandidate(${idx},'return')">+1 មក</button>
       </div>
     </div>`;
   }).join('');
@@ -2211,7 +2385,13 @@ function onLiveScanEnter(){
   inp.value='';
   inp.focus();
 
-  // 1. Check Barcode / P-Code exact matches (including duplicate/shared barcodes)
+  // If user is in "🔍 ស៊ើបរកកូដ" mode -> show status instead of adding count
+  if(liveInputAction==='lookup'){
+    lookupLiveSampleStatus(q);
+    return;
+  }
+
+  // 1. Check Barcode / P-Code exact matches
   const multiHits=indexMulti.get(q);
   if(multiHits && multiHits.length){
     if(multiHits.length===1){
@@ -2221,18 +2401,17 @@ function onLiveScanEnter(){
       recordLiveSampleAction({shortCode:p.shortCode,name:p.name,color,size,pCode:v.pCode,barcode:v.barcode,dir:liveScanDir,delta:1});
       return;
     }else{
-      // Barcode shared across multiple colors/sizes -> Drop down rows for fast selection!
       beep(true);
       const candidates=multiHits.map(({p,v})=>{
         const {color,size}=parseColorAndSize(v.color);
         return {shortCode:p.shortCode,name:p.name,color,size,pCode:v.pCode,barcode:v.barcode};
       });
-      showLiveMultiTray(`⚡ Barcode "${q}" មាន ${candidates.length} ជួរ (រើសពណ៌/Size ខាងក្រោម)៖`, candidates);
+      showLiveMultiTray(`⚡ Barcode "${q}" មាន ${candidates.length} ជួរ៖`, candidates);
       return;
     }
   }
 
-  // 2. Check Short Code exact match (e.g. Y158, 9H)
+  // 2. Check Short Code exact match
   const prod=catalog.find(p=>normCode(p.shortCode)===q);
   if(prod){
     if(prod.variants.length===1){
@@ -2242,18 +2421,17 @@ function onLiveScanEnter(){
       recordLiveSampleAction({shortCode:prod.shortCode,name:prod.name,color,size,pCode:v.pCode,barcode:v.barcode,dir:liveScanDir,delta:1});
       return;
     }else{
-      // Multi-variant short code -> Drop down all color/size rows below!
       beep(true);
       const candidates=prod.variants.map(v=>{
         const {color,size}=parseColorAndSize(v.color);
         return {shortCode:prod.shortCode,name:prod.name,color,size,pCode:v.pCode,barcode:v.barcode};
       });
-      showLiveMultiTray(`⚡ កូដ ${prod.shortCode} មាន ${candidates.length} ពណ៌/Size (ចុចបន្ថែមខាងក្រោម)៖`, candidates);
+      showLiveMultiTray(`⚡ កូដ ${prod.shortCode} មាន ${candidates.length} ពណ៌/Size៖`, candidates);
       return;
     }
   }
 
-  // 3. Partial match across catalog
+  // 3. Partial match
   const ql=q.toLowerCase();
   const partials=catalog.filter(p=>normCode(p.shortCode).toLowerCase().includes(ql)||p.name.toLowerCase().includes(ql)).slice(0,8);
   if(partials.length){
@@ -2263,11 +2441,11 @@ function onLiveScanEnter(){
       const {color,size}=parseColorAndSize(v.color);
       candidates.push({shortCode:p.shortCode,name:p.name,color,size,pCode:v.pCode,barcode:v.barcode});
     }));
-    showLiveMultiTray(`🔍 លទ្ធផលស្វែងរក "${raw}" (${candidates.length} ជួរ)៖`, candidates.slice(0,15));
+    showLiveMultiTray(`🔍 លទ្ធផល "${raw}" (${candidates.length} ជួរ)៖`, candidates.slice(0,15));
     return;
   }
 
-  // 4. Unknown new code -> Record directly as new Live Sample so fast scanning never stops!
+  // 4. Direct record new code
   closeLiveMultiTray();
   recordLiveSampleAction({shortCode:q,name:q,color:'-',size:'',pCode:'',barcode:'',dir:liveScanDir,delta:1});
 }
@@ -2286,19 +2464,19 @@ function toggleLiveVerified(id){
   item.verified=!item.verified;
   item.updatedAt=Date.now();
   save('liveSamples');updateLiveBadge();renderLiveView();scheduleLiveCloudPush();
-  if(item.verified){triggerBlessingDance('✓ Stock ទទួល Sample រួចរាល់!');}
+  if(item.verified)triggerBlessingDance('✓ ខាង Stock ទទួល Sample រួចរាល់!');
 }
 
 function openLiveManualModal(editId=''){
   const item=editId ? liveSamples.find(x=>x.id===editId) : null;
   $('lmEditId').value=item?item.id:'';
-  $('liveModalTitle').textContent=item?`✏️ កែប្រែ Sample ${item.shortCode}`:'+ បន្ថែម Sample LIVE ថ្មី';
+  $('liveModalTitle').textContent=item?`✏️ កែប្រែ Sample ${item.shortCode}`:'+ វាយបញ្ចូល Sample LIVE ថ្មី';
   $('lmCode').value=item?item.shortCode:'';
   $('lmName').value=item?item.name:'';
   $('lmColor').value=item?(item.color==='-'?'':item.color):'';
   $('lmSize').value=item?(item.size||''):'';
   $('lmOutQty').value=item?(item.outQty||0):1;
-  $('lmRetQty').value=item?(item.retQty||0):1;
+  $('lmRetQty').value=item?(item.retQty||0):0;
   $('lmDateOut').value=item?(item.dateOut||todayISO()):(($('liveDateOutInput')?.value)||todayISO());
   $('lmDateRet').value=item?(item.dateRet||''):(($('liveDateRetInput')?.value)||todayISO());
   $('lmNote').value=item?(item.note||''):'';
@@ -2322,9 +2500,7 @@ function saveLiveModalItem(){
 
   if(editId){
     const item=liveSamples.find(x=>x.id===editId);
-    if(item){
-      Object.assign(item,{shortCode:code,name,color,size,outQty,retQty,dateOut,dateRet,note,updatedAt:Date.now()});
-    }
+    if(item)Object.assign(item,{shortCode:code,name,color,size,outQty,retQty,dateOut,dateRet,note,updatedAt:Date.now()});
   }else{
     liveSamples.unshift({
       id:'lv_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),
@@ -2346,12 +2522,12 @@ function deleteLiveModalItem(){
 }
 
 function getFilteredLiveSamples(){
-  const td=todayISO(), yd=yesterdayISO();
+  const td=todayISO();
   return liveSamples.filter(x=>{
     if(liveFilterMode==='today')return x.dateRet===td || x.dateOut===td;
-    if(liveFilterMode==='yesterday')return x.dateRet===yd || x.dateOut===yd;
     if(liveFilterMode==='pending')return (x.retQty||0)>0 && !x.verified;
     if(liveFilterMode==='missing')return (x.outQty||0) > (x.retQty||0);
+    if(liveFilterMode==='verified')return !!x.verified;
     return true;
   });
 }
@@ -2370,7 +2546,7 @@ function renderLiveView(){
 
   const tbody=$('liveTableBody');if(!tbody)return;
   if(!list.length){
-    tbody.innerHTML=`<tr><td colspan="5" style="text-align:center;padding:24px 12px;color:#64748b;font-weight:700">មិនទាន់មានទិន្នន័យ Sample LIVE ក្នុងតម្រងនេះទេ — បាញ់ Scan ឬចុច "+ ថែមថ្មី"</td></tr>`;
+    tbody.innerHTML=`<tr><td colspan="5" style="text-align:center;padding:20px 10px;color:#64748b;font-weight:700">មិនទាន់មានទិន្នន័យ Sample ក្នុងតម្រងនេះទេ</td></tr>`;
     return;
   }
 
@@ -2386,30 +2562,30 @@ function renderLiveView(){
       <td onclick="openLiveManualModal('${esc(x.id)}')" style="cursor:pointer">
         <div class="lt-code">${esc(x.shortCode)} ${rackTag}</div>
         <div class="lt-sub">${esc(x.name)}${attr?' • <b>'+esc(attr)+'</b>':''}</div>
-        ${x.note?`<div style="font-size:10px;color:#b45309;font-weight:700;margin-top:2px">📝 ${esc(x.note)}</div>`:''}
+        ${x.note?`<div style="font-size:10px;color:#b45309;font-weight:700;margin-top:1px">📝 ${esc(x.note)}</div>`:''}
       </td>
       <td>
-        <div class="lt-pill-qty out">
-          <button type="button" style="border:none;background:transparent;font-weight:800;cursor:pointer;padding:0 3px" onclick="adjustLiveQty('${esc(x.id)}','outQty',-1)">−</button>
+        <div class="lt-capsule out">
+          <button type="button" class="lt-cap-btn" onclick="adjustLiveQty('${esc(x.id)}','outQty',-1)">−</button>
           <span>${x.outQty||0}</span>
-          <button type="button" style="border:none;background:transparent;font-weight:800;cursor:pointer;padding:0 3px" onclick="adjustLiveQty('${esc(x.id)}','outQty',1)">+</button>
+          <button type="button" class="lt-cap-btn" onclick="adjustLiveQty('${esc(x.id)}','outQty',1)">+</button>
         </div>
       </td>
       <td>
-        <div class="lt-pill-qty ret">
-          <button type="button" style="border:none;background:transparent;font-weight:800;cursor:pointer;padding:0 3px" onclick="adjustLiveQty('${esc(x.id)}','retQty',-1)">−</button>
+        <div class="lt-capsule ret">
+          <button type="button" class="lt-cap-btn" onclick="adjustLiveQty('${esc(x.id)}','retQty',-1)">−</button>
           <span>${x.retQty||0}</span>
-          <button type="button" style="border:none;background:transparent;font-weight:800;cursor:pointer;padding:0 3px" onclick="adjustLiveQty('${esc(x.id)}','retQty',1)">+</button>
+          <button type="button" class="lt-cap-btn" onclick="adjustLiveQty('${esc(x.id)}','retQty',1)">+</button>
         </div>
       </td>
-      <td style="font-size:11px;line-height:1.35;white-space:nowrap">
-        <div>📤 Live: <b>${fmtShortDate(x.dateOut)}</b></div>
-        <div>📥 មក: <b>${fmtShortDate(x.dateRet)}</b></div>
+      <td style="font-size:10.5px;line-height:1.35;white-space:nowrap">
+        <div>📤 <b>${fmtShortDate(x.dateOut)}</b></div>
+        <div>📥 <b>${fmtShortDate(x.dateRet)}</b></div>
       </td>
       <td>
         ${(x.retQty||0)>0
-          ? `<button type="button" class="lt-status-btn ${x.verified?'ok':'pend'}" onclick="toggleLiveVerified('${esc(x.id)}')">${x.verified?'✓ Stock ទទួលរួច':'🔴 ចុចទទួល'}</button>`
-          : (isMissing ? `<span style="font-size:10.5px;font-weight:800;color:#b45309;background:#fef3c7;padding:3px 7px;border-radius:7px;white-space:nowrap">🟡 នៅ Live</span>` : '—')
+          ? `<button type="button" class="lt-status-btn ${x.verified?'ok':'pend'}" onclick="toggleLiveVerified('${esc(x.id)}')">${x.verified?'✓ ទទួលរួច':'📥 ចុចទទួល'}</button>`
+          : (isMissing ? `<span style="font-size:10px;font-weight:800;color:#b45309;background:#fef3c7;padding:3px 7px;border-radius:999px;white-space:nowrap">📤 នៅ Live</span>` : '—')
         }
       </td>
     </tr>`;
@@ -2418,6 +2594,7 @@ function renderLiveView(){
 
 function exportLivePNG(){
   const card=$('liveTableCard');if(!card)return;
+  if(liveTableCollapsed)toggleLiveTableCollapse();
   html2canvas(card,{scale:2.5,backgroundColor:'#ffffff',useCORS:true}).then(cv=>{
     cv.toBlob(b=>{
       if(!b)return toast('បង្កើត PNG មិនបាន','err');
@@ -2437,7 +2614,7 @@ function copyLiveTelegram(){
     const attr=[x.color&&x.color!=='-'?x.color:'', x.size||''].filter(Boolean).join('/');
     const locs=findCodeLocations(x.shortCode);
     const rTxt=locs.length?` [ឆាន ${[...new Set(locs.map(l=>l.rackId))].join(',')}]`:'';
-    const st=x.verified?'✅ Stock ទទួលរួច':((x.retQty||0)>0?'🔴 រង់ចាំឆែក':'🟡 នៅ Live');
+    const st=x.verified?'✅ Stock ទទួលរួច':((x.retQty||0)>0?'📥 ទម្លាក់មកស្តុកហើយ':'📤 នៅបន្ទប់ Live');
     txt+=`${i+1}. ${x.shortCode}${attr?' ('+attr+')':''}${rTxt}: ទៅ ${x.outQty||0} | មកវិញ ${x.retQty||0} ➔ ${st}\n`;
   });
   copyTextFallback(txt.trim(),'✓ Copy របាយការណ៍ LIVE រួចរាល់');
@@ -2803,734 +2980,625 @@ function exportExcel(){
   const all=[head],bad=[head];
   catalog.forEach(p=>{const loc=findCodeLocations(p.shortCode)[0];const rId=loc?loc.rackId:'';const rNote=rId&&shelfData.notes&&shelfData.notes[rId]?shelfData.notes[rId]:'';p.variants.forEach(v=>{const e=ledger[vKey(p,v)],n=e?.n||0,d=n-(v.sysStock||0);const s=!e?'មិនទាន់រាប់':d===0?'ត្រូវ':d<0?'ខ្វះ':'លើស';const r=[p.shortCode,v.pCode,v.barcode,p.name,p.group,v.color,p.price,v.sysStock||0,n,d,s,rId,rNote,e?new Date(e.t).toLocaleString():''];all.push(r);if(e&&d!==0)bad.push(r);});});
   const liveSheet=[['Code','Name','Color','Size','Sample Out','Returned','Live Date','Return Date','Shelf','Verified','Note']];
-  liveSamples.forEach(x=>{const loc=findCodeLocations(x.shortCode)[0];liveSheet.push([x.shortCode,x.name,x.color,x.size||'',x.outQty||0,x.retQty||0,x.dateOut||'',x.dateRet||'',loc?loc.rackId:'',x.verified?'Yes':'Pending',x.note||'']);});
+  liveSamples.forEach(x=>{const loc=findCodeLocations(x.shortCode)[0];liveSheet.push([x.shortCode,x.name,x.color,x.size||'',x.outQty||0,x.retQty||0,x.dateOut||'',x.dateRet||'',loc?loc.rackId:'',x.verified?'Yes':'No',x.note||'']);});
   const wb=XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(all),'Stock_Audit');
-  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(bad),'Mismatch');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(all),'ទាំងអស់');
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(bad),'មិនត្រូវគ្នា');
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(liveSheet),'LIVE_Samples');
-  XLSX.writeFile(wb,`KHIM_Stock_LIVE_${fmtDate()}.xlsx`);
+  XLSX.writeFile(wb,`KHIM_Stock_Result_${fmtDate()}.xlsx`);
 }
-function dl(name,blob){const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-function backupJSON(){dl(`KHIM_backup_${fmtDate()}.json`,new Blob([JSON.stringify({v:2,catalog,ledger,liveSamples,meta,gifs,shelfData})],{type:'application/json'}))}
-function restoreJSON(ev){
-  const f=ev.target.files[0];if(!f)return;const r=new FileReader();
-  r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.catalog)||typeof d.ledger!=='object')throw 0;if(!confirm('Restore នឹងជំនួសទិន្នន័យទាំងអស់។ បន្ត?'))return;catalog=d.catalog;ledger=d.ledger;if(Array.isArray(d.liveSamples))liveSamples=d.liveSamples;meta={...meta,...(d.meta||{})};if(d.shelfData&&d.shelfData.racks){shelfData={...shelfData,...d.shelfData};if(!shelfData.notes)shelfData.notes={};if(!shelfData.selectedSlotKey)shelfData.selectedSlotKey='1_0';rebuildShelfIndex();saveShelfData();}gifs=Array.isArray(d.gifs)?d.gifs.slice(0,MAX_GIFS):gifs;if(!meta.exported)meta.exported={};undoStack=[];applyHeaderFlip();applyUiThemeAndIcons();applyTableFontStyle(meta.tableFont,meta.customFontData,meta.customFontLabel);renderStage(true);renderGifGrid();buildIndex();save('catalog','ledger','liveSamples','meta','gifs');updateLiveBadge();render();renderLiveView();toast('Restore ជោគជ័យ');}catch(e){alert('File Backup មិនត្រឹមត្រូវ!')}ev.target.value=''};
-  r.readAsText(f);
-}
-function resetCounts(){if(!confirm('លុបចំនួនរាប់ទាំងអស់?'))return;if(!confirm('ប្រាកដមែនទេ?'))return;ledger={};meta.exported={};undoStack=[];save('ledger','meta');render();toast('បានលុបចំនួនរាប់');}
 
 function downloadPNG(){
-  const p=curP(), card=$('card');if(!card)return;
-  const clone=card.cloneNode(true);clone.removeAttribute('id');clone.classList.add('capture-clone');document.body.appendChild(clone);
-  html2canvas(clone,{scale:3,backgroundColor:'#ffffff',useCORS:true}).then(cv=>{
-    clone.remove();cv.toBlob(b=>{
-      if(!b)return toast('បង្កើត PNG មិនបាន','err');
-      const fname=`KHIM_${meta.active}_${fmtDate()}.png`, f=new File([b],fname,{type:'image/png'});
-      if(p)markExported(p.shortCode);nextGifSmooth();triggerBlessingDance();
-      if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'Stock '+meta.active}).catch(()=>dl(fname,b));
+  const p=curP();if(!p)return;
+  const orig=$('card'), clone=orig.cloneNode(true);
+  clone.classList.add('capture-clone');clone.classList.remove('need-export');
+  document.body.appendChild(clone);
+  html2canvas(clone,{scale:2.8,backgroundColor:'#fdfdfb',useCORS:true,width:410,windowWidth:410}).then(cv=>{
+    clone.remove();
+    cv.toBlob(b=>{
+      if(!b){toast('បង្កើតរូបមិនបាន','err');return;}
+      const fname=`${p.shortCode}_${fmtDate()}.png`, f=new File([b],fname,{type:'image/png'});
+      markExported(p.shortCode);triggerBlessingDance();
+      if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:p.shortCode}).catch(()=>dl(fname,b));
       else dl(fname,b);
     },'image/png');
-  }).catch(()=>{clone.remove();toast('បង្កើត PNG មិនបាន','err');});
+  }).catch(()=>{clone.remove();toast('បង្កើតរូបមិនបាន','err');});
 }
+function dl(name,blob){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('ទាញយករូបភាពរួចរាល់')}
 
-function copyTextFallback(str,msg){
-  const ok=()=>toast(msg);
-  const fb=()=>{const t=document.createElement('textarea');t.value=str;document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){toast('Copy មិនបាន','err')}t.remove()};
-  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(str).then(ok,fb);else fb();
-}
+function copyTextFallback(txt,okMsg){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>toast(okMsg)).catch(()=>legacyCopy(txt,okMsg));else legacyCopy(txt,okMsg);}
+function legacyCopy(txt,okMsg){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast(okMsg);}
 function copyCodeOnly(){const p=curP();if(!p)return;copyTextFallback(p.shortCode,'Copy កូដ '+p.shortCode+' រួចរាល់');}
 function copyTelegram(){
-  const p=curP();if(!p)return;const last=productLastCountTime(p), dStr=last?fmtDate(last):fmtDate(), locs=findCodeLocations(p.shortCode);
-  const uniqueRacks=[...new Set(locs.map(x=>x.rackId))];
-  const primaryNote=uniqueRacks[0] && shelfData.notes && shelfData.notes[uniqueRacks[0]] ? ` (${shelfData.notes[uniqueRacks[0]]})` : '';
-  const shelfLine=uniqueRacks.length?`ឆាន: ${uniqueRacks.join(', ')}${primaryNote}\n`:'';
-  let a=0,s=0,L=`${p.shortCode} - ${p.name} (${p.price}$)\n${shelfLine}📅 ${dStr}\n----------------------\n`;
-  p.variants.forEach(v=>{const n=cnt(p,v),sys=v.sysStock||0,d=n-sys;a+=n;s+=sys;const diffTxt=!counted(p,v)?'⏳ មិនទាន់រាប់':d===0?'✅ ត្រូវ':d<0?`❌ ខ្វះ ${-d}`:`⚠ លើស ${d}`;L+=`• ${v.color&&v.color!=='-'?v.color:'ចំនួនរាប់'}: = ${n} (ពពក ${sys}) ➔ ${diffTxt}\n`;});
-  L+=`----------------------\nសរុបរាប់បាន: = ${a} (ពពក ${s}) ${a===s?'✅':'Diff '+(a-s)}\n${uniqueRacks.length?'ឆាន: '+uniqueRacks.join(', '):''}`.trim();
-  markExported(p.shortCode);nextGifSmooth();triggerBlessingDance();copyTextFallback(L,'Copy '+p.shortCode+' រួចរាល់');
+  const p=curP();if(!p)return;
+  const hits=findCodeLocations(p.shortCode), racks=[...new Set(hits.map(h=>h.rackId))];
+  let sS=0,sA=0,lines=[];
+  p.variants.forEach(v=>{const n=cnt(p,v),sys=v.sysStock||0,d=n-sys;sS+=sys;sA+=n;const st=!counted(p,v)?'មិនទាន់រាប់':d===0?'✓ ត្រូវ':d<0?`ខ្វះ ${-d}`:`លើស ${d}`;lines.push(`• ${v.color&&v.color!=='-'?v.color:'ចំនួនរាប់'}: = ${n} (ពពក ${sys} · ${st})`);});
+  const txt=[`${p.shortCode} — ${p.name}`,`តម្លៃ: ${p.price}$ | ថ្ងៃទី: ${fmtDate()}`,racks.length?`ទីតាំង: ឆាន ${racks.join(', ')}`:'',...lines,'----------------',`ចំនួនសរុប: ${sS} | រាប់បាន: = ${sA}`].filter(Boolean).join('\n');
+  markExported(p.shortCode);triggerBlessingDance();copyTextFallback(txt,'✓ Copy ផ្ញើ Telegram រួចរាល់');
 }
 
-function extractGoogleSheetId(urlOrId){
-  const s=String(urlOrId||'').trim();
-  const m=s.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
-  if(m)return m[1];
-  if(/^[a-zA-Z0-9-_]{20,}$/.test(s))return s;
-  return '';
+function backupJSON(){dl(`KHIM_Backup_${fmtDate()}.json`,new Blob([JSON.stringify({catalog,ledger,liveSamples,meta,gifs})],{type:'application/json'}))}
+function restoreJSON(ev){
+  const f=ev.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const d=JSON.parse(r.result);if(!Array.isArray(d.catalog))throw 0;
+      catalog=d.catalog;ledger=d.ledger||{};liveSamples=Array.isArray(d.liveSamples)?d.liveSamples:[];
+      meta={...meta,...(d.meta||{})};gifs=Array.isArray(d.gifs)?d.gifs.slice(0,MAX_GIFS):[];gifIdx=0;
+      applyHeaderFlip();applyUiThemeAndIcons();buildIndex();renderStage(true);renderGifGrid();save('catalog','ledger','liveSamples','meta','gifs');render();renderLiveView();closeM('adminModal');toast('Restore រួចរាល់');
+    }catch(e){toast('File Backup មិនត្រឹមត្រូវ','err')}
+  };
+  r.readAsText(f);
 }
+function resetCounts(){if(!confirm('លុបចំនួនរាប់ទាំងអស់របស់ម៉ាស៊ីននេះ?'))return;ledger={};meta.exported={};undoStack=[];save('ledger','meta');render();closeM('adminModal');toast('បានសម្អាតចំនួនរាប់')}
 
+/* SHELF RACK MAP FUNCTIONS */
+let shelfNoteSyncTimer=null;
 function loadShelfData(){
   try{
-    const raw=localStorage.getItem(SHELF_KEY) || localStorage.getItem('khim_shelf_map_v4') || localStorage.getItem('khim_shelf_map_v3');
+    const raw=localStorage.getItem(SHELF_KEY);
     if(raw){
-      const parsed=JSON.parse(raw);
-      shelfData={
-        enabled:parsed.enabled!==false,
-        selectedRack:parsed.selectedRack||'K-1',
-        selectedSlotKey:parsed.selectedSlotKey||'1_0',
-        sheetUrl:parsed.sheetUrl||DEFAULT_SHELF_SHEET_URL,
-        prefix:parsed.prefix||'',
-        sheetUrl2:parsed.sheetUrl2||'',
-        prefix2:parsed.prefix2!==undefined?parsed.prefix2:'A',
-        lastSynced:parsed.lastSynced||'',
-        editingSlot:null,
-        activeLocIdx:0,
-        rackCols:parsed.rackCols&&typeof parsed.rackCols==='object'?parsed.rackCols:{'K-1':3,'K-2':3},
-        rackSource:parsed.rackSource&&typeof parsed.rackSource==='object'?parsed.rackSource:{'K-1':1,'K-2':1},
-        notes:parsed.notes&&typeof parsed.notes==='object'?parsed.notes:{},
-        racks:parsed.racks&&typeof parsed.racks==='object'?parsed.racks:shelfData.racks
-      };
+      const p=JSON.parse(raw);
+      shelfData={...shelfData,...p,rackCols:{...shelfData.rackCols,...(p.rackCols||{})},rackSource:{...shelfData.rackSource,...(p.rackSource||{})},notes:{...shelfData.notes,...(p.notes||{})},racks:{...shelfData.racks,...(p.racks||{})}};
     }
+    if(!shelfData.sheetUrl)shelfData.sheetUrl=DEFAULT_SHELF_SHEET_URL;
   }catch(_){}
-  rebuildShelfIndex();
-  if($('toggleShelfSwitch'))$('toggleShelfSwitch').checked=shelfData.enabled!==false;
-  updateShelfToggleText();
+  rebuildShelfIndex();updateShelfToggleText();
 }
-
-function saveShelfData(){
-  rebuildShelfIndex();
-  try{
-    localStorage.setItem(SHELF_KEY,JSON.stringify({
-      enabled:shelfData.enabled!==false,
-      selectedRack:shelfData.selectedRack,
-      selectedSlotKey:shelfData.selectedSlotKey||'1_0',
-      sheetUrl:shelfData.sheetUrl,
-      prefix:shelfData.prefix,
-      sheetUrl2:shelfData.sheetUrl2,
-      prefix2:shelfData.prefix2,
-      lastSynced:shelfData.lastSynced,
-      rackCols:shelfData.rackCols,
-      rackSource:shelfData.rackSource,
-      notes:shelfData.notes,
-      racks:shelfData.racks
-    }));
-  }catch(_){}
-}
-
-function countTotalShelfCodes(racksObj){
-  let n=0;
-  Object.values(racksObj||{}).forEach(slots=>{Object.values(slots||{}).forEach(arr=>{n+=(arr||[]).length;});});
-  return n;
-}
+function saveShelfData(){try{localStorage.setItem(SHELF_KEY,JSON.stringify(shelfData));}catch(_){}}
+function countTotalShelfCodes(racksObj){let t=0;Object.values(racksObj||{}).forEach(slots=>Object.values(slots||{}).forEach(arr=>{if(Array.isArray(arr))t+=arr.length;}));return t;}
 
 function updateShelfToggleText(){
   const on=shelfData.enabled!==false;
-  if($('shelfToggleSub'))$('shelfToggleSub').textContent=on?'កំពុងបើកបង្ហាញលេខក្បាលឆាន':'បានបិទ (មិនលោតលើក្រដាសរាប់ស្តុក)';
-  const rackCount=Object.keys(shelfData.racks||{}).length;
-  const codeCount=countTotalShelfCodes(shelfData.racks);
-  const sampleCodes=[...shelfCodeIndex.keys()].slice(0,5).join(', ');
-  if($('shelfTotalRacksBadge'))$('shelfTotalRacksBadge').textContent=`${rackCount} ឆាន (${codeCount} កូដ)`;
-  if($('shelfSyncStatus')){
-    $('shelfSyncStatus').textContent=shelfData.lastSynced
-      ? `${shelfData.lastSynced} • ${rackCount} ឆាន • ${codeCount} កូដ`
-      : `ចុចដើម្បីទាញ Code & Note ពី Link ទី 1 និង 2 (${rackCount} ឆាន • ${codeCount} កូដ)`;
-  }
-  if($('shelfDebugInfo')){
-    const linkInfo=shelfData.sheetUrl2 ? '2 Link សកម្ម' : '1 Link សកម្ម';
-    $('shelfDebugInfo').innerHTML=`✓ ទិន្នន័យឆាន៖ <b>${rackCount} ឆាន</b> | <b>${codeCount} កូដ</b> (${linkInfo}) • ឧ. ${esc(sampleCodes||'—')}`;
-  }
+  if($('toggleShelfSwitch'))$('toggleShelfSwitch').checked=on;
+  if($('shelfToggleSub'))$('shelfToggleSub').textContent=on?'កំពុងបង្ហាញលើក្រដាស & Banner':'បានបិទបង្ហាញ (ចុចបើកវិញបាន)';
+  const rCount=Object.keys(shelfData.racks||{}).length;
+  const cCount=countTotalShelfCodes(shelfData.racks);
+  if($('shelfTotalRacksBadge'))$('shelfTotalRacksBadge').textContent=`${rCount} ឆាន (${cCount} កូដ)`;
 }
 
-function toggleShelfEnabled(on){shelfData.enabled=!!on;saveShelfData();updateShelfToggleText();render();toast(shelfData.enabled?'✓ បានបើកបង្ហាញតារាងឆាន':'បានបិទតារាងឆាន');}
-function saveShelfSheetUrl(val){shelfData.sheetUrl=(val||'').trim()||DEFAULT_SHELF_SHEET_URL;saveShelfData();toast('បានរក្សាទុក Link Google Sheet ទី 1');}
-function saveShelfPrefix(val){shelfData.prefix=(val||'').trim().toUpperCase();saveShelfData();toast('បានរក្សាទុកត្រកូល Link ទី 1');}
-function saveShelfSheetUrl2(val){shelfData.sheetUrl2=(val||'').trim();saveShelfData();if($('shelfPrefixBadge'))$('shelfPrefixBadge').textContent=shelfData.sheetUrl2?'2 Link':'1 Link';toast('បានរក្សាទុក Link Google Sheet ទី 2');}
-function saveShelfPrefix2(val){shelfData.prefix2=(val||'').trim().toUpperCase();saveShelfData();toast('បានរក្សាទុកត្រកូល Link ទី 2');}
+function toggleShelfEnabled(on){shelfData.enabled=!!on;saveShelfData();updateShelfToggleText();render();toast(shelfData.enabled?'បានបើកបង្ហាញតារាងឆាន':'បានបិទបង្ហាញតារាងឆាន');}
+function saveShelfSheetUrl(val){shelfData.sheetUrl=(val||'').trim()||DEFAULT_SHELF_SHEET_URL;saveShelfData();toast('បានរក្សាទុក Link ឆានទី 1');}
+function saveShelfPrefix(val){shelfData.prefix=(val||'').trim();saveShelfData();toast('បានរក្សាទុកត្រកូល Link ទី 1');}
+function saveShelfSheetUrl2(val){shelfData.sheetUrl2=(val||'').trim();saveShelfData();if($('shelfPrefixBadge'))$('shelfPrefixBadge').textContent=shelfData.sheetUrl2?'2 Link':'1 Link';toast('បានរក្សាទុក Link ឆានទី 2');}
+function saveShelfPrefix2(val){shelfData.prefix2=(val||'').trim();saveShelfData();toast('បានរក្សាទុកត្រកូល Link ទី 2');}
 
-function announceShelfLocation(shortCode){
-  if(shelfData.enabled===false)return;
-  const hits=findCodeLocations(shortCode);
-  if(!hits.length)return;
-  const uniqueRacks=[...new Set(hits.map(x=>x.rackId))];
-  toast(`ឆាន ${uniqueRacks.join(', ')} ➔ កូដ ${shortCode}`);
-}
-
-function renderMiniShelfForProduct(p){
-  const box=$('dShelfMini'), badgeText=$('dShelfBadgeText'), locEl=$('dShelfLoc'), grid=$('dShelfGrid'), tabs=$('dShelfTabs');
-  if(!box || !p)return;
-  if(shelfData.enabled===false){box.style.display='none';return;}
-  box.style.display='flex';
-
-  const hits=findCodeLocations(p.shortCode);
-  if(!hits.length){
-    box.classList.add('empty');
-    if(badgeText)badgeText.textContent='ឆាន —';
-    if(tabs)tabs.innerHTML='';
-    if(locEl)locEl.textContent='ចុចដើម្បីរក/ដាក់ឆាន';
-    let h='';
-    for(let t=4;t>=1;t--){
-      h+='<div class="shelf-mini-row" style="grid-template-columns:repeat(3,1fr)">';
-      for(let s=0;s<3;s++)h+='<div class="shelf-mini-cell"></div>';
-      h+='</div>';
-    }
-    if(grid)grid.innerHTML=h;
-    return;
-  }
-
-  box.classList.remove('empty');
-  const uniqueRacks=[...new Set(hits.map(x=>x.rackId))];
-  const idx=Math.min(shelfData.activeLocIdx||0, hits.length-1);
-  const activeHit=hits[idx];
-  const cols=getRackColCount(activeHit.rackId);
-  const order=getSlotIndicesLTR(cols);
-
-  if(badgeText)badgeText.textContent='ឆាន '+uniqueRacks.join(', ');
-  if(tabs){
-    if(uniqueRacks.length>1){
-      tabs.innerHTML=uniqueRacks.map(rName=>{
-        const firstIdx=hits.findIndex(h=>h.rackId===rName);
-        return `<button type="button" class="shelf-mtab ${activeHit.rackId===rName?'on':''}" onclick="selectShelfLocIdx(${firstIdx})">${esc(rName)}</button>`;
-      }).join('');
-    }else tabs.innerHTML='';
-  }
-
-  const rNote=(shelfData.notes && shelfData.notes[activeHit.rackId])||'';
-  if(locEl)locEl.textContent=rNote ? `📝 ${rNote}` : `ឆាន ${activeHit.rackId}`;
-
-  let html='';
-  for(let t=4;t>=1;t--){
-    html+=`<div class="shelf-mini-row" style="grid-template-columns:repeat(${cols},1fr)">`;
-    for(const s of order){
-      const isHit=hits.some(x=>x.rackId===activeHit.rackId && x.tier===t && x.slot===s);
-      html+=`<div class="shelf-mini-cell ${isHit?'hit':''}">${isHit?esc(p.shortCode):''}</div>`;
-    }
-    html+='</div>';
-  }
-  if(grid)grid.innerHTML=html;
-}
-
-function selectShelfLocIdx(i){shelfData.activeLocIdx=i;const p=curP();if(p)renderMiniShelfForProduct(p);}
-
-function openShelfModalForCurrent(){
-  const p=curP();
-  if(p){
-    const hits=findCodeLocations(p.shortCode);
-    if(hits.length){
-      const h=hits[Math.min(shelfData.activeLocIdx||0,hits.length-1)];
-      shelfData.selectedRack=h.rackId;
-      shelfData.selectedSlotKey=`${h.tier}_${h.slot}`;
-    }
-  }
-  const rackIds=getSortedRackIds();
-  if(rackIds.length && !shelfData.racks[shelfData.selectedRack])shelfData.selectedRack=rackIds[0];
-  if($('shelfRackSearchInput'))$('shelfRackSearchInput').value='';
-  if($('shelfSearchClearBtn'))$('shelfSearchClearBtn').classList.remove('show');
-  if($('shelfSearchDrop'))$('shelfSearchDrop').classList.remove('show');
-  shelfData.editingSlot=null;
-  if($('shelfSlotEditor'))$('shelfSlotEditor').style.display='none';
-  updateShelfToggleText();
-  renderShelfModal();
-  openM('shelfModal');
-}
-
-function getSortedRackIds(){
-  return Object.keys(shelfData.racks||{}).sort((a,b)=>{
-    const ma=a.match(/^([A-Z]+)-(\d+)$/), mb=b.match(/^([A-Z]+)-(\d+)$/);
-    if(ma && mb){if(ma[1]!==mb[1])return ma[1].localeCompare(mb[1]);return parseInt(ma[2],10)-parseInt(mb[2],10);}
-    return a.localeCompare(b,undefined,{numeric:true});
-  });
-}
-
-function renderShelfSearchDropdown(rawQuery){
-  const drop=$('shelfSearchDrop');if(!drop)return;
-  const q=normDigits(rawQuery||'').trim().toUpperCase().replace(/\s+/g,'');
-  const rackIds=getSortedRackIds();
-  const normalizedRackQ=q.replace(/^(?:ឆាន|ធ្នើរ|ថ្នើរ)/,'').replace(/^([A-Z]+)[-–—_/]?(\d+)$/,'$1-$2');
-  const matchedRacks=q ? rackIds.filter(r=>r.includes(normalizedRackQ)||r.replace('-','').includes(q)) : rackIds;
-
-  let html=matchedRacks.slice(0,45).map(r=>{
-    const note=(shelfData.notes&&shelfData.notes[r])||'';
-    const slots=shelfData.racks[r]||{};
-    const codes=[];Object.values(slots).forEach(arr=>(arr||[]).forEach(c=>{if(codes.length<4)codes.push(c);}));
-    const isAct=r===shelfData.selectedRack;
-    return `<div class="shelf-drop-item ${isAct?'active':''}" onclick="selectRackFromSearch('${esc(r)}')">
-      <div style="min-width:0;flex:1">
-        <div style="font-size:13.5px;font-weight:800;color:var(--g)">ឆាន ${esc(r)} ${note?`<span style="font-size:11px;color:#b45309;font-weight:700">• 📝 ${esc(note)}</span>`:''}</div>
-        <div style="font-size:11px;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${codes.length?'កូដ: '+esc(codes.join(', ')):'ទទេ'}</div>
-      </div>
-      <span style="font-size:11px;font-weight:800;color:var(--g2)">បើក ›</span>
-    </div>`;
-  }).join('');
-
-  if(q){
-    const codeHits=findShelfCodesByQuery(q).slice(0,15);
-    html += codeHits.map(ch=>{
-      const rNames=[...new Set(ch.locs.map(x=>x.rackId))];
-      return `<div class="shelf-drop-item" onclick="selectRackFromSearch('${esc(rNames[0])}','${esc(ch.code)}')">
-        <div><strong style="color:var(--g);font-size:13.5px">${esc(ch.code)}</strong> <span style="background:var(--gs);color:var(--g);padding:1px 7px;border-radius:6px;font-size:11px;font-weight:800">ឆាន ${esc(rNames.join(', '))}</span></div>
-        <span style="font-size:11px;color:var(--g2);font-weight:800">ទៅឆាន ›</span>
-      </div>`;
-    }).join('');
-  }
-
-  drop.innerHTML=html || `<div class="shelf-drop-item" style="color:#6b7280">រកមិនឃើញក្បាលឆាន "${esc(rawQuery)}"</div>`;
-  drop.classList.add('show');
-}
-
-function selectRackFromSearch(rackId, highlightCode=''){
-  shelfData.selectedRack=rackId;
-  shelfData.selectedSlotKey='1_0';
-  shelfData.editingSlot=null;
-  if($('shelfSlotEditor'))$('shelfSlotEditor').style.display='none';
-  if($('shelfSearchDrop'))$('shelfSearchDrop').classList.remove('show');
-  if($('shelfRackSearchInput'))$('shelfRackSearchInput').value=rackId;
-  if($('shelfSearchClearBtn'))$('shelfSearchClearBtn').classList.add('show');
-  saveShelfData();
-  renderShelfModal(highlightCode);
-}
-
-function clearShelfSearch(){
-  if($('shelfRackSearchInput'))$('shelfRackSearchInput').value='';
-  if($('shelfSearchClearBtn'))$('shelfSearchClearBtn').classList.remove('show');
-  if($('shelfSearchDrop'))$('shelfSearchDrop').classList.remove('show');
-  $('shelfRackSearchInput')?.focus();
-}
-
-$('shelfRackSearchInput')?.addEventListener('focus',e=>renderShelfSearchDropdown(e.target.value));
-$('shelfRackSearchInput')?.addEventListener('input',e=>{
-  const v=e.target.value;
-  if($('shelfSearchClearBtn'))$('shelfSearchClearBtn').classList.toggle('show',!!v.trim());
-  renderShelfSearchDropdown(v);
-  const clean=normDigits(v).trim().toUpperCase().replace(/^(?:ឆាន|ធ្នើរ|ថ្នើរ)/,'').replace(/^([A-Z]+)[-–—_/]?(\d+)$/,'$1-$2');
-  if(shelfData.racks[clean]){shelfData.selectedRack=clean;shelfData.selectedSlotKey='1_0';saveShelfData();renderShelfModal();}
-});
-$('shelfRackSearchInput')?.addEventListener('keydown',e=>{
-  if(e.key==='Enter'){
-    e.preventDefault();
-    const v=$('shelfRackSearchInput').value.trim();
-    const clean=normDigits(v).toUpperCase().replace(/^(?:ឆាន|ធ្នើរ|ថ្នើរ)/,'').replace(/^([A-Z]+)[-–—_/]?(\d+)$/,'$1-$2');
-    if(shelfData.racks[clean]){selectRackFromSearch(clean);return;}
-    const hits=findShelfCodesByQuery(clean);
-    if(hits.length)selectRackFromSearch(hits[0].locs[0].rackId, hits[0].code);
-  }
-});
-
-let noteSyncTimer=null;
-function setNoteSyncStatus(state,text){
+function updateShelfNotePill(state,text){
   const el=$('shelfNoteSyncPill');if(!el)return;
   el.className='shelf-note-sync-pill'+(state?' '+state:'');
   el.textContent=text;
 }
-async function pushSingleShelfNoteToCloud(rackId, noteText){
-  const fbUrl=getFirebaseUrl();if(!fbUrl || !rackId)return;
-  setNoteSyncStatus('saving','⏳ កំពុង Sync...');
+
+function onShelfRackNoteInput(val){
+  const rackId=shelfData.selectedRack||'K-1';
+  if(!shelfData.notes)shelfData.notes={};
+  shelfData.notes[rackId]=val;
+  saveShelfData();
+  const p=curP();if(p)render();
+  updateShelfNotePill('saving','⏳ កំពុង Save & Sync...');
+  clearTimeout(shelfNoteSyncTimer);
+  shelfNoteSyncTimer=setTimeout(()=>pushShelfNoteToCloud(rackId,val),650);
+}
+
+async function pushShelfNoteToCloud(rackId,noteVal){
+  const fbUrl=getFirebaseUrl();
+  if(!fbUrl){updateShelfNotePill('','✓ Saved Local');return;}
   try{
     const res=await fetch(`${fbUrl}/${SHELF_NOTES_NODE}/${encodeURIComponent(rackId)}.json`,{
       method:'PUT',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(noteText)
+      body:JSON.stringify(noteVal||'')
     });
     if(!res.ok)throw new Error('HTTP '+res.status);
-    setNoteSyncStatus('','☁️ Auto Sync រួចរាល់');
-    scheduleSharedPush();
+    updateShelfNotePill('','☁️ Synced គ្រប់ទូរស័ព្ទ');
   }catch(_){
-    setNoteSyncStatus('err','⚠️ Save ក្នុងម៉ាស៊ីន');
+    updateShelfNotePill('err','⚠️ Local Only');
   }
 }
 
-$('shelfRackNoteInput')?.addEventListener('input',e=>{
-  const rackId=shelfData.selectedRack;if(!rackId)return;
-  const val=e.target.value;
-  if(!shelfData.notes)shelfData.notes={};
-  if(val.trim())shelfData.notes[rackId]=val;
-  else delete shelfData.notes[rackId];
-  saveShelfData();
-  render();
-  setNoteSyncStatus('saving','⏳ កំពុងរក្សាទុក...');
-  clearTimeout(noteSyncTimer);
-  noteSyncTimer=setTimeout(()=>pushSingleShelfNoteToCloud(rackId, val),480);
-});
+let shelfSearchTimer=null;
+function onShelfRackSearchInput(val){
+  const raw=(val||'').trim(), q=normCode(raw);
+  const clearBtn=$('shelfSearchClearBtn');
+  if(clearBtn)clearBtn.classList.toggle('show',raw.length>0);
+  const drop=$('shelfSearchDrop');
+  if(!q){if(drop)drop.classList.remove('show');return;}
 
-function renderShelfModal(forcedHighlightCode=''){
+  const rackIds=Object.keys(shelfData.racks||{}).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  const cleanRackQ=q.replace(/^(?:ឆាន|ធ្នើរ|ថ្នើរ)/,'').replace(/^([A-Z]+)[-–—_/]?(\d+)$/,'$1-$2');
+  const rackMatches=rackIds.filter(r=>normCode(r)===cleanRackQ || normCode(r).startsWith(cleanRackQ) || normCode(r).includes(cleanRackQ));
+
+  const codeMatches=[];
+  for(const [code,locs] of shelfCodeIndex.entries()){
+    if(code===q || code.startsWith(q) || code.includes(q))codeMatches.push({code,locs});
+  }
+  codeMatches.sort((a,b)=>(a.code===q?-1:(b.code===q?1:a.code.localeCompare(b.code,undefined,{numeric:true}))));
+
+  let html='';
+  rackMatches.slice(0,25).forEach(rId=>{
+    const total=Object.values(shelfData.racks[rId]||{}).reduce((s,a)=>s+a.length,0);
+    const note=(shelfData.notes&&shelfData.notes[rId])?` • 📝 ${esc(shelfData.notes[rId].slice(0,24))}`:'';
+    html+=`<div class="shelf-drop-item" onclick="selectRackFromSearch('${esc(rId)}')">
+      <div><strong style="color:var(--g);font-size:14px">${SHELF_ICON_SVG} ឆាន ${esc(rId)}</strong> <span style="font-size:11px;color:#64748b">(${total} កូដ${note})</span></div>
+      <span style="font-size:11px;font-weight:800;color:var(--g2)">បើកឆាន ›</span>
+    </div>`;
+  });
+
+  codeMatches.slice(0,25).forEach(cm=>{
+    const rList=[...new Set(cm.locs.map(x=>x.rackId))];
+    html+=`<div class="shelf-drop-item" onclick="selectRackAndCodeFromSearch('${esc(rList[0])}','${esc(cm.code)}')">
+      <div><strong style="color:#111827;font-size:13.5px">កូដ ${esc(cm.code)}</strong> ➔ <span style="background:var(--gs);color:var(--g);padding:2px 7px;border-radius:6px;font-weight:800;font-size:11px">ឆាន ${esc(rList.join(', '))}</span></div>
+      <span style="font-size:11px;font-weight:800;color:var(--g2)">មើល ›</span>
+    </div>`;
+  });
+
+  if(drop){
+    drop.innerHTML=html || `<div class="shelf-drop-item" style="color:#64748b;cursor:default">រកមិនឃើញក្បាលឆាន ឬកូដ "${esc(raw)}"</div>`;
+    drop.classList.add('show');
+  }
+
+  clearTimeout(shelfSearchTimer);
+  shelfSearchTimer=setTimeout(()=>{
+    if(rackMatches.length && normCode(rackMatches[0])===cleanRackQ){
+      shelfData.selectedRack=rackMatches[0];
+      shelfData.selectedSlotKey='1_0';
+      saveShelfData();renderShelfModal();
+    }else if(codeMatches.length && codeMatches[0].code===q){
+      const firstLoc=codeMatches[0].locs[0];
+      shelfData.selectedRack=firstLoc.rackId;
+      shelfData.selectedSlotKey=`${firstLoc.tier}_${firstLoc.slot}`;
+      saveShelfData();renderShelfModal(q);
+    }
+  },120);
+}
+
+function selectRackFromSearch(rackId){
+  shelfData.selectedRack=rackId;shelfData.selectedSlotKey='1_0';
+  saveShelfData();$('shelfSearchDrop')?.classList.remove('show');
+  if($('shelfRackSearchInput'))$('shelfRackSearchInput').value=rackId;
+  renderShelfModal();
+}
+function selectRackAndCodeFromSearch(rackId,code){
+  shelfData.selectedRack=rackId;
+  const hit=findCodeLocations(code).find(x=>x.rackId===rackId)||findCodeLocations(code)[0];
+  if(hit)shelfData.selectedSlotKey=`${hit.tier}_${hit.slot}`;
+  saveShelfData();$('shelfSearchDrop')?.classList.remove('show');
+  if($('shelfRackSearchInput'))$('shelfRackSearchInput').value=code;
+  renderShelfModal(code);
+}
+function clearShelfSearch(){
+  if($('shelfRackSearchInput'))$('shelfRackSearchInput').value='';
+  $('shelfSearchClearBtn')?.classList.remove('show');
+  $('shelfSearchDrop')?.classList.remove('show');
+  renderShelfModal();
+}
+
+function announceShelfLocation(shortCode){
+  if(shelfData.enabled===false)return;
+  const hits=findCodeLocations(shortCode);
+  if(hits.length){const rList=[...new Set(hits.map(x=>x.rackId))];toast(`ឆាន ${rList.join(', ')} ➔ កូដ ${shortCode}`);}
+}
+
+function selectShelfLocationTab(idx){
+  shelfData.activeLocIdx=idx;const p=curP();if(p)renderMiniShelfForProduct(p);
+  if($('shelfModal').classList.contains('open'))renderShelfModal();
+}
+
+function renderMiniShelfForProduct(p){
+  const box=$('dShelfMini'),badge=$('dShelfBadgeText'),tabs=$('dShelfTabs'),grid=$('dShelfGrid'),loc=$('dShelfLoc');
+  if(!box)return;
+  if(shelfData.enabled===false){box.style.display='none';return;}
+  box.style.display='flex';
+  const hits=findCodeLocations(p.shortCode);
+  if(!hits.length){
+    box.classList.add('empty');if(badge)badge.textContent='ឆាន —';tabs.innerHTML='';grid.innerHTML='';
+    loc.textContent='មិនទាន់ដាក់ឆាន (+ ចុចរើស)';return;
+  }
+  box.classList.remove('empty');
+  if(shelfData.activeLocIdx>=hits.length)shelfData.activeLocIdx=0;
+  const activeHit=hits[shelfData.activeLocIdx];
+  const uniqueRacks=[...new Set(hits.map(h=>h.rackId))];
+  if(badge)badge.textContent='ឆាន '+uniqueRacks.join(', ');
+  tabs.innerHTML=hits.length>1?hits.map((h,idx)=>`<button type="button" class="shelf-mtab ${idx===shelfData.activeLocIdx?'on':''}" onclick="selectShelfLocationTab(${idx})">${esc(h.rackId)}</button>`).join(''):'';
+  const cols=getRackColCount(activeHit.rackId), slotOrder=getSlotIndicesLTR(cols);
+  let rowsHtml='';
+  for(let t=4;t>=1;t--){
+    let cellsHtml='';
+    for(const s of slotOrder){
+      const isHit=hits.some(h=>h.rackId===activeHit.rackId&&h.tier===t&&h.slot===s);
+      cellsHtml+=`<div class="shelf-mini-cell ${isHit?'hit':''}">${isHit?esc(p.shortCode):''}</div>`;
+    }
+    rowsHtml+=`<div class="shelf-mini-row" style="grid-template-columns:repeat(${cols},1fr)">${cellsHtml}</div>`;
+  }
+  grid.innerHTML=rowsHtml;
+  const noteTxt=(shelfData.notes&&shelfData.notes[activeHit.rackId])?` • 📝 ${shelfData.notes[activeHit.rackId]}`:'';
+  loc.textContent=`ឆាន ${activeHit.rackId} (${TIER_NAMES[activeHit.tier]} • ${SLOT_NAMES[activeHit.slot]})${noteTxt}`;
+}
+
+function openShelfModalForCurrent(){
   const p=curP();
-  const activeCode=forcedHighlightCode || (p?p.shortCode:'');
-  const rackIds=getSortedRackIds();
-  if(!rackIds.length)return;
-  if(!shelfData.racks[shelfData.selectedRack])shelfData.selectedRack=rackIds[0];
+  const hits=p?findCodeLocations(p.shortCode):[];
+  const racks=Object.keys(shelfData.racks||{});
+  if(hits.length){
+    const idx=Math.min(shelfData.activeLocIdx||0,hits.length-1);
+    shelfData.selectedRack=hits[idx].rackId;
+    shelfData.selectedSlotKey=`${hits[idx].tier}_${hits[idx].slot}`;
+  }else if(!racks.includes(shelfData.selectedRack)){
+    shelfData.selectedRack=racks[0]||'K-1';
+  }
+  if($('shelfRackSearchInput'))$('shelfRackSearchInput').value='';
+  $('shelfSearchClearBtn')?.classList.remove('show');
+  $('shelfSearchDrop')?.classList.remove('show');
+  renderShelfModal(p?p.shortCode:'');
+  openM('shelfModal');
+}
 
-  const rack=shelfData.selectedRack;
-  const cols=getRackColCount(rack);
-  const order=getSlotIndicesLTR(cols);
+function renderShelfModal(highlightCodeOverride=''){
+  const racks=Object.keys(shelfData.racks||{}).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  if(!racks.length){shelfData.racks={'K-1':{}};racks.push('K-1');}
+  if(!racks.includes(shelfData.selectedRack))shelfData.selectedRack=racks[0];
+  const rId=shelfData.selectedRack;
 
-  const validKeys=[];
-  for(let t=4;t>=1;t--)for(const s of order)validKeys.push(`${t}_${s}`);
-  if(!shelfData.selectedSlotKey || !validKeys.includes(shelfData.selectedSlotKey)){
-    shelfData.selectedSlotKey='1_0';
+  const noteInp=$('shelfRackNoteInput'), noteLbl=$('shelfNoteLabel');
+  if(noteLbl)noteLbl.textContent=`📝 Note ក្បាលឆាន ${rId}`;
+  if(noteInp)noteInp.value=(shelfData.notes && shelfData.notes[rId]) || '';
+
+  const p=curP();
+  const targetCode=normCode(highlightCodeOverride || (p?p.shortCode:''));
+  const hits=targetCode?findCodeLocations(targetCode):[];
+  const uniqueHitRacks=[...new Set(hits.map(h=>h.rackId))];
+  const quickBtn=$('shelfQuickAddBtn');
+  if(quickBtn){
+    if(targetCode){
+      quickBtn.style.display='inline-flex';
+      quickBtn.innerHTML=`+ ដាក់ ${esc(targetCode)}`;
+    }else{
+      quickBtn.style.display='none';
+    }
   }
 
-  const [selT,selS]=shelfData.selectedSlotKey.split('_').map(Number);
-  const selPosLabel=`${TIER_NAMES[selT]||('ជួរ '+selT)} • ${SLOT_NAMES[selS]||('ប្រឡោះ '+(selS+1))}`;
-
-  if($('shelfQuickAddBtn')){
-    $('shelfQuickAddBtn').textContent=activeCode ? `+ ដាក់ ${activeCode}` : '+ ដាក់កូដនេះ';
-  }
-  if($('shelfNoteLabel'))$('shelfNoteLabel').textContent=`📝 Note ក្បាលឆាន ${rack}`;
-  if($('shelfRackNoteInput'))$('shelfRackNoteInput').value=(shelfData.notes && shelfData.notes[rack])||'';
-
-  const srcNum=(shelfData.rackSource && shelfData.rackSource[rack])||1;
-  if($('shelfRackTitle')){
-    $('shelfRackTitle').innerHTML=`<span>ឆាន ${esc(rack)}</span> <span style="font-size:11px;background:#fff;color:var(--g);padding:2px 8px;border-radius:999px;border:1px solid #86efac">Link ${srcNum}</span> <span style="font-size:11px;background:#faf5ff;color:#6b21a8;padding:2px 8px;border-radius:999px;border:1px solid #d8b4fe">${esc(selPosLabel)}</span>`;
+  const dbg=$('shelfDebugInfo');
+  if(dbg){
+    const totalRacks=racks.length, totalCodes=countTotalShelfCodes(shelfData.racks);
+    const activeSlotParts=(shelfData.selectedSlotKey||'1_0').split('_');
+    const selTierName=TIER_NAMES[parseInt(activeSlotParts[0],10)||1]||'ជួរ ១';
+    const selSlotName=SLOT_NAMES[parseInt(activeSlotParts[1],10)||0]||'ប្រឡោះ ១';
+    const foundTxt=targetCode
+      ? (hits.length ? ` • កូដ <b>${esc(targetCode)}</b> នៅ <b>ឆាន ${esc(uniqueHitRacks.join(', '))}</b>` : ` • កូដ <b>${esc(targetCode)}</b> មិនទាន់ដាក់ឆាន`)
+      : '';
+    dbg.innerHTML=`📊 <b>${totalRacks}</b> ឆាន (<b>${totalCodes}</b> កូដ)${foundTxt} • ប្រឡោះរើស៖ <b>${esc(rId)} (${selTierName} · ${selSlotName})</b>`;
   }
 
-  const slots=shelfData.racks[rack]||{};
+  const cols=getRackColCount(rId), slotOrder=getSlotIndicesLTR(cols);
+  $('shelfRackTitle').innerHTML=`<span>ឆាន ${esc(rId)} (${cols} ប្រឡោះ)</span>` + (uniqueHitRacks.length ? ` <span style="background:var(--g);color:#fef08a;padding:2px 9px;border-radius:999px;font-size:12px">📍 ឆាន ${esc(uniqueHitRacks.join(', '))}</span>` : '');
+
+  const grid=$('shelfTierGrid'), slots=shelfData.racks[rId]||{};
   let html='';
   for(let t=4;t>=1;t--){
-    html+=`<div class="shelf-tier-row" style="grid-template-columns:46px repeat(${cols},minmax(0,1fr))"><div class="shelf-tier-lbl">${TIER_NAMES[t]}</div>`;
-    for(const s of order){
-      const key=`${t}_${s}`, codes=slots[key]||[];
-      const isHit=activeCode && codes.some(c=>normCode(c)===normCode(activeCode));
+    let cells='';
+    for(const s of slotOrder){
+      const key=`${t}_${s}`;
+      const list=slots[key]||[];
+      const isHit=targetCode && list.some(c=>normCode(c)===targetCode);
       const isSel=(shelfData.selectedSlotKey===key);
-      html+=`<div class="shelf-slot-cell ${codes.length?'has-codes':''} ${isHit?'is-hit':''} ${isSel?'is-selected':''}" onclick="selectAndEditShelfSlot('${rack}',${t},${s})">
-        <div class="shelf-slot-pos"><span>${SLOT_NAMES[s]||('ប្រឡោះ '+(s+1))}</span>${isSel?'<span>✓</span>':''}</div>
-        <div class="shelf-slot-codes">${codes.length?codes.map(c=>esc(c)).join(', '):'<span style="color:#d1d5db">+</span>'}</div>
+      const codesHtml=list.length
+        ? list.map(c=>normCode(c)===targetCode?`<span style="background:var(--g);color:#fef08a;padding:1px 4px;border-radius:4px">${esc(c)}</span>`:esc(c)).join(', ')
+        : '<span style="color:#9ca3af;font-weight:600;font-size:9.5px">+ ទទេ</span>';
+      cells+=`<div class="shelf-slot-cell ${list.length?'has-codes':''} ${isHit?'is-hit':''} ${isSel?'is-selected':''}" onclick="selectAndEditShelfSlot('${esc(rId)}',${t},${s})">
+        <div class="shelf-slot-pos"><span>${SLOT_NAMES[s]}</span>${isSel?'<span>✓</span>':''}</div>
+        <div class="shelf-slot-codes">${codesHtml}</div>
       </div>`;
     }
-    html+='</div>';
+    html+=`<div class="shelf-tier-row" style="grid-template-columns:46px repeat(${cols},minmax(0,1fr))"><div class="shelf-tier-lbl">${TIER_NAMES[t]}</div>${cells}</div>`;
   }
-  if($('shelfTierGrid'))$('shelfTierGrid').innerHTML=html;
+  grid.innerHTML=html;
 }
 
-function selectAndEditShelfSlot(rack,tier,slot){
-  shelfData.selectedRack=rack;
+function selectAndEditShelfSlot(rackId,tier,slot){
+  shelfData.selectedRack=rackId;
   shelfData.selectedSlotKey=`${tier}_${slot}`;
+  shelfData.editingSlot={rackId,tier,slot};
   saveShelfData();
   renderShelfModal();
-  openShelfSlotEditor(rack,tier,slot);
+  const key=`${tier}_${slot}`;
+  const list=[...((shelfData.racks[rackId]||{})[key]||[])];
+  $('shelfEditorTitle').textContent=`ឆាន ${rackId} • ${TIER_NAMES[tier]} • ${SLOT_NAMES[slot]}`;
+  $('shelfSlotInput').value=list.join(', ');
+  renderSlotEditorChips(rackId,key,list);
+  $('shelfSlotEditor').style.display='block';
+}
+
+function renderSlotEditorChips(rackId,key,list){
+  const wrap=$('shelfSlotChips');if(!wrap)return;
+  if(!list.length){wrap.innerHTML='<span style="font-size:11.5px;color:#6b7280">ប្រឡោះនេះទទេ — ចុច "+ ដាក់កូដ" ដើម្បីបញ្ចូល</span>';return;}
+  wrap.innerHTML=list.map(c=>`<span class="slot-chip">${esc(c)} <button type="button" onclick="removeCodeFromSelectedSlot('${esc(c)}')" title="លុបកូដនេះ">×</button></span>`).join('');
 }
 
 function quickAssignCurrentCodeToSelectedSlot(){
-  const p=curP();
-  const rawInput=($('scanInput')?.value||'').trim();
-  const code=p?normCode(p.shortCode):normCode(rawInput);
-  if(!code)return toast('សូមរើស ឬវាយកូដអីវ៉ាន់ជាមុនសិន!','warn');
-
-  const rack=shelfData.selectedRack||'K-1';
-  const [tier,slot]=(shelfData.selectedSlotKey||'1_0').split('_').map(Number);
-  if(!shelfData.racks[rack])shelfData.racks[rack]={};
-  const key=`${tier}_${slot}`;
-  const existing=shelfData.racks[rack][key]||[];
-
-  if(!existing.some(c=>normCode(c)===code)){
-    existing.push(code);
-    shelfData.racks[rack][key]=existing;
-    saveShelfData();
-    scheduleSharedPush();
-    render();
-    renderShelfModal();
-    openShelfSlotEditor(rack,tier,slot);
-    beep(true);
-    toast(`✓ បានដាក់ ${code} ចូលឆាន ${rack} (${TIER_NAMES[tier]} • ${SLOT_NAMES[slot]})`);
-  }else{
-    openShelfSlotEditor(rack,tier,slot);
-    toast(`កូដ ${code} មានក្នុងប្រឡោះនេះរួចហើយ`,'warn');
-  }
+  const p=curP();if(!p)return toast('មិនមានកូដត្រូវដាក់ទេ','warn');
+  const code=normCode(p.shortCode);
+  const rId=shelfData.selectedRack||'K-1';
+  const key=shelfData.selectedSlotKey||'1_0';
+  if(!shelfData.racks[rId])shelfData.racks[rId]={};
+  const arr=[...(shelfData.racks[rId][key]||[])];
+  if(arr.some(x=>normCode(x)===code))return toast(`កូដ ${code} មានក្នុងប្រឡោះនេះរួចហើយ`,'warn');
+  arr.push(code);
+  shelfData.racks[rId][key]=arr;
+  rebuildShelfIndex();saveShelfData();updateShelfToggleText();render();
+  const parts=key.split('_');
+  selectAndEditShelfSlot(rId,parseInt(parts[0],10)||1,parseInt(parts[1],10)||0);
+  scheduleSharedPush();
+  toast(`✓ បានដាក់កូដ ${code} ចូលឆាន ${rId} (${TIER_NAMES[parts[0]]} · ${SLOT_NAMES[parts[1]]}) Auto!`);
 }
 
-function renderSlotChips(rack,tier,slot){
-  const wrap=$('shelfSlotChips');if(!wrap)return;
-  const codes=(shelfData.racks[rack]&&shelfData.racks[rack][`${tier}_${slot}`])||[];
-  if(!codes.length){wrap.innerHTML='<span style="font-size:11.5px;color:#9ca3af">មិនទាន់មានកូដក្នុងប្រឡោះនេះទេ</span>';return;}
-  wrap.innerHTML=codes.map((c,idx)=>`<span class="slot-chip">${esc(c)} <button type="button" onclick="removeCodeFromSlot('${esc(rack)}',${tier},${slot},${idx})" title="លុបកូដនេះ">×</button></span>`).join('');
+function removeCodeFromSelectedSlot(codeToRemove){
+  const rId=shelfData.selectedRack||'K-1';
+  const key=shelfData.selectedSlotKey||'1_0';
+  if(!shelfData.racks[rId]||!shelfData.racks[rId][key])return;
+  const target=normCode(codeToRemove);
+  shelfData.racks[rId][key]=shelfData.racks[rId][key].filter(c=>normCode(c)!==target);
+  if(!shelfData.racks[rId][key].length)delete shelfData.racks[rId][key];
+  rebuildShelfIndex();saveShelfData();updateShelfToggleText();render();
+  const parts=key.split('_');
+  selectAndEditShelfSlot(rId,parseInt(parts[0],10)||1,parseInt(parts[1],10)||0);
+  scheduleSharedPush();
+  toast(`បានដកកូដ ${target} ចេញពីប្រឡោះ`);
 }
 
-function removeCodeFromSlot(rack,tier,slot,idx){
-  const key=`${tier}_${slot}`;
-  const arr=(shelfData.racks[rack]&&shelfData.racks[rack][key])||[];
-  arr.splice(idx,1);
-  if(arr.length)shelfData.racks[rack][key]=arr;
-  else delete shelfData.racks[rack][key];
-  if($('shelfSlotInput'))$('shelfSlotInput').value=arr.join(', ');
-  saveShelfData();scheduleSharedPush();render();renderShelfModal();renderSlotChips(rack,tier,slot);
+function saveShelfSlotCodes(closeAfter=true){
+  const ed=shelfData.editingSlot;if(!ed)return;
+  const codes=$('shelfSlotInput').value.split(/[\s,;/]+/).map(s=>normCode(s)).filter(Boolean);
+  if(!shelfData.racks[ed.rackId])shelfData.racks[ed.rackId]={};
+  const key=`${ed.tier}_${ed.slot}`;
+  if(codes.length)shelfData.racks[ed.rackId][key]=[...new Set(codes)];else delete shelfData.racks[ed.rackId][key];
+  rebuildShelfIndex();saveShelfData();updateShelfToggleText();
+  if(closeAfter)$('shelfSlotEditor').style.display='none';
+  renderShelfModal();render();scheduleSharedPush();toast('✓ បានរក្សាទុកកូដក្នុងប្រឡោះឆាន');
 }
 
-function openShelfSlotEditor(rack,tier,slot){
-  shelfData.editingSlot={rack,tier,slot};
-  const cur=(shelfData.racks[rack]&&shelfData.racks[rack][`${tier}_${slot}`])||[];
-  if($('shelfEditorTitle'))$('shelfEditorTitle').textContent=`ឆាន ${rack} • ${TIER_NAMES[tier]} (${SLOT_NAMES[slot]||('ប្រឡោះ '+(slot+1))})`;
-  if($('shelfSlotInput'))$('shelfSlotInput').value=cur.join(', ');
-  renderSlotChips(rack,tier,slot);
-  if($('shelfSlotEditor'))$('shelfSlotEditor').style.display='block';
-}
+function parseShelfMatrix(rows, prefixFilterStr='', sourceNum=1){
+  const allowedPrefixes=parsePrefixList(prefixFilterStr);
+  const newRacks={}, newCols={}, newSources={}, newNotes={};
+  let curRack='', tierList=[], curColCount=3;
+  const rackRegex=/^(?:ឆាន|ធ្នើរ|ថ្នើរ)?\s*([A-Z]+)\s*[-–—_/]?\s*(\d+)$/i;
 
-function saveShelfSlotCodes(notify=true){
-  if(!shelfData.editingSlot)return;
-  const {rack,tier,slot}=shelfData.editingSlot;
-  const raw=$('shelfSlotInput').value||'';
-  const codes=raw.split(/[\s,;/]+/).map(x=>normCode(x)).filter(Boolean);
-  if(!shelfData.racks[rack])shelfData.racks[rack]={};
-  if(codes.length)shelfData.racks[rack][`${tier}_${slot}`]=[...new Set(codes)];
-  else delete shelfData.racks[rack][`${tier}_${slot}`];
-  saveShelfData();scheduleSharedPush();render();renderShelfModal();renderSlotChips(rack,tier,slot);
-  if(notify)toast(`✓ បានរក្សាទុកឆាន ${rack}`);
-}
-
-$('shelfSlotInput')?.addEventListener('change',()=>saveShelfSlotCodes(false));
-
-function isRackHeaderCell(val){
-  const clean=normDigits(val).trim().toUpperCase().replace(/\s+/g,'').replace(/^(?:ឆាន|ធ្នើរ|ថ្នើរ)/,'');
-  return /^[A-Z]{1,4}[-–—_/]?\d{1,4}$/.test(clean) ? clean.replace(/^([A-Z]+)[-–—_/]?(\d+)$/,'$1-$2') : '';
-}
-
-function normalizeGridCodeCell(rawCell){
-  const s=normDigits(rawCell).trim().toUpperCase();
-  if(!s)return[];
-  if(/^(?:ជួរ|ប្រឡោះ|ថ្នើរ|ធ្នើរ|ឆាន|NOTE|កំណត់ចំណាំ|សម្គាល់|ROW|TIER|SLOT|SHELF|RACK)/.test(s))return[];
-  const tokens=s.split(/[\s,;/|&+]+/).map(x=>x.trim()).filter(Boolean);
-  const valid=[];
-  for(const tok of tokens){
-    if(isRackHeaderCell(tok))continue;
-    if(/^[A-Z0-9][A-Z0-9\-_.]{1,15}$/.test(tok) && !/^\d{1,2}$/.test(tok)){
-      valid.push(tok);
+  const isRackHeaderCell=val=>{
+    const s=normDigits(val).trim();if(!s)return null;
+    const m=s.match(rackRegex);
+    return m ? `${m[1].toUpperCase()}-${parseInt(m[2],10)}` : null;
+  };
+  const detectTierNum=val=>{
+    const s=normDigits(val).trim().toLowerCase();if(!s)return 0;
+    if(s.includes('ជួរ')||s.includes('ជាន់')||s.includes('tier')||s.includes('row')){
+      if(s.includes('4')||s.includes('៤'))return 4;
+      if(s.includes('3')||s.includes('៣'))return 3;
+      if(s.includes('2')||s.includes('២'))return 2;
+      if(s.includes('1')||s.includes('១'))return 1;
     }
-  }
-  return valid;
-}
+    return 0;
+  };
 
-function parseShelfMatrix(matrix, prefixFilterStr='', sourceNum=1){
-  const parsedRacks={}, parsedCols={}, parsedNotes={};
-  const prefixRules=parsePrefixList(prefixFilterStr);
-  if(!Array.isArray(matrix) || !matrix.length)return {racks:parsedRacks,cols:parsedCols,notes:parsedNotes};
-
-  const maxRows=matrix.length;
-  let maxCols=0;matrix.forEach(r=>{if(Array.isArray(r)&&r.length>maxCols)maxCols=r.length;});
-
-  const blocks=[];
-  for(let r=0;r<maxRows;r++){
-    const row=matrix[r]||[];
-    for(let c=0;c<row.length;c++){
-      const rackName=isRackHeaderCell(row[c]);
-      if(rackName){
-        let noteCandidate='';
-        for(let nc=c+1;nc<Math.min(maxCols,c+6);nc++){
-          const adj=String(row[nc]||'').trim();
-          if(!adj)continue;
-          if(isRackHeaderCell(adj))break;
-          noteCandidate=adj;break;
-        }
-        blocks.push({rackName,r,c,noteCandidate});
+  for(let r=0;r<rows.length;r++){
+    const row=(rows[r]||[]).map(x=>String(x??'').trim());
+    if(!row.some(Boolean))continue;
+    let foundRack='', rackColIdx=-1;
+    for(let c=0;c<Math.min(6,row.length);c++){
+      const hit=isRackHeaderCell(row[c]);
+      if(hit){foundRack=hit;rackColIdx=c;break;}
+    }
+    if(foundRack){
+      if(curRack && tierList.length)commitRackTiers(newRacks,curRack,tierList,curColCount);
+      curRack=foundRack;tierList=[];curColCount=3;
+      newSources[curRack]=sourceNum;
+      for(let nc=rackColIdx+1;nc<row.length;nc++){
+        if(row[nc]){newNotes[curRack]=row[nc];break;}
       }
+      continue;
+    }
+    if(!curRack)continue;
+
+    let explicitTier=0, startCol=0;
+    for(let c=0;c<Math.min(3,row.length);c++){
+      const tNum=detectTierNum(row[c]);
+      if(tNum>0){explicitTier=tNum;startCol=c+1;break;}
+    }
+
+    const slotCells=[];
+    const maxCheck=Math.min(row.length, startCol+5);
+    for(let c=startCol;c<maxCheck;c++){
+      const cellStr=row[c]||'';
+      if(/^(?:note|កំណត់ចំណាំ)\s*[:：]/i.test(cellStr)){
+        newNotes[curRack]=cellStr.replace(/^(?:note|កំណត់ចំណាំ)\s*[:：]\s*/i,'').trim();
+        break;
+      }
+      const rawTokens=cellStr.split(/[\s,;/\n\r|]+/).map(x=>normCode(x)).filter(x=>x && x!=='-' && x!=='—');
+      const filteredTokens=rawTokens.filter(tok=>matchesPrefixRules(tok,allowedPrefixes) || matchesPrefixRules(curRack,allowedPrefixes));
+      slotCells.push(filteredTokens);
+    }
+
+    if(slotCells.some(arr=>arr.length>0) || explicitTier>0){
+      let lastNonEmpty=2;
+      for(let i=slotCells.length-1;i>=0;i--){if(slotCells[i].length>0){lastNonEmpty=Math.max(2,Math.min(4,i));break;}}
+      curColCount=Math.max(curColCount,lastNonEmpty+1);
+      newCols[curRack]=curColCount;
+      tierList.push({explicitTier,cells:slotCells});
     }
   }
+  if(curRack && tierList.length)commitRackTiers(newRacks,curRack,tierList,curColCount);
+  return {racks:newRacks, cols:newCols, sources:newSources, notes:newNotes};
+}
 
-  if(!blocks.length)return {racks:parsedRacks,cols:parsedCols,notes:parsedNotes};
-
-  blocks.sort((a,b)=>(a.r-b.r)||(a.c-b.c));
-  const rowBands=[];
-  blocks.forEach(b=>{
-    let band=rowBands.find(rb=>Math.abs(rb.baseRow-b.r)<=1);
-    if(!band){band={baseRow:b.r,items:[]};rowBands.push(band);}
-    band.items.push(b);
+function commitRackTiers(targetRacks,rackId,tierList,colCount){
+  if(!targetRacks[rackId])targetRacks[rackId]={};
+  const cols=Math.max(3,Math.min(5,colCount||3));
+  const slice=tierList.slice(0,4);
+  slice.forEach((item,idx)=>{
+    const t=item.explicitTier>0?item.explicitTier:Math.max(1,4-idx);
+    for(let s=0;s<cols;s++){
+      const codes=item.cells[s]||[];
+      if(codes.length)targetRacks[rackId][`${t}_${s}`]=[...new Set(codes)];
+    }
   });
-  rowBands.sort((a,b)=>a.baseRow-b.baseRow);
-
-  for(let bi=0;bi<rowBands.length;bi++){
-    const band=rowBands[bi];
-    band.items.sort((a,b)=>a.c-b.c);
-    const nextBandRow=(bi+1<rowBands.length)?rowBands[bi+1].baseRow:maxRows;
-
-    for(let idx=0;idx<band.items.length;idx++){
-      const blk=band.items[idx];
-      const nextCol=(idx+1<band.items.length)?band.items[idx+1].c:maxCols;
-      const startRow=blk.r+1;
-      const endRow=Math.min(nextBandRow, startRow+8);
-
-      const candidateStartCols=[blk.c];
-      if(blk.c>0){
-        let leftHasCodes=false;
-        for(let rr=startRow;rr<Math.min(endRow,startRow+4);rr++){
-          if(normalizeGridCodeCell((matrix[rr]||[])[blk.c-1]).length){leftHasCodes=true;break;}
-        }
-        if(leftHasCodes)candidateStartCols.unshift(blk.c-1);
-      }
-      const cStart=candidateStartCols[0];
-      const cEnd=Math.min(nextCol, cStart+5);
-
-      const tierRows=[];
-      let detectedMaxWidth=3;
-      const extraNoteLines=[];
-      for(let rr=startRow;rr<endRow;rr++){
-        const rowArr=matrix[rr]||[];
-        const rowJoined=rowArr.slice(cStart,cEnd).map(x=>String(x||'').trim()).filter(Boolean).join(' ');
-        if(/^(?:note|កំណត់ចំណាំ|សម្គាល់)\s*[:：\-]/i.test(rowJoined)){
-          extraNoteLines.push(rowJoined.replace(/^(?:note|កំណត់ចំណាំ|សម្គាល់)\s*[:：\-]\s*/i,'').trim());
-          continue;
-        }
-        const slotsInRow=[];
-        let hasAnyCode=false;
-        for(let cc=cStart;cc<cEnd;cc++){
-          const codes=normalizeGridCodeCell(rowArr[cc]);
-          if(codes.length)hasAnyCode=true;
-          slotsInRow.push(codes);
-        }
-        if(hasAnyCode){
-          tierRows.push(slotsInRow);
-          if(slotsInRow.length>detectedMaxWidth)detectedMaxWidth=Math.min(5,slotsInRow.length);
-          if(tierRows.length>=4)break;
-        }
-      }
-
-      if(tierRows.length){
-        const rackPasses=matchesPrefixRules(blk.rackName,prefixRules);
-        const slotMap={};
-        let keptCodes=0;
-        tierRows.forEach((slotsArr,tIdx)=>{
-          const tierNum=4-tIdx;
-          if(tierNum<1)return;
-          for(let sIdx=0;sIdx<Math.min(5,slotsArr.length);sIdx++){
-            const filtered=rackPasses ? slotsArr[sIdx] : slotsArr[sIdx].filter(code=>matchesPrefixRules(code,prefixRules));
-            if(filtered.length){
-              slotMap[`${tierNum}_${sIdx}`]=[...new Set(filtered)];
-              keptCodes+=filtered.length;
-            }
-          }
-        });
-        if(keptCodes>0 || rackPasses){
-          parsedRacks[blk.rackName]=slotMap;
-          parsedCols[blk.rackName]=Math.max(3,Math.min(5,detectedMaxWidth));
-          const combinedNote=[blk.noteCandidate, ...extraNoteLines].filter(Boolean).join(' • ');
-          if(combinedNote)parsedNotes[blk.rackName]=combinedNote;
-        }
-      }
-    }
-  }
-  return {racks:parsedRacks,cols:parsedCols,notes:parsedNotes};
 }
 
 function importShelfFromPaste(){
-  const raw=($('shelfPasteArea')?.value||'').trim();
-  if(!raw)return toast('សូម Paste ទិន្នន័យឆានជាមុនសិន!','warn');
-  const lines=raw.split(/\r?\n/).map(line=>line.includes('\t')?line.split('\t'):line.split(/\s{2,}|,/));
-  const {racks,cols,notes}=parseShelfMatrix(lines, shelfData.prefix, 1);
-  const count=Object.keys(racks).length;
-  if(!count)return toast('រកមិនឃើញក្បាលឆាន (ឧ. K-1, Y158) ក្នុងអត្ថបទ Paste ទេ!','err');
-  shelfData.racks={...shelfData.racks,...racks};
-  shelfData.rackCols={...(shelfData.rackCols||{}),...cols};
-  shelfData.notes={...(shelfData.notes||{}),...notes};
-  Object.keys(racks).forEach(r=>{if(!shelfData.rackSource)shelfData.rackSource={};shelfData.rackSource[r]=1;});
-  shelfData.selectedRack=Object.keys(racks)[0];
-  shelfData.lastSynced='Paste '+fmtDate();
-  saveShelfData();updateShelfToggleText();scheduleSharedPush();render();
-  toast(`✓ បញ្ចូលបាន ${count} ឆាន (${countTotalShelfCodes(racks)} កូដ)!`);
+  const raw=$('shelfPasteArea').value;if(!raw.trim())return toast('សូម Paste ទិន្នន័យឆានជាមុនសិន','warn');
+  const rows=raw.split(/\r?\n/).map(line=>line.includes('\t')?line.split('\t'):line.split(/\s{2,}|,/));
+  const parsed=parseShelfMatrix(rows, shelfData.prefix, 1);
+  const count=Object.keys(parsed.racks).length;if(!count)return toast('រកមិនឃើញលេខក្បាលឆាន (ឧ. K-1, A-1) ទេ!','err');
+  shelfData.racks={...shelfData.racks,...parsed.racks};
+  shelfData.rackCols={...shelfData.rackCols,...parsed.cols};
+  shelfData.rackSource={...shelfData.rackSource,...parsed.sources};
+  shelfData.notes={...shelfData.notes,...parsed.notes};
+  shelfData.selectedRack=Object.keys(parsed.racks)[0];
+  rebuildShelfIndex();saveShelfData();updateShelfToggleText();renderShelfModal();render();scheduleSharedPush();
+  toast(`✓ បញ្ចូលបាន ${count} ឆាន (${countTotalShelfCodes(parsed.racks)} កូដ)!`);
 }
 
 function importShelfFile(ev){
-  const file=ev.target.files[0];if(!file)return;
+  const f=ev.target.files[0];if(!f)return;
   const rd=new FileReader();
   rd.onload=e=>{
     try{
       const wb=XLSX.read(new Uint8Array(e.target.result),{type:'array'});
-      let totalRacks=0, totalCodes=0;
+      let mergedRacks={}, mergedCols={}, mergedSources={}, mergedNotes={};
       wb.SheetNames.forEach(sName=>{
-        const matrix=XLSX.utils.sheet_to_json(wb.Sheets[sName],{header:1,defval:'',raw:false});
-        const {racks,cols,notes}=parseShelfMatrix(matrix, shelfData.prefix, 1);
-        const keys=Object.keys(racks);
-        if(keys.length){
-          shelfData.racks={...shelfData.racks,...racks};
-          shelfData.rackCols={...(shelfData.rackCols||{}),...cols};
-          shelfData.notes={...(shelfData.notes||{}),...notes};
-          keys.forEach(r=>{if(!shelfData.rackSource)shelfData.rackSource={};shelfData.rackSource[r]=1;});
-          totalRacks+=keys.length;totalCodes+=countTotalShelfCodes(racks);
-        }
+        const rows=XLSX.utils.sheet_to_json(wb.Sheets[sName],{header:1,defval:'',raw:false});
+        const p=parseShelfMatrix(rows, '', 1);
+        mergedRacks={...mergedRacks,...p.racks};
+        mergedCols={...mergedCols,...p.cols};
+        mergedSources={...mergedSources,...p.sources};
+        mergedNotes={...mergedNotes,...p.notes};
       });
-      if(!totalRacks){toast('រកមិនឃើញទម្រង់តារាងឆានក្នុង File នេះទេ!','err');return;}
-      shelfData.lastSynced='File '+fmtDate();
-      saveShelfData();updateShelfToggleText();scheduleSharedPush();render();
-      toast(`✓ Convert File ឆានជោគជ័យ: ${totalRacks} ឆាន (${totalCodes} កូដ)!`);
+      const count=Object.keys(mergedRacks).length;if(!count)return toast('រកមិនឃើញប្លង់ឆានក្នុង File នេះទេ!','err');
+      shelfData.racks={...shelfData.racks,...mergedRacks};
+      shelfData.rackCols={...shelfData.rackCols,...mergedCols};
+      shelfData.rackSource={...shelfData.rackSource,...mergedSources};
+      shelfData.notes={...shelfData.notes,...mergedNotes};
+      shelfData.selectedRack=Object.keys(mergedRacks)[0];
+      rebuildShelfIndex();saveShelfData();updateShelfToggleText();render();scheduleSharedPush();
+      toast(`✓ Import បាន ${count} ឆាន (${countTotalShelfCodes(mergedRacks)} កូដ)!`);
     }catch(_){toast('អាន File ឆានមិនបាន!','err');}
     ev.target.value='';
   };
-  rd.readAsArrayBuffer(file);
+  rd.readAsArrayBuffer(f);
 }
 
 async function fetchOneGoogleSheetSource(rawUrl, prefixStr, sourceNum){
-  const sheetId=extractGoogleSheetId(rawUrl);
-  if(!sheetId)return null;
-  const gvizUrl=`https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&_t=${Date.now()}`;
-  const res=await fetch(gvizUrl,{cache:'no-store'});
+  const m=String(rawUrl||'').match(/\/d\/([a-zA-Z0-9-_]+)/);
+  if(!m)return null;
+  const sheetId=m[1];
+  const gidM=String(rawUrl).match(/gid=(\d+)/);
+  const gidParam=gidM?`&gid=${gidM[1]}`:'';
+  const csvUrl=`https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv${gidParam}&_t=${Date.now()}`;
+  const res=await fetch(csvUrl,{cache:'no-store'});
   if(!res.ok)throw new Error('HTTP '+res.status);
   const csvText=await res.text();
-  if(csvText.trim().startsWith('<!DOCTYPE')||csvText.trim().startsWith('<html'))throw new Error('Private sheet');
   const wb=XLSX.read(csvText,{type:'string'});
-  const matrix=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:'',raw:false});
-  return parseShelfMatrix(matrix, prefixStr, sourceNum);
+  let mergedRacks={}, mergedCols={}, mergedSources={}, mergedNotes={};
+  wb.SheetNames.forEach(sName=>{
+    const rows=XLSX.utils.sheet_to_json(wb.Sheets[sName],{header:1,defval:'',raw:false});
+    const p=parseShelfMatrix(rows, prefixStr, sourceNum);
+    mergedRacks={...mergedRacks,...p.racks};
+    mergedCols={...mergedCols,...p.cols};
+    mergedSources={...mergedSources,...p.sources};
+    mergedNotes={...mergedNotes,...p.notes};
+  });
+  return {racks:mergedRacks, cols:mergedCols, sources:mergedSources, notes:mergedNotes};
 }
 
 async function syncShelfFromGoogleSheet(notify=false){
   const url1=(shelfData.sheetUrl||DEFAULT_SHELF_SHEET_URL).trim();
   const url2=(shelfData.sheetUrl2||'').trim();
-  if($('shelfSyncStatus'))$('shelfSyncStatus').textContent='⏳ កំពុងទាញទិន្នន័យឆាន & Note...';
-
+  const st=$('shelfSyncStatus');
+  if(st)st.textContent='⏳ កំពុងទាញ Code & Note ពី Google Sheet...';
   try{
-    const jobs=[fetchOneGoogleSheetSource(url1, shelfData.prefix, 1)];
-    if(url2)jobs.push(fetchOneGoogleSheetSource(url2, shelfData.prefix2, 2));
-    const results=await Promise.allSettled(jobs);
+    let combinedRacks={}, combinedCols={}, combinedSources={}, combinedNotes={};
+    let successSources=0;
 
-    let mergedRacks={}, mergedCols={}, mergedNotes={}, mergedSrc={}, okSources=0;
-    results.forEach((r,idx)=>{
-      if(r.status==='fulfilled' && r.value){
-        const srcNum=idx+1;
-        const {racks,cols,notes}=r.value;
-        if(Object.keys(racks).length){
-          okSources++;
-          Object.assign(mergedRacks,racks);
-          Object.assign(mergedCols,cols);
-          Object.assign(mergedNotes,notes);
-          Object.keys(racks).forEach(rk=>{mergedSrc[rk]=srcNum;});
-        }
+    if(url1){
+      const r1=await fetchOneGoogleSheetSource(url1, shelfData.prefix||'', 1);
+      if(r1){
+        combinedRacks={...combinedRacks,...r1.racks};
+        combinedCols={...combinedCols,...r1.cols};
+        combinedSources={...combinedSources,...r1.sources};
+        combinedNotes={...combinedNotes,...r1.notes};
+        successSources++;
       }
-    });
-
-    const totalRacks=Object.keys(mergedRacks).length;
-    const totalCodes=countTotalShelfCodes(mergedRacks);
-    if(!totalRacks){
-      updateShelfToggleText();
-      if(notify)toast('រកមិនឃើញក្បាលឆានក្នុង Sheet ទេ! សូមពិនិត្យ Link ឬ Share Public','warn');
-      return;
+    }
+    if(url2){
+      const r2=await fetchOneGoogleSheetSource(url2, shelfData.prefix2||'A', 2);
+      if(r2){
+        combinedRacks={...combinedRacks,...r2.racks};
+        combinedCols={...combinedCols,...r2.cols};
+        combinedSources={...combinedSources,...r2.sources};
+        combinedNotes={...combinedNotes,...r2.notes};
+        successSources++;
+      }
     }
 
-    shelfData.racks=mergedRacks;
-    shelfData.rackCols=mergedCols;
-    shelfData.rackSource=mergedSrc;
-    shelfData.notes={...mergedNotes, ...(shelfData.notes||{})};
-    shelfData.lastSynced=`Sync ${fmtDate()} (${okSources} Link)`;
-    saveShelfData();
-    updateShelfToggleText();
-    scheduleSharedPush();
-    render();
-    if($('shelfModal')?.classList.contains('open'))renderShelfModal();
-    if(notify)toast(`✓ Sync ឆានជោគជ័យ: ${totalRacks} ឆាន (${totalCodes} កូដ) ពី ${okSources} Link!`);
+    const rCount=Object.keys(combinedRacks).length;
+    const cCount=countTotalShelfCodes(combinedRacks);
+    if(rCount>0){
+      shelfData.racks=combinedRacks;
+      shelfData.rackCols=combinedCols;
+      shelfData.rackSource=combinedSources;
+      shelfData.notes={...combinedNotes, ...(shelfData.notes||{})};
+      shelfData.lastSynced=fmtDate();
+      rebuildShelfIndex();saveShelfData();updateShelfToggleText();
+      if($('shelfModal').classList.contains('open'))renderShelfModal();
+      render();scheduleSharedPush();
+      if(st)st.textContent=`✓ ទាញបាន ${rCount} ឆាន (${cCount} កូដ) ពី ${successSources} Link`;
+      if(notify)toast(`✓ ទាញប្លង់ឆានបាន ${rCount} ឆាន (${cCount} កូដ) រួចរាល់!`);
+    }else{
+      if(st)st.textContent='⚠️ មិនទាន់ឃើញទិន្នន័យឆាន';
+      if(notify)toast('រកមិនឃើញលេខឆានក្នុង Google Sheet ទេ','warn');
+    }
   }catch(e){
-    updateShelfToggleText();
-    if(notify)toast('ទាញ Google Sheet មិនបាន! សូមប្រាកដថា Sheet បានបើក "Anyone with the link can view"','err');
+    if(st)st.textContent='⚠️ ទាញមិនបាន (ពិនិត្យ Share Link ជា Viewer)';
+    if(notify)toast('ទាញ Google Sheet មិនបាន! សូមប្រាកដថា Sheet បានបើក Share "Anyone with the link"','err');
   }
 }
 
-/* BOOT: Instant Local Render + Background Non-Blocking Cloud Sync */
-(async function boot(){
+$('shelfRackSearchInput')?.addEventListener('input',e=>onShelfRackSearchInput(e.target.value));
+$('shelfRackSearchInput')?.addEventListener('focus',e=>{if(e.target.value.trim())onShelfRackSearchInput(e.target.value);});
+$('shelfRackNoteInput')?.addEventListener('input',e=>onShelfRackNoteInput(e.target.value));
+
+window.addEventListener('keydown',e=>{
+  if(calcState.isOpen){
+    if(e.key==='Escape'){e.preventDefault();setCalcMode(false);return;}
+    if(/^[0-9+\-*/.%]$/.test(e.key)){e.preventDefault();pressCalcKey(e.key);return;}
+    if(e.key==='Enter'||e.key==='='){e.preventDefault();pressCalcKey('=');return;}
+    if(e.key==='Backspace'){e.preventDefault();pressCalcKey('DEL');return;}
+    if(e.key==='c'||e.key==='C'){e.preventDefault();pressCalcKey('AC');return;}
+    return;
+  }
+  if(e.target.matches('input,textarea,select')||document.querySelector('.mbg.open'))return;
+  if(e.key.length===1){
+    if(meta.appMode==='live')$('liveScanInput')?.focus();
+    else $('scanInput')?.focus();
+  }
+});
+
+(async()=>{
   loadShelfData();
   const [c,l,lv,m,g]=await Promise.all([idbGet('catalog'),idbGet('ledger'),idbGet('liveSamples'),idbGet('meta'),idbGet('gifs')]);
   catalog=Array.isArray(c)&&c.length?c:SAMPLE;
   ledger=l&&typeof l==='object'?l:{};
   liveSamples=Array.isArray(lv)?lv:[];
-  meta=m&&typeof m==='object'?{...meta,...m}:meta;
-  if(!meta.exported)meta.exported={};
+  meta={...meta,...(m&&typeof m==='object'?m:{})};
   if(!meta.firebaseUrl)meta.firebaseUrl=DEFAULT_FIREBASE_DB_URL;
   gifs=Array.isArray(g)?g.slice(0,MAX_GIFS):[];
-
-  // Render immediately for ultra-fast startup
-  applyHeaderFlip();
-  applyUiThemeAndIcons();
-  applyTableFontStyle(meta.tableFont,meta.customFontData,meta.customFontLabel);
-  renderStage(true);
-  renderGifGrid();
-  buildIndex();
+  applyHeaderFlip();applyUiThemeAndIcons();applyTableFontStyle(meta.tableFont,meta.customFontData,meta.customFontLabel);
+  buildIndex();renderStage(true);startGifTimer();
   updateLiveBadge();
-  switchAppMode(meta.appMode||'stock');
-  startGifTimer();
-  setBadge(c?'✓ រួចរាល់ '+(meta.sync?'· '+meta.sync:''):'⚡ ទាញពី Cloud...');
-
-  // Background Cloud & Google Sheet Sync (does not block initial tap speed)
+  setBadge(c&&c.length?'✓ Saved '+(meta.sync?'· '+meta.sync:''):'គំរូ');
+  if(!c)save('catalog','ledger','liveSamples','meta','gifs');
+  switchAppMode(meta.appMode==='live'?'live':'stock');
   pullSharedFromCloud(false);
-  if(shelfData.enabled!==false)syncShelfFromGoogleSheet(false);
+  setTimeout(()=>syncShelfFromGoogleSheet(false),1200);
 })();
 </script>
 </body>
